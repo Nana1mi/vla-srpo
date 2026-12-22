@@ -1,0 +1,42 @@
+{
+  "audit_a_batch_ratio_drift": {
+    "description": "Root-cause isolation of Phase 2A step-0 importance-sampling ratio error (st0_err = 13.67-15.34) on RTX 4090 and RTX 5090.",
+    "model": "Haozhan72/Openvla-oft-SFT-libero10-traj1 (LoRA r=32, alpha=16, 439 modules, BF16, SDPA)",
+    "findings": [
+      {"condition": "B=4 with_grad+grad_ckpt vs B=4 old_lp", "max_abs_r_minus_1": 0.0, "k3_kl": 0.0, "clip_frac_pct": 0.0},
+      {"condition": "B=4 post-CPU-offload reload vs B=4 old_lp", "max_abs_r_minus_1": 0.0, "k3_kl": 0.0, "clip_frac_pct": 0.0},
+      {"condition": "B=4 permuted / mixed-set vs B=4 old_lp", "max_abs_r_minus_1": 0.0, "k3_kl": 0.0, "clip_frac_pct": 0.0},
+      {"condition": "B=4 vs B=8 old_lp (batch-size change alone)", "max_abs_r_minus_1_range": [0.78, 1.81], "k3_kl_range": [0.005, 0.017], "clip_frac_pct_range": [4.0, 7.0]},
+      {"condition": "Phase 2A full rollout pool (1,900 chunks, B=8 -> B=4)", "max_abs_r_minus_1_range": [13.67, 15.34], "fake_approx_kl": 0.019}
+    ],
+    "fix": "Pad/slice every forward pass (rollout, eval, training, diagnostics) to a constant fixed_batch_size=4. Verified step0_ratio_max_err = 0.000000 across all 32 rounds of Phase 2-Diag 1."
+  },
+  "audit_b_cross_gpu_parity": {
+    "description": "Same-input parity comparison between RTX 4090 (Ada) and RTX 5090 (Blackwell) on LIBERO-10 T5 init=0.",
+    "rgb_pixel_max_diff": 0.0,
+    "rgb_pixel_mean_diff": 0.0,
+    "preprocessed_tensor_max_diff": 0.0,
+    "teacher_56tok_argmax_match_pct": 100.0,
+    "teacher_physical_action_max_diff": 0.0,
+    "teacher_mean_logit_diff": 0.178,
+    "teacher_kl_T1": 0.00334,
+    "student_56tok_argmax_match_pct": 98.21,
+    "student_step0_physical_action_max_diff": 0.0,
+    "student_chunk_physical_action_max_diff": 0.0329,
+    "student_mean_logit_diff": 0.220,
+    "student_kl_T1": 0.00254,
+    "verdict": "Zero rendering or preprocessing discrepancies; slight Ada vs Blackwell BF16 rounding amplifies over 520 closed-loop steps. Swap machines across seeds in formal comparisons."
+  },
+  "audit_c_teacher_temp_sweep": {
+    "description": "Offline Teacher temperature sweep on fixed G=8 Student T=0.7 rollouts (T5, N=256 chunks, stu_ent=0.268).",
+    "student_temp": 0.7,
+    "student_ent_mean": 0.268,
+    "argmax_match_pct": 37.9,
+    "results": [
+      {"teacher_temp": 0.7, "teacher_ent": 2.196, "opd_raw_mean": -3.245, "opd_raw_std": 4.275, "opd_raw_p05": -9.30, "clip_at_5_pct": 18.6, "pos_frac_pct": 4.4, "exact_rkl": 3.254, "exact_fkl": 13.668},
+      {"teacher_temp": 1.0, "teacher_ent": 2.853, "opd_raw_mean": -2.951, "opd_raw_std": 3.011, "opd_raw_p05": -7.00, "clip_at_5_pct": 13.3, "pos_frac_pct": 3.4, "exact_rkl": 2.961, "exact_fkl": 15.817},
+      {"teacher_temp": 1.3, "teacher_ent": 3.307, "opd_raw_mean": -2.919, "opd_raw_std": 2.394, "opd_raw_p05": -6.07, "clip_at_5_pct": 10.5, "pos_frac_pct": 2.7, "exact_rkl": 2.929, "exact_fkl": 17.847},
+      {"teacher_temp": 1.6, "teacher_ent": 3.662, "opd_raw_mean": -2.973, "opd_raw_std": 2.058, "opd_raw_p05": -5.61, "clip_at_5_pct": 9.1, "pos_frac_pct": 2.2, "exact_rkl": 2.984, "exact_fkl": 19.886}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+*.egg-info/
+.DS_Store
+Thumbs.db
+
+# Model weights, checkpoints & large binary artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.mp4
+runs/
+logs/
+models/
+
+# Local credentials & env files
+.env
+*.pem
+*.key

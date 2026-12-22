@@ -1,0 +1,53 @@
+[Student(LoRA)] loaded Haozhan72/Openvla-oft-SFT-libero10-traj1 (lora=439, trainable=110,828,288)
+[Teacher(Frozen)] loaded RLinf/RLinf-OpenVLAOFT-GRPO-LIBERO-long (lora=0, trainable=0)
+Collected 16 states from 4 T2 trajs (rewards=[0, 1, 0, 0])
+
+=== [1] STOP_INDEX=2 EFFECT ON STUDENT (16 states) ===
+  max|logit_diff|=15.6406 mean|diff|=1.1333 argmax_match=85.4%
+  STU_NO_STOP T=0.7: ent=0.2238 top1=0.9150
+  STU_NO_STOP T=1.0: ent=0.3391 top1=0.8791
+  STU_NO_STOP T=1.6: ent=0.6084 top1=0.8062
+  STU_W_STOP  T=0.7: ent=0.2247 top1=0.9170
+  STU_W_STOP  T=1.0: ent=0.3420 top1=0.8793
+  STU_W_STOP  T=1.6: ent=0.6082 top1=0.8055
+
+=== [2] GRADIENT FLOW CHECK ACROSS 439 LoRA MODULES ===
+  vision_backbone       : n_tensors= 422 nonzero= 198 mean_gn=0.04054
+  projector             : n_tensors=   6 nonzero=   3 mean_gn=0.53385
+  language_model.model  : n_tensors= 448 nonzero= 224 mean_gn=0.13199
+  lm_head               : n_tensors=   2 nonzero=   1 mean_gn=0.08887
+
+=== [3] T2 VAL (30-39) STUDENT GREEDY: NO_STOP=6/10 vs WITH_STOP=5/10 ===
+  NO_STOP  : [1, 1, 1, 0, 1, 1, 0, 1, 0, 0]
+  WITH_STOP: [0, 0, 1, 1, 1, 1, 1, 0, 0, 0]
+
+=== [4] STOP_INDEX=2 EFFECT ON TEACHER (16 states) ===
+  max|logit_diff|=10.8750 mean|diff|=0.4950 argmax_match=91.2%
+  TEA_NO_STOP T=0.7: ent=1.0898 top1=0.7392
+  TEA_NO_STOP T=1.0: ent=1.4175 top1=0.6826
+  TEA_NO_STOP T=1.6: ent=1.8718 top1=0.6074
+  TEA_W_STOP  T=0.7: ent=1.1134 top1=0.7356
+  TEA_W_STOP  T=1.0: ent=1.4393 top1=0.6795
+  TEA_W_STOP  T=1.6: ent=1.8915 top1=0.6042
+
+=== [5] PER-STATE ENTROPY (T=1.0) NO_STOP vs WITH_STOP ===
+  r=0_start_c0/65   : stu_ent=0.064->0.067 | tea_ent=0.078->0.088 | am=88%->91%
+  r=0_early_c19/65  : stu_ent=0.189->0.240 | tea_ent=0.100->0.124 | am=62%->59%
+  r=0_mid_c39/65    : stu_ent=0.660->0.745 | tea_ent=3.677->3.772 | am=21%->21%
+  r=0_late_c61/65   : stu_ent=0.482->0.585 | tea_ent=4.372->4.515 | am=20%->12%
+  r=1_start_c0/24   : stu_ent=0.064->0.067 | tea_ent=0.078->0.088 | am=88%->91%
+  r=1_early_c7/24   : stu_ent=0.272->0.257 | tea_ent=0.143->0.129 | am=54%->59%
+  r=1_mid_c14/24    : stu_ent=0.019->0.012 | tea_ent=0.168->0.180 | am=59%->64%
+  r=1_late_c22/24   : stu_ent=0.371->0.383 | tea_ent=0.098->0.117 | am=39%->41%
+  r=0_start_c0/65   : stu_ent=0.092->0.086 | tea_ent=0.070->0.052 | am=86%->86%
+  r=0_early_c19/65  : stu_ent=0.580->0.540 | tea_ent=0.556->0.585 | am=36%->27%
+  r=0_mid_c39/65    : stu_ent=0.659->0.606 | tea_ent=3.429->3.549 | am=30%->32%
+  r=0_late_c61/65   : stu_ent=0.611->0.552 | tea_ent=4.500->4.464 | am=18%->21%
+  r=0_start_c0/65   : stu_ent=0.092->0.086 | tea_ent=0.070->0.052 | am=86%->86%
+  r=0_early_c19/65  : stu_ent=0.492->0.490 | tea_ent=2.083->2.065 | am=54%->46%
+  r=0_mid_c39/65    : stu_ent=0.347->0.362 | tea_ent=2.507->2.443 | am=46%->39%
+  r=0_late_c61/65   : stu_ent=0.432->0.393 | tea_ent=0.751->0.807 | am=54%->55%
+
+=== [6] T2 VAL (30-39) TEACHER GREEDY: NO_STOP=10/10 vs WITH_STOP=6/10 ===
+  NO_STOP  : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  WITH_STOP: [0, 1, 1, 0, 1, 0, 1, 1, 0, 1]

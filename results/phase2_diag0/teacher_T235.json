@@ -1,0 +1,95 @@
+{
+  "role": "teacher",
+  "model_dir": "RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+  "fixed_batch": 4,
+  "tasks": {
+    "2": {
+      "T=0.0": {
+        "train_ok": 26,
+        "train_n": 30,
+        "train_sr": 0.8666666666666667,
+        "val_ok": 9,
+        "val_n": 10,
+        "val_sr": 0.9,
+        "all_0_39_sr": 0.875
+      },
+      "T=1.0": {
+        "train_ok": 26,
+        "train_n": 30,
+        "train_sr": 0.8666666666666667,
+        "val_ok": 8,
+        "val_n": 10,
+        "val_sr": 0.8,
+        "all_0_39_sr": 0.85
+      },
+      "T=1.6": {
+        "train_ok": 26,
+        "train_n": 30,
+        "train_sr": 0.8666666666666667,
+        "val_ok": 9,
+        "val_n": 10,
+        "val_sr": 0.9,
+        "all_0_39_sr": 0.875
+      }
+    },
+    "3": {
+      "T=0.0": {
+        "train_ok": 25,
+        "train_n": 30,
+        "train_sr": 0.8333333333333334,
+        "val_ok": 9,
+        "val_n": 10,
+        "val_sr": 0.9,
+        "all_0_39_sr": 0.85
+      },
+      "T=1.0": {
+        "train_ok": 23,
+        "train_n": 30,
+        "train_sr": 0.7666666666666667,
+        "val_ok": 7,
+        "val_n": 10,
+        "val_sr": 0.7,
+        "all_0_39_sr": 0.75
+      },
+      "T=1.6": {
+        "train_ok": 22,
+        "train_n": 30,
+        "train_sr": 0.7333333333333333,
+        "val_ok": 7,
+        "val_n": 10,
+        "val_sr": 0.7,
+        "all_0_39_sr": 0.725
+      }
+    },
+    "5": {
+      "T=0.0": {
+        "train_ok": 28,
+        "train_n": 30,
+        "train_sr": 0.9333333333333333,
+        "val_ok": 10,
+        "val_n": 10,
+        "val_sr": 1.0,
+        "all_0_39_sr": 0.95
+      },
+      "T=1.0": {
+        "train_ok": 29,
+        "train_n": 30,
+        "train_sr": 0.9666666666666667,
+        "val_ok": 10,
+        "val_n": 10,
+        "val_sr": 1.0,
+        "all_0_39_sr": 0.975
+      },
+      "T=1.6": {
+        "train_ok": 28,
+        "train_n": 30,
+        "train_sr": 0.9333333333333333,
+        "val_ok": 10,
+        "val_n": 10,
+        "val_sr": 1.0,
+        "all_0_39_sr": 0.95
+      }
+    }
+  },
+  "wall_sec": 3096.129760722979
+}
