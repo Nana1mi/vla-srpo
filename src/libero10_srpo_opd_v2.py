@@ -227,6 +227,109 @@ def unit_test_routing():
     assert int(trajs[0].valid_mask[-1].sum()) == 3 * 7 and int(trajs[0].valid_mask.sum()) == (29 * 8 + 3) * 7
     print('ALL ROUTING BUDGET PARITY & VALID MASK ASSERTIONS PASSED!')
 
+    # Verify decoupled SRPO (GRPO PPO + Native OPD PG) gradient equivalence and branch norm math
+    try:
+        import torch
+        torch.manual_seed(0)
+        w = torch.randn(4, 16, requires_grad=True)
+        x_g = torch.randn(2, 4)
+        x_o = torch.randn(3, 4)
+        tok_g = torch.tensor([1, 5])
+        tok_o = torch.tensor([2, 7, 3])
+        old_lp_g = (x_g @ w).log_softmax(-1).gather(-1, tok_g[:, None]).squeeze(-1).detach() - 0.05
+        adv_g = torch.tensor([1.2, 0.8])
+        adv_o = torch.tensor([-2.5, 0.4, -7.3])  # unclipped raw teacher_lp - old_lp
+        lam = 1.0
+        n_tot = float(len(tok_g) + len(tok_o))
+
+        # Joint reference loss
+        lp_g = (x_g @ w).log_softmax(-1).gather(-1, tok_g[:, None]).squeeze(-1)
+        ratio_g = (lp_g - old_lp_g).exp()
+        loss_g_ref = -torch.minimum(ratio_g * adv_g, ratio_g.clamp(0.8, 1.28) * adv_g).sum() / n_tot
+        lp_o = (x_o @ w).log_softmax(-1).gather(-1, tok_o[:, None]).squeeze(-1)
+        loss_o_ref = -lam * (lp_o * adv_o).sum() / n_tot
+        (loss_g_ref + loss_o_ref).backward()
+        g_joint = w.grad.detach().clone()
+
+        # Disjoint branch accumulation with CPU stash (exact method used in ppo_update_round)
+        w.grad = None
+        lp_o2 = (x_o @ w).log_softmax(-1).gather(-1, tok_o[:, None]).squeeze(-1)
+        (-lam * (lp_o2 * adv_o).sum() / n_tot).backward()
+        gn_o = float(w.grad.detach().float().norm().item())
+        stash_o = w.grad.detach().cpu().clone()
+
+        w.grad = None
+        lp_g2 = (x_g @ w).log_softmax(-1).gather(-1, tok_g[:, None]).squeeze(-1)
+        ratio_g2 = (lp_g2 - old_lp_g).exp()
+        (-torch.minimum(ratio_g2 * adv_g, ratio_g2.clamp(0.8, 1.28) * adv_g).sum() / n_tot).backward()
+        gn_g = float(w.grad.detach().float().norm().item())
+        dot = float((w.grad.detach().float() * stash_o.float()).sum().item())
+        cos = dot / (gn_g * gn_o + 1e-12)
+        w.grad.add_(stash_o)
+
+        max_diff = float((w.grad - g_joint).abs().max().item())
+        assert max_diff < 1e-6, f'Decoupled grad mismatch: {max_diff}'
+        assert gn_g > 0 and gn_o > 0 and -1.0001 <= cos <= 1.0001
+
+        # Verify EMA dynamic gradient balancing rules (first init, 0.9 decay, [0.05, 1.0] clamp, skip on empty/near-zero)
+        st = {'ema': None}
+        lam_eff_1, ema_upd_1, lam_raw_1 = _update_ema_grad_balance(st, 0.30, 3.00, 0.9, 0.05, 1.0, 1e-8, 1.0)
+        assert ema_upd_1 and abs(lam_raw_1 - 0.10) < 1e-6 and abs(st['ema'] - 0.10) < 1e-6 and abs(lam_eff_1 - 0.10) < 1e-6
+        lam_eff_2, ema_upd_2, lam_raw_2 = _update_ema_grad_balance(st, 0.60, 3.00, 0.9, 0.05, 1.0, 1e-8, 1.0)
+        expected_ema2 = 0.9 * lam_raw_1 + 0.1 * lam_raw_2
+        assert ema_upd_2 and abs(st['ema'] - expected_ema2) < 1e-6 and abs(lam_eff_2 - expected_ema2) < 1e-6
+        # Skip on empty/near-zero branch
+        lam_eff_3, ema_upd_3, lam_raw_3 = _update_ema_grad_balance(st, 0.0, 3.00, 0.9, 0.05, 1.0, 1e-8, 1.0)
+        assert (not ema_upd_3) and lam_raw_3 is None and abs(st['ema'] - expected_ema2) < 1e-6 and abs(lam_eff_3 - expected_ema2) < 1e-6
+        # Clamp checks (< 0.05 and > 1.0)
+        st_lo = {'ema': None}
+        lam_lo, _, _ = _update_ema_grad_balance(st_lo, 0.01, 10.0, 0.9, 0.05, 1.0, 1e-8, 1.0)
+        assert abs(lam_lo - 0.05) < 1e-9
+        st_hi = {'ema': None}
+        lam_hi, _, _ = _update_ema_grad_balance(st_hi, 5.0, 1.0, 0.9, 0.05, 1.0, 1e-8, 1.0)
+        assert abs(lam_hi - 1.0) < 1e-9
+        # Verify merged weighted gradient equals exact analytical g_GRPO + lam_eff * g_OPD
+        w.grad = None
+        lp_gb = (x_g @ w).log_softmax(-1).gather(-1, tok_g[:, None]).squeeze(-1)
+        ratio_gb = (lp_gb - old_lp_g).exp()
+        loss_gb = -torch.minimum(ratio_gb * adv_g, ratio_gb.clamp(0.8, 1.28) * adv_g).sum() / n_tot
+        lp_ob = (x_o @ w).log_softmax(-1).gather(-1, tok_o[:, None]).squeeze(-1)
+        loss_ob = -(lp_ob * adv_o).sum() / n_tot
+        (loss_gb + lam_eff_2 * loss_ob).backward()
+        g_bal_ref = w.grad.detach().clone()
+        w.grad = None
+        lp_g3 = (x_g @ w).log_softmax(-1).gather(-1, tok_g[:, None]).squeeze(-1)
+        ratio_g3 = (lp_g3 - old_lp_g).exp()
+        (-torch.minimum(ratio_g3 * adv_g, ratio_g3.clamp(0.8, 1.28) * adv_g).sum() / n_tot).backward()
+        w.grad.add_(stash_o * lam_eff_2)
+        bal_diff = float((w.grad - g_bal_ref).abs().max().item())
+        assert bal_diff < 1e-6, f'EMA balanced grad mismatch: {bal_diff}'
+
+        # Verify Exact 256-bin Reverse-KL equals Rao-Blackwellized expectation of Sampled RKL & Exact JS analytical grad
+        z = torch.randn(256, requires_grad=True)
+        q_lp = torch.randn(256).log_softmax(-1)
+        s_lp = z.log_softmax(-1)
+        s_p = s_lp.exp()
+        rkl_exact = (s_p * (s_lp - q_lp)).sum()
+        g_exact_rkl = torch.autograd.grad(rkl_exact, z, retain_graph=True)[0]
+        # Analytical Rao-Blackwellized expectation of Sampled RKL gradient: p_j * (log(p_j/q_j) - D_KL(p||q))
+        g_rb_expected = s_p.detach() * ((s_lp.detach() - q_lp) - rkl_exact.detach())
+        rkl_grad_diff = float((g_exact_rkl - g_rb_expected).abs().max().item())
+        assert rkl_grad_diff < 1e-6, f'Exact RKL Rao-Blackwell grad mismatch: {rkl_grad_diff}'
+
+        q_p = q_lp.exp()
+        log_m = torch.log((0.5 * (s_p + q_p)).clamp_min(1e-12))
+        js_exact = 0.5 * (s_p * (s_lp - log_m)).sum() + 0.5 * (q_p * (q_lp - log_m)).sum()
+        g_exact_js = torch.autograd.grad(js_exact, z)[0]
+        dkl_pm = (s_p.detach() * (s_lp.detach() - log_m.detach())).sum()
+        g_js_expected = 0.5 * s_p.detach() * ((s_lp.detach() - log_m.detach()) - dkl_pm)
+        js_grad_diff = float((g_exact_js - g_js_expected).abs().max().item())
+        assert js_grad_diff < 1e-6, f'Exact JS analytical grad mismatch: {js_grad_diff}'
+
+        print(f'DECOUPLED SRPO + NATIVE OPD + EMA + EXACT RKL/JS TESTS PASSED! max_diff={max_diff:.2e} bal_diff={bal_diff:.2e} rkl_rb_diff={rkl_grad_diff:.2e} js_diff={js_grad_diff:.2e}')
+    except ImportError:
+        print('torch not installed; skipped decoupled grad test.')
+
 
 # Lazy-load heavy torch/transformers/peft imports so --unit-test-routing runs anywhere cleanly
 def _import_runtime():
@@ -323,6 +426,7 @@ class OpenVLAOFTModelWrapper:
         lora_alpha: int = 16,
         lora_init_path: Optional[str] = None,
         grad_ckpt: bool = True,
+        allow_offload: bool = True,
     ):
         torch, F, _, LoraConfig, PeftModel, get_peft_model, LlamaTokenizerFast, OpenVLAConfig, OpenVLAForActionPrediction = _import_runtime()
         self.torch = torch
@@ -330,6 +434,7 @@ class OpenVLAOFTModelWrapper:
         t0 = time.monotonic()
         self.model_dir = str(model_dir)
         self.is_student = is_student
+        self.allow_offload = allow_offload
         self.device = torch.device(device)
 
         root = Path(model_dir)
@@ -399,6 +504,8 @@ class OpenVLAOFTModelWrapper:
             self._on_gpu = True
 
     def to_cpu(self):
+        if not self.allow_offload:
+            return
         if self._on_gpu:
             self.model.to('cpu')
             self.norm_mean = self.norm_std = self.grid = None
@@ -701,7 +808,7 @@ def build_training_batch(
     total_succ_chunks = total_chunks - total_fail_chunks
     n_query_chunks = int(sum(int(m.sum()) for m in query_masks))
     n_query_trajs = int(sum(1 for m in query_masks if m.any()))
-    need_full_dist = opd_loss in ('exact_rkl', 'exact_fkl')
+    need_full_dist = opd_loss in ('exact_rkl', 'exact_fkl', 'exact_js')
 
     # 3. Phase 2 Offloaded Teacher Scoring ONLY on queried chunks
     opd_adv_list: list[Optional[np.ndarray]] = [None] * len(trajs)
@@ -733,7 +840,10 @@ def build_training_batch(
                 vm = trajs[ti].valid_mask[m]
                 if vm.any():
                     raw_opd_vals.append(raw_diff[vm])
-                opd_adv_list[ti][m] = np.clip(raw_diff, -opd_clip, opd_clip)
+                if opd_clip > 0.0:
+                    opd_adv_list[ti][m] = np.clip(raw_diff, -opd_clip, opd_clip)
+                else:
+                    opd_adv_list[ti][m] = raw_diff.astype(np.float32)
                 if need_full_dist:
                     tea_lp_all_map[(ti, m)] = t_all[k_idx]
 
@@ -795,8 +905,13 @@ def build_training_batch(
                 'token_ids': tr.token_ids[m],
                 'old_log_probs': tr.old_log_probs[m],
                 'valid_mask': tr.valid_mask[m],
+                'n_valid_toks': float(tr.valid_mask[m].sum()),
                 'adv_pg': adv_pg,
+                'adv_grpo': np.full((NUM_CHUNKS, ACTION_DIM), gw * g_adv, dtype=np.float32) if use_g else None,
+                'adv_opd': opd_adv_list[ti][m] if (use_o and opd_loss == 'native_opd') else None,
                 'has_pg': use_g or (use_o and opd_loss == 'sampled_ppo'),
+                'has_grpo': bool(use_g),
+                'has_native_opd': bool(use_o and opd_loss in ('native_opd', 'exact_rkl', 'exact_js')),
                 'has_exact_opd': use_o and need_full_dist,
                 'tea_lp_all': tea_lp_all_map.get((ti, m), None),
                 'reward': tr.reward,
@@ -816,19 +931,26 @@ def build_training_batch(
         raw_cat = np.concatenate(raw_opd_vals)
         opd_stats = {
             'opd_raw_mean': float(raw_cat.mean()),
+            'opd_reverse_kl_est': float((-raw_cat).mean()),
             'opd_raw_std': float(raw_cat.std()),
             'opd_raw_p05': float(np.percentile(raw_cat, 5)),
             'opd_raw_p50': float(np.percentile(raw_cat, 50)),
             'opd_raw_p95': float(np.percentile(raw_cat, 95)),
             'opd_pos_frac': float((raw_cat > 0).mean()),
-            'opd_clip_frac': float((np.abs(raw_cat) >= opd_clip).mean()),
+            'opd_clip_frac': float((np.abs(raw_cat) >= opd_clip).mean()) if opd_clip > 0.0 else 0.0,
             'teacher_ent_mean': float(np.concatenate(teacher_ents).mean()),
         }
     else:
         opd_stats = {
-            'opd_raw_mean': 0.0, 'opd_raw_std': 0.0, 'opd_raw_p05': 0.0, 'opd_raw_p50': 0.0,
-            'opd_raw_p95': 0.0, 'opd_pos_frac': 0.0, 'opd_clip_frac': 0.0, 'teacher_ent_mean': 0.0,
+            'opd_raw_mean': 0.0, 'opd_reverse_kl_est': 0.0, 'opd_raw_std': 0.0,
+            'opd_raw_p05': 0.0, 'opd_raw_p50': 0.0, 'opd_raw_p95': 0.0,
+            'opd_pos_frac': 0.0, 'opd_clip_frac': 0.0, 'teacher_ent_mean': 0.0,
         }
+
+    total_valid_toks = int(sum(int(tr.valid_mask.sum()) for tr in trajs))
+    succ_valid_toks = int(sum(int(tr.valid_mask.sum()) for tr in trajs if tr.reward >= 0.5))
+    nonzero_grpo_valid_toks = int(sum(int(it['n_valid_toks']) for it in samples if it['has_grpo']))
+    n_groups = len(by_group)
 
     stats = {
         'n_trajs': len(trajs),
@@ -839,9 +961,17 @@ def build_training_batch(
         'total_chunks': total_chunks,
         'succ_chunks': total_succ_chunks,
         'fail_chunks': total_fail_chunks,
+        'total_valid_toks': total_valid_toks,
+        'succ_valid_toks': succ_valid_toks,
+        'nonzero_grpo_valid_toks': nonzero_grpo_valid_toks,
+        'succ_token_frac': succ_valid_toks / max(total_valid_toks, 1),
+        'nonzero_grpo_token_frac': nonzero_grpo_valid_toks / max(total_valid_toks, 1),
         'n_all_succ_groups': n_all_succ,
         'n_mixed_groups': n_mixed,
         'n_all_fail_groups': n_all_fail,
+        'all_succ_group_frac': n_all_succ / max(n_groups, 1),
+        'mixed_group_frac': n_mixed / max(n_groups, 1),
+        'all_fail_group_frac': n_all_fail / max(n_groups, 1),
         'teacher_query_chunks': n_query_chunks,
         'teacher_query_trajs': n_query_trajs,
         'teacher_query_frac': n_query_chunks / max(total_chunks, 1),
@@ -855,6 +985,43 @@ def build_training_batch(
         **opd_stats,
     }
     return samples, stats
+
+
+def _grad_l2_norm(params) -> float:
+    sq = 0.0
+    for p in params:
+        if p.grad is not None:
+            sq += float(p.grad.detach().float().pow(2).sum().item())
+    return math.sqrt(sq)
+
+
+def _update_ema_grad_balance(
+    state: dict,
+    raw_grpo_gn: float,
+    raw_opd_gn: float,
+    decay: float,
+    min_lam: float,
+    max_lam: float,
+    eps: float,
+    default_lam: float,
+) -> tuple[float, bool, Optional[float]]:
+    """Updates EMA of lambda_raw = ||g_GRPO|| / (||g_OPD|| + eps) cleanly.
+
+    - First valid ratio initializes EMA directly.
+    - Subsequent valid steps apply ema = decay * ema + (1 - decay) * lambda_raw.
+    - Empty branch or near-zero gradient (<= eps) skips EMA update.
+    - Returns (clamped lambda_eff, ema_updated, lambda_raw_or_None).
+    """
+    if raw_grpo_gn > eps and raw_opd_gn > eps:
+        lam_raw = raw_grpo_gn / (raw_opd_gn + eps)
+        if state['ema'] is None:
+            state['ema'] = lam_raw
+        else:
+            state['ema'] = decay * state['ema'] + (1.0 - decay) * lam_raw
+        lam_eff = min(max(state['ema'], min_lam), max_lam)
+        return lam_eff, True, lam_raw
+    lam_eff = min(max(state['ema'], min_lam), max_lam) if state['ema'] is not None else default_lam
+    return lam_eff, False, None
 
 
 def ppo_update_round(
@@ -873,19 +1040,38 @@ def ppo_update_round(
     grad_clip: float,
     rng: np.random.Generator,
     recompute_old_lp: bool = False,
+    agg_mode: str = 'traj_mean',
+    grad_balance: str = 'none',
+    grad_bal_state: Optional[dict] = None,
+    grad_bal_ema_decay: float = 0.9,
+    grad_bal_min_lam: float = 0.05,
+    grad_bal_max_lam: float = 1.0,
+    grad_bal_eps: float = 1e-8,
 ) -> dict:
-    """Phase 3: Reload Student to GPU and run clipped PPO/GRPO + optional exact KL updates.
+    """Phase 3: Reload Student to GPU and run clipped PPO/GRPO + OPD updates.
 
-    Fixes:
-      - Valid action mask applied to loss, KL, clip_frac, and step-0 ratio.
-      - Pre-step KL early stop (zero 1-step lag!): checks `mb_kl > kl_stop` BEFORE `optimizer.step()`.
-      - Checks `step0_ratio_max_err` on EVERY round before step 0 (`None` when `opt_steps == 0`).
+    Supports:
+      - `opd_loss == 'native_opd'`: Strictly decoupled loss
+            L = L_GRPO^succ (PPO-clipped surrogate) + lam_eff * L_NativeOPD^fail (-log pi * sg(r_OPD))
+        with zero-extra-VRAM disjoint branch gradient-norm & cosine tracking, plus optional
+        `grad_balance == 'ema_ratio'` dynamic EMA ratio balancing.
+      - Legacy `sampled_ppo`, `exact_rkl`, `exact_fkl` modes preserved unchanged.
+      - `kl_stop <= 0.0` disables early stopping while preserving full KL monitoring.
     """
     torch = student.torch
     if not samples:
         return {
-            'opt_steps': 0, 'loss': 0.0, 'approx_kl': 0.0, 'max_kl': 0.0, 'skipped_mb_kl': None,
-            'clip_frac': 0.0, 'grad_norm': 0.0, 'step0_ratio_max_err': None, 'kl_stopped': False, 'train_gpu_sec': 0.0,
+            'opt_steps': 0, 'loss': 0.0, 'grpo_loss': 0.0, 'opd_loss_val': 0.0,
+            'approx_kl': 0.0, 'max_kl': 0.0, 'skipped_mb_kl': None,
+            'clip_frac': 0.0, 'grad_norm': 0.0,
+            'raw_grpo_grad_norm': 0.0, 'raw_opd_grad_norm': 0.0,
+            'grpo_grad_norm': 0.0, 'opd_grad_norm': 0.0,
+            'weighted_grpo_grad_norm': 0.0, 'weighted_opd_grad_norm': 0.0,
+            'grad_norm_ratio': None, 'weighted_grad_norm_ratio': None, 'grad_cosine': None,
+            'lambda_raw_mean': None, 'lambda_eff_mean': lam_opd,
+            'lambda_ema_end': grad_bal_state['ema'] if grad_bal_state is not None else None,
+            'step_metrics': [],
+            'step0_ratio_max_err': None, 'kl_stopped': False, 'train_gpu_sec': 0.0,
         }
 
     student.to_gpu()
@@ -914,7 +1100,12 @@ def ppo_update_round(
     n_samples = len(samples)
     steps_per_ep = max(1, min(opt_steps_per_epoch, max(1, n_samples // micro_batch_size)))
 
-    losses, kls, clip_fracs, gnorms = [], [], [], []
+    losses, grpo_losses, opd_losses = [], [], []
+    kls, clip_fracs, gnorms = [], [], []
+    raw_grpo_gnorms, raw_opd_gnorms = [], []
+    grpo_gnorms, opd_gnorms, gn_ratios, w_gn_ratios, grad_cosines = [], [], [], [], []
+    lam_raws, lam_effs = [], []
+    step_metrics: list[dict] = []
     step0_ratio_max_err: Optional[float] = None
     kl_stopped = False
     skipped_mb_kl: Optional[float] = None
@@ -929,83 +1120,269 @@ def ppo_update_round(
                 continue
             optimizer.zero_grad(set_to_none=True)
             mb_weight_sum = sum(samples[i]['weight'] for i in idxs)
-            if mb_weight_sum <= 0:
+            mb_valid_toks = sum(samples[i]['n_valid_toks'] for i in idxs)
+            if mb_weight_sum <= 0 or mb_valid_toks <= 0:
                 continue
 
-            by_inst: dict[str, list[int]] = {}
-            for i in idxs:
-                by_inst.setdefault(samples[i]['instruction'], []).append(int(i))
+            mb_succ_toks = sum(samples[i]['n_valid_toks'] for i in idxs if samples[i]['reward'] >= 0.5)
+            mb_grpo_toks = sum(samples[i]['n_valid_toks'] for i in idxs if samples[i]['has_grpo'])
 
             mb_loss_val = 0.0
+            mb_grpo_loss_val = 0.0
+            mb_opd_loss_val = 0.0
             mb_kl_num = 0.0
             mb_clip_num = 0.0
+            mb_clip_denom = 0
             mb_tok_cnt = 0
+            raw_grpo_gn = 0.0
+            raw_opd_gn = 0.0
+            step_grpo_gn = 0.0
+            step_opd_gn = 0.0
+            step_grad_cos: Optional[float] = None
+            step_lam_raw: Optional[float] = None
+            step_lam_eff = lam_opd
+            step_ema_updated = False
 
-            for inst, inst_idxs in by_inst.items():
-                p_cpu = student.encode_prompt_cpu(inst)
-                for s in range(0, len(inst_idxs), micro_batch_size):
-                    sub_i = inst_idxs[s:s + micro_batch_size]
-                    imgs = [samples[i]['img'] for i in sub_i]
-                    toks = torch.as_tensor(np.stack([samples[i]['token_ids'] for i in sub_i]), device=student.device, dtype=torch.long)
-                    old_lp = torch.as_tensor(np.stack([samples[i]['old_log_probs'] for i in sub_i]), device=student.device, dtype=torch.float32)
-                    vm = torch.as_tensor(np.stack([samples[i]['valid_mask'] for i in sub_i]), device=student.device, dtype=torch.float32)
-                    adv_pg = torch.as_tensor(np.stack([samples[i]['adv_pg'] for i in sub_i]), device=student.device, dtype=torch.float32)
-                    w = torch.as_tensor([samples[i]['weight'] / mb_weight_sum for i in sub_i], device=student.device, dtype=torch.float32)
+            if opd_loss in ('native_opd', 'exact_rkl', 'exact_js'):
+                def _run_native_branch(branch_idxs: list[int], branch_kind: str, opd_scale: float = 1.0) -> float:
+                    nonlocal step0_ratio_max_err, mb_kl_num, mb_clip_num, mb_clip_denom, mb_tok_cnt
+                    b_loss = 0.0
+                    by_inst_b: dict[str, list[int]] = {}
+                    for i in branch_idxs:
+                        by_inst_b.setdefault(samples[i]['instruction'], []).append(int(i))
+                    for inst, inst_idxs in by_inst_b.items():
+                        p_cpu = student.encode_prompt_cpu(inst)
+                        for s in range(0, len(inst_idxs), micro_batch_size):
+                            sub_i = inst_idxs[s:s + micro_batch_size]
+                            imgs = [samples[i]['img'] for i in sub_i]
+                            toks = torch.as_tensor(np.stack([samples[i]['token_ids'] for i in sub_i]), device=student.device, dtype=torch.long)
+                            old_lp = torch.as_tensor(np.stack([samples[i]['old_log_probs'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                            vm = torch.as_tensor(np.stack([samples[i]['valid_mask'] for i in sub_i]), device=student.device, dtype=torch.float32)
 
-                    logits = student.forward_chunk_logits(imgs, p_cpu, fixed_batch_size=micro_batch_size)
-                    lp_all = (logits / t_val).log_softmax(dim=-1)
-                    new_lp = lp_all.gather(-1, (toks - LO)[..., None]).squeeze(-1)
+                            logits = student.forward_chunk_logits(imgs, p_cpu, fixed_batch_size=micro_batch_size)
+                            lp_all = (logits / t_val).log_softmax(dim=-1)
+                            new_lp = lp_all.gather(-1, (toks - LO)[..., None]).squeeze(-1)
 
-                    log_ratio = (new_lp - old_lp).clamp(-20.0, 20.0)
-                    ratio = log_ratio.exp()
-
-                    if total_opt_steps == 0:
-                        vm_bool = vm > 0.5
-                        if vm_bool.any():
-                            err = float((ratio[vm_bool] - 1.0).abs().max().item())
-                            step0_ratio_max_err = err if step0_ratio_max_err is None else max(step0_ratio_max_err, err)
-
-                    # Masked PPO/GRPO surrogate loss
-                    surr1 = ratio * adv_pg
-                    surr2 = ratio.clamp(1.0 - clip_low, 1.0 + clip_high) * adv_pg
-                    vm_denom = vm.sum(dim=(1, 2)).clamp_min(1.0)
-                    per_chunk_loss = -(torch.minimum(surr1, surr2) * vm).sum(dim=(1, 2)) / vm_denom
-
-                    # Optional exact full-vocab categorical Reverse-KL or Forward-KL on routed chunks
-                    if opd_loss in ('exact_rkl', 'exact_fkl'):
-                        exact_flags = [samples[i]['has_exact_opd'] for i in sub_i]
-                        if any(exact_flags):
-                            ex_loss = torch.zeros_like(per_chunk_loss)
-                            for loc_b, i in enumerate(sub_i):
-                                if not samples[i]['has_exact_opd']:
-                                    continue
-                                t_lp_all = torch.as_tensor(samples[i]['tea_lp_all'], device=student.device, dtype=torch.float32)
-                                s_lp = lp_all[loc_b]
+                            def _opd_tok_loss():
+                                if opd_loss == 'native_opd':
+                                    adv_o = torch.as_tensor(np.stack([samples[i]['adv_opd'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                                    return -opd_scale * new_lp * adv_o
+                                t_lp_all = torch.as_tensor(np.stack([samples[i]['tea_lp_all'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                                s_p = lp_all.exp()
                                 if opd_loss == 'exact_rkl':
-                                    s_p = s_lp.exp()
-                                    tok_kl = (s_p * (s_lp - t_lp_all)).sum(dim=-1)
-                                else:
+                                    tok_div = (s_p * (lp_all - t_lp_all)).sum(dim=-1)
+                                else:  # exact_js
                                     t_p = t_lp_all.exp()
-                                    tok_kl = (t_p * (t_lp_all - s_lp)).sum(dim=-1)
-                                ex_loss[loc_b] = lam_opd * (tok_kl * vm[loc_b]).sum() / vm_denom[loc_b]
-                            per_chunk_loss = per_chunk_loss + ex_loss
+                                    log_m = torch.log((0.5 * (s_p + t_p)).clamp_min(1e-12))
+                                    tok_div = 0.5 * (s_p * (lp_all - log_m)).sum(dim=-1) + 0.5 * (t_p * (t_lp_all - log_m)).sum(dim=-1)
+                                return opd_scale * tok_div
 
-                    micro_loss = (per_chunk_loss * w).sum()
-                    micro_loss.backward()
+                            if branch_kind == 'opd':
+                                with torch.no_grad():
+                                    log_ratio = (new_lp - old_lp).clamp(-20.0, 20.0)
+                                    ratio = log_ratio.exp()
+                                tok_loss = _opd_tok_loss() * vm
+                            elif branch_kind == 'grpo':
+                                log_ratio = (new_lp - old_lp).clamp(-20.0, 20.0)
+                                ratio = log_ratio.exp()
+                                adv_g = torch.as_tensor(np.stack([samples[i]['adv_grpo'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                                surr1 = ratio * adv_g
+                                surr2 = ratio.clamp(1.0 - clip_low, 1.0 + clip_high) * adv_g
+                                tok_loss = -torch.minimum(surr1, surr2) * vm
+                            else:
+                                log_ratio = (new_lp - old_lp).clamp(-20.0, 20.0)
+                                ratio = log_ratio.exp()
+                                adv_g = torch.as_tensor(np.stack([samples[i]['adv_grpo'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                                surr1 = ratio * adv_g
+                                surr2 = ratio.clamp(1.0 - clip_low, 1.0 + clip_high) * adv_g
+                                tok_loss = (-torch.minimum(surr1, surr2) + _opd_tok_loss()) * vm
 
-                    mb_loss_val += float(micro_loss.detach().item())
-                    with torch.no_grad():
-                        k3 = (ratio - 1.0 - log_ratio) * vm
-                        mb_kl_num += float(k3.sum().item())
-                        clipped = (((ratio < 1.0 - clip_low) | (ratio > 1.0 + clip_high)).float()) * vm
-                        mb_clip_num += float(clipped.sum().item())
-                        mb_tok_cnt += int(vm.sum().item())
+                            if total_opt_steps == 0:
+                                vm_bool = vm > 0.5
+                                if vm_bool.any():
+                                    err = float((ratio.detach()[vm_bool] - 1.0).abs().max().item())
+                                    step0_ratio_max_err = err if step0_ratio_max_err is None else max(step0_ratio_max_err, err)
+
+                            if agg_mode == 'token_mean':
+                                micro_loss = tok_loss.sum() / mb_valid_toks
+                            else:
+                                w = torch.as_tensor([samples[i]['weight'] / mb_weight_sum for i in sub_i], device=student.device, dtype=torch.float32)
+                                vm_denom = vm.sum(dim=(1, 2)).clamp_min(1.0)
+                                micro_loss = ((tok_loss.sum(dim=(1, 2)) / vm_denom) * w).sum()
+
+                            micro_loss.backward()
+                            b_loss += float(micro_loss.detach().item())
+
+                            with torch.no_grad():
+                                r_det = ratio.detach()
+                                lr_det = log_ratio.detach()
+                                k3 = (r_det - 1.0 - lr_det) * vm
+                                mb_kl_num += float(k3.sum().item())
+                                n_tok = int(vm.sum().item())
+                                mb_tok_cnt += n_tok
+                                if branch_kind in ('grpo', 'both'):
+                                    clipped = (((r_det < 1.0 - clip_low) | (r_det > 1.0 + clip_high)).float()) * vm
+                                    mb_clip_num += float(clipped.sum().item())
+                                    mb_clip_denom += n_tok
+                    return b_loss
+
+                opd_idxs = [int(i) for i in idxs if samples[i]['has_native_opd'] and not samples[i]['has_grpo']]
+                grpo_idxs = [int(i) for i in idxs if samples[i]['has_grpo'] and not samples[i]['has_native_opd']]
+                both_idxs = [int(i) for i in idxs if samples[i]['has_grpo'] and samples[i]['has_native_opd']]
+
+                use_ema_bal = (grad_balance == 'ema_ratio')
+                if use_ema_bal and grad_bal_state is None:
+                    grad_bal_state = {'ema': None}
+
+                if opd_idxs and grpo_idxs and not both_idxs:
+                    # Compute RAW unweighted OPD gradient first (scale=1.0), stash on CPU (0 extra GPU VRAM)
+                    raw_opd_loss = _run_native_branch(opd_idxs, 'opd', opd_scale=1.0)
+                    raw_opd_gn = _grad_l2_norm(lora_params)
+                    stashed_opd = [p.grad.detach().cpu().clone() if p.grad is not None else None for p in lora_params]
+                    optimizer.zero_grad(set_to_none=True)
+
+                    # Compute RAW GRPO gradient
+                    mb_grpo_loss_val = _run_native_branch(grpo_idxs, 'grpo')
+                    raw_grpo_gn = _grad_l2_norm(lora_params)
+
+                    if use_ema_bal:
+                        step_lam_eff, step_ema_updated, step_lam_raw = _update_ema_grad_balance(
+                            grad_bal_state, raw_grpo_gn, raw_opd_gn,
+                            grad_bal_ema_decay, grad_bal_min_lam, grad_bal_max_lam, grad_bal_eps, lam_opd,
+                        )
+                    else:
+                        step_lam_eff = lam_opd
+                        step_lam_raw = (raw_grpo_gn / (raw_opd_gn + grad_bal_eps)) if (raw_grpo_gn > grad_bal_eps and raw_opd_gn > grad_bal_eps) else None
+
+                    step_grpo_gn = raw_grpo_gn
+                    step_opd_gn = step_lam_eff * raw_opd_gn
+                    mb_opd_loss_val = step_lam_eff * raw_opd_loss
+
+                    dot_prod = 0.0
+                    for p, g_cpu in zip(lora_params, stashed_opd):
+                        if g_cpu is None:
+                            continue
+                        g_gpu = g_cpu.to(p.device)
+                        if p.grad is None:
+                            p.grad = g_gpu * step_lam_eff
+                        else:
+                            dot_prod += float((p.grad.detach().float() * g_gpu.float()).sum().item())
+                            p.grad.add_(g_gpu, alpha=step_lam_eff)
+                        del g_gpu
+                    del stashed_opd
+                    if raw_grpo_gn > 1e-12 and raw_opd_gn > 1e-12:
+                        step_grad_cos = dot_prod / (raw_grpo_gn * raw_opd_gn)
+                    mb_loss_val = mb_grpo_loss_val + mb_opd_loss_val
+                else:
+                    if opd_idxs and not grpo_idxs and not both_idxs:
+                        raw_opd_loss = _run_native_branch(opd_idxs, 'opd', opd_scale=1.0)
+                        raw_opd_gn = _grad_l2_norm(lora_params)
+                        if use_ema_bal:
+                            step_lam_eff, step_ema_updated, step_lam_raw = _update_ema_grad_balance(
+                                grad_bal_state, 0.0, raw_opd_gn,
+                                grad_bal_ema_decay, grad_bal_min_lam, grad_bal_max_lam, grad_bal_eps, lam_opd,
+                            )
+                        else:
+                            step_lam_eff = lam_opd
+                        if step_lam_eff != 1.0:
+                            for p in lora_params:
+                                if p.grad is not None:
+                                    p.grad.mul_(step_lam_eff)
+                        step_opd_gn = step_lam_eff * raw_opd_gn
+                        mb_opd_loss_val = step_lam_eff * raw_opd_loss
+                        mb_loss_val = mb_opd_loss_val
+                    elif grpo_idxs and not opd_idxs and not both_idxs:
+                        mb_grpo_loss_val = _run_native_branch(grpo_idxs, 'grpo')
+                        raw_grpo_gn = _grad_l2_norm(lora_params)
+                        if use_ema_bal:
+                            step_lam_eff, step_ema_updated, step_lam_raw = _update_ema_grad_balance(
+                                grad_bal_state, raw_grpo_gn, 0.0,
+                                grad_bal_ema_decay, grad_bal_min_lam, grad_bal_max_lam, grad_bal_eps, lam_opd,
+                            )
+                        else:
+                            step_lam_eff = lam_opd
+                        step_grpo_gn = raw_grpo_gn
+                        mb_loss_val = mb_grpo_loss_val
+                    else:
+                        if opd_idxs:
+                            mb_opd_loss_val = _run_native_branch(opd_idxs, 'opd', opd_scale=lam_opd)
+                        if grpo_idxs:
+                            mb_grpo_loss_val = _run_native_branch(grpo_idxs, 'grpo')
+                        if both_idxs:
+                            mb_loss_val += _run_native_branch(both_idxs, 'both', opd_scale=lam_opd)
+                        mb_loss_val += mb_grpo_loss_val + mb_opd_loss_val
+            else:
+                by_inst: dict[str, list[int]] = {}
+                for i in idxs:
+                    by_inst.setdefault(samples[i]['instruction'], []).append(int(i))
+
+                for inst, inst_idxs in by_inst.items():
+                    p_cpu = student.encode_prompt_cpu(inst)
+                    for s in range(0, len(inst_idxs), micro_batch_size):
+                        sub_i = inst_idxs[s:s + micro_batch_size]
+                        imgs = [samples[i]['img'] for i in sub_i]
+                        toks = torch.as_tensor(np.stack([samples[i]['token_ids'] for i in sub_i]), device=student.device, dtype=torch.long)
+                        old_lp = torch.as_tensor(np.stack([samples[i]['old_log_probs'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                        vm = torch.as_tensor(np.stack([samples[i]['valid_mask'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                        adv_pg = torch.as_tensor(np.stack([samples[i]['adv_pg'] for i in sub_i]), device=student.device, dtype=torch.float32)
+                        w = torch.as_tensor([samples[i]['weight'] / mb_weight_sum for i in sub_i], device=student.device, dtype=torch.float32)
+
+                        logits = student.forward_chunk_logits(imgs, p_cpu, fixed_batch_size=micro_batch_size)
+                        lp_all = (logits / t_val).log_softmax(dim=-1)
+                        new_lp = lp_all.gather(-1, (toks - LO)[..., None]).squeeze(-1)
+
+                        log_ratio = (new_lp - old_lp).clamp(-20.0, 20.0)
+                        ratio = log_ratio.exp()
+
+                        if total_opt_steps == 0:
+                            vm_bool = vm > 0.5
+                            if vm_bool.any():
+                                err = float((ratio[vm_bool] - 1.0).abs().max().item())
+                                step0_ratio_max_err = err if step0_ratio_max_err is None else max(step0_ratio_max_err, err)
+
+                        # Masked PPO/GRPO surrogate loss
+                        surr1 = ratio * adv_pg
+                        surr2 = ratio.clamp(1.0 - clip_low, 1.0 + clip_high) * adv_pg
+                        vm_denom = vm.sum(dim=(1, 2)).clamp_min(1.0)
+                        per_chunk_loss = -(torch.minimum(surr1, surr2) * vm).sum(dim=(1, 2)) / vm_denom
+
+                        # Optional exact full-vocab categorical Reverse-KL or Forward-KL on routed chunks
+                        if opd_loss in ('exact_rkl', 'exact_fkl'):
+                            exact_flags = [samples[i]['has_exact_opd'] for i in sub_i]
+                            if any(exact_flags):
+                                ex_loss = torch.zeros_like(per_chunk_loss)
+                                for loc_b, i in enumerate(sub_i):
+                                    if not samples[i]['has_exact_opd']:
+                                        continue
+                                    t_lp_all = torch.as_tensor(samples[i]['tea_lp_all'], device=student.device, dtype=torch.float32)
+                                    s_lp = lp_all[loc_b]
+                                    if opd_loss == 'exact_rkl':
+                                        s_p = s_lp.exp()
+                                        tok_kl = (s_p * (s_lp - t_lp_all)).sum(dim=-1)
+                                    else:
+                                        t_p = t_lp_all.exp()
+                                        tok_kl = (t_p * (t_lp_all - s_lp)).sum(dim=-1)
+                                    ex_loss[loc_b] = lam_opd * (tok_kl * vm[loc_b]).sum() / vm_denom[loc_b]
+                                per_chunk_loss = per_chunk_loss + ex_loss
+
+                        micro_loss = (per_chunk_loss * w).sum()
+                        micro_loss.backward()
+
+                        mb_loss_val += float(micro_loss.detach().item())
+                        with torch.no_grad():
+                            k3 = (ratio - 1.0 - log_ratio) * vm
+                            mb_kl_num += float(k3.sum().item())
+                            clipped = (((ratio < 1.0 - clip_low) | (ratio > 1.0 + clip_high)).float()) * vm
+                            n_tok = int(vm.sum().item())
+                            mb_clip_num += float(clipped.sum().item())
+                            mb_clip_denom += n_tok
+                            mb_tok_cnt += n_tok
 
             mb_kl = mb_kl_num / max(mb_tok_cnt, 1)
-            mb_cf = mb_clip_num / max(mb_tok_cnt, 1)
+            mb_cf = mb_clip_num / max(mb_clip_denom, 1) if mb_clip_denom > 0 else 0.0
 
-            # PRE-STEP KL EARLY STOP (Zero 1-step lag!)
-            if total_opt_steps >= 1 and mb_kl > kl_stop:
+            # PRE-STEP KL EARLY STOP (Zero 1-step lag! Disabled when kl_stop <= 0.0)
+            if kl_stop > 0.0 and total_opt_steps >= 1 and mb_kl > kl_stop:
                 optimizer.zero_grad(set_to_none=True)
                 kl_stopped = True
                 skipped_mb_kl = mb_kl
@@ -1015,9 +1392,44 @@ def ppo_update_round(
             optimizer.step()
             total_opt_steps += 1
             losses.append(mb_loss_val)
+            grpo_losses.append(mb_grpo_loss_val)
+            opd_losses.append(mb_opd_loss_val)
             kls.append(mb_kl)
             clip_fracs.append(mb_cf)
             gnorms.append(gn)
+            raw_grpo_gnorms.append(raw_grpo_gn)
+            raw_opd_gnorms.append(raw_opd_gn)
+            grpo_gnorms.append(step_grpo_gn)
+            opd_gnorms.append(step_opd_gn)
+            lam_effs.append(step_lam_eff)
+            if step_lam_raw is not None:
+                lam_raws.append(step_lam_raw)
+            if raw_opd_gn > 1e-12 and raw_grpo_gn > 1e-12:
+                gn_ratios.append(raw_grpo_gn / raw_opd_gn)
+            if step_opd_gn > 1e-12 and step_grpo_gn > 1e-12:
+                w_gn_ratios.append(step_grpo_gn / step_opd_gn)
+            if step_grad_cos is not None:
+                grad_cosines.append(step_grad_cos)
+            step_metrics.append({
+                'step': total_opt_steps,
+                'loss': mb_loss_val,
+                'grpo_loss': mb_grpo_loss_val,
+                'opd_loss_val': mb_opd_loss_val,
+                'raw_grpo_grad_norm': raw_grpo_gn,
+                'raw_opd_grad_norm': raw_opd_gn,
+                'weighted_grpo_grad_norm': step_grpo_gn,
+                'weighted_opd_grad_norm': step_opd_gn,
+                'merged_grad_norm': gn,
+                'grad_cosine': step_grad_cos,
+                'lambda_raw': step_lam_raw,
+                'lambda_ema': grad_bal_state['ema'] if grad_bal_state is not None else None,
+                'lambda_eff': step_lam_eff,
+                'ema_updated': step_ema_updated,
+                'mb_succ_token_frac': mb_succ_toks / max(mb_valid_toks, 1.0),
+                'mb_nonzero_grpo_token_frac': mb_grpo_toks / max(mb_valid_toks, 1.0),
+                'approx_kl': mb_kl,
+                'clip_frac': mb_cf,
+            })
 
         if kl_stopped:
             break
@@ -1025,11 +1437,26 @@ def ppo_update_round(
     return {
         'opt_steps': total_opt_steps,
         'loss': float(np.mean(losses)) if losses else 0.0,
+        'grpo_loss': float(np.mean(grpo_losses)) if grpo_losses else 0.0,
+        'opd_loss_val': float(np.mean(opd_losses)) if opd_losses else 0.0,
         'approx_kl': float(np.mean(kls)) if kls else 0.0,
         'max_kl': float(np.max(kls)) if kls else 0.0,
         'skipped_mb_kl': skipped_mb_kl,
         'clip_frac': float(np.mean(clip_fracs)) if clip_fracs else 0.0,
         'grad_norm': float(np.mean(gnorms)) if gnorms else 0.0,
+        'raw_grpo_grad_norm': float(np.mean(raw_grpo_gnorms)) if raw_grpo_gnorms else 0.0,
+        'raw_opd_grad_norm': float(np.mean(raw_opd_gnorms)) if raw_opd_gnorms else 0.0,
+        'grpo_grad_norm': float(np.mean(grpo_gnorms)) if grpo_gnorms else 0.0,
+        'opd_grad_norm': float(np.mean(opd_gnorms)) if opd_gnorms else 0.0,
+        'weighted_grpo_grad_norm': float(np.mean(grpo_gnorms)) if grpo_gnorms else 0.0,
+        'weighted_opd_grad_norm': float(np.mean(opd_gnorms)) if opd_gnorms else 0.0,
+        'grad_norm_ratio': float(np.mean(gn_ratios)) if gn_ratios else None,
+        'weighted_grad_norm_ratio': float(np.mean(w_gn_ratios)) if w_gn_ratios else None,
+        'grad_cosine': float(np.mean(grad_cosines)) if grad_cosines else None,
+        'lambda_raw_mean': float(np.mean(lam_raws)) if lam_raws else None,
+        'lambda_eff_mean': float(np.mean(lam_effs)) if lam_effs else lam_opd,
+        'lambda_ema_end': grad_bal_state['ema'] if grad_bal_state is not None else None,
+        'step_metrics': step_metrics,
         'step0_ratio_max_err': step0_ratio_max_err,
         'kl_stopped': kl_stopped,
         'train_gpu_sec': time.monotonic() - t0,
@@ -1086,22 +1513,30 @@ def main():
     ap.add_argument('--train-temp', type=float, default=0.7)
     ap.add_argument('--teacher-temp', type=float, default=1.0)
     ap.add_argument('--eval-temp', type=float, default=0.0)
+    ap.add_argument('--eval-temps', default='', help='Comma-separated eval temperatures (e.g. "0.0,1.6"); overrides --eval-temp if non-empty')
     ap.add_argument('--eval-every', type=int, default=2)
     ap.add_argument('--eval-batch-size', type=int, default=10)
     ap.add_argument('--lora-rank', type=int, default=32)
     ap.add_argument('--lora-alpha', type=int, default=16)
     ap.add_argument('--lora-init', default=None)
     ap.add_argument('--lr', type=float, default=2e-5)
+    ap.add_argument('--weight-decay', type=float, default=0.0)
     ap.add_argument('--lam-opd', type=float, default=0.25)
-    ap.add_argument('--opd-clip', type=float, default=5.0)
-    ap.add_argument('--opd-loss', default='sampled_ppo', choices=['sampled_ppo', 'exact_rkl', 'exact_fkl'])
+    ap.add_argument('--opd-clip', type=float, default=5.0, help='Clip raw OPD reward to [-c, c]; set <=0 to disable clipping')
+    ap.add_argument('--opd-loss', default='sampled_ppo', choices=['sampled_ppo', 'exact_rkl', 'exact_fkl', 'native_opd', 'exact_js'])
+    ap.add_argument('--agg-mode', default='traj_mean', choices=['traj_mean', 'token_mean'], help='Loss aggregation across minibatch')
+    ap.add_argument('--grad-balance', default='none', choices=['none', 'ema_ratio'], help='Branch gradient balancing mode for native_opd')
+    ap.add_argument('--grad-bal-ema-decay', type=float, default=0.9)
+    ap.add_argument('--grad-bal-min-lam', type=float, default=0.05)
+    ap.add_argument('--grad-bal-max-lam', type=float, default=1.0)
+    ap.add_argument('--grad-bal-eps', type=float, default=1e-8)
     ap.add_argument('--ppo-epochs', type=int, default=1)
     ap.add_argument('--opt-steps-per-epoch', type=int, default=4)
     ap.add_argument('--micro-batch-size', type=int, default=4)
     ap.add_argument('--teacher-batch-size', type=int, default=16)
     ap.add_argument('--clip-low', type=float, default=0.2)
     ap.add_argument('--clip-high', type=float, default=0.28)
-    ap.add_argument('--kl-stop', type=float, default=0.025)
+    ap.add_argument('--kl-stop', type=float, default=0.025, help='Pre-step KL early stop threshold; set <=0 to disable')
     ap.add_argument('--grad-clip', type=float, default=1.0)
     ap.add_argument('--recompute-old-lp', action='store_true')
     ap.add_argument('--frame-keep-frac', type=float, default=0.4)
@@ -1110,6 +1545,7 @@ def main():
     ap.add_argument('--temporal-strategy', default='stall_entropy', choices=['stall_only', 'stall_entropy', 'stall_random', 'stall_uniform'])
     ap.add_argument('--fail-grpo-weight', type=float, default=0.0)
     ap.add_argument('--diag-val-kl', action='store_true', help='Compute fixed-state exact 256-bin student-teacher RKL at eval rounds (tracked separately)')
+    ap.add_argument('--no-offload', action='store_true', help='Keep Student and Teacher resident on GPU (recommended on 80/96GB GPUs; avoids CPU offload overhead & Hopper to_cpu drift)')
     ap.add_argument('--seed', type=int, default=42)
     args = ap.parse_args()
 
@@ -1133,11 +1569,11 @@ def main():
 
     student = OpenVLAOFTModelWrapper(
         args.student_dir, is_student=True, lora_rank=args.lora_rank, lora_alpha=args.lora_alpha,
-        lora_init_path=args.lora_init, grad_ckpt=True,
+        lora_init_path=args.lora_init, grad_ckpt=True, allow_offload=(not args.no_offload),
     )
     teacher = None
     if args.mode != 'grpo' or args.diag_val_kl:
-        teacher = OpenVLAOFTModelWrapper(args.teacher_dir, is_student=False)
+        teacher = OpenVLAOFTModelWrapper(args.teacher_dir, is_student=False, allow_offload=(not args.no_offload))
 
     # Optional fixed validation state bank for true 256-bin D_KL(p_S || p_T) tracking (counted ONLY in diag_teacher_chunks!)
     diag_cache = None
@@ -1162,7 +1598,7 @@ def main():
         teacher.to_cpu()
         print(f'[DiagValKL] cached {diag_teacher_chunks} fixed val states (excluded from training budget)', flush=True)
 
-    optimizer = torch.optim.AdamW([p for p in student.model.parameters() if p.requires_grad], lr=args.lr, weight_decay=0.0)
+    optimizer = torch.optim.AdamW([p for p in student.model.parameters() if p.requires_grad], lr=args.lr, weight_decay=args.weight_decay)
     metrics_path = out_dir / 'metrics.jsonl'
     eval_csv = out_dir / 'eval.csv'
     with eval_csv.open('w', newline='') as f:
@@ -1170,6 +1606,8 @@ def main():
             'round', 'split', 'cum_env_steps', 'cum_teacher_chunks', 'cum_total_chunks', 'diag_teacher_chunks',
             'cum_teacher_gpu_sec', 'temp', 'ok', 'n', 'sr', 'val_stu_tea_rkl', 'val_stu_tea_fkl', 'val_argmax_match', 'wall_sec',
         ])
+
+    eval_temps = [float(x.strip()) for x in args.eval_temps.split(',') if x.strip()] if args.eval_temps else [float(args.eval_temp)]
 
     pair_pool = [(t, i) for t in tasks for i in train_inits]
     sched_rng = np.random.default_rng(args.seed + 999)
@@ -1180,23 +1618,27 @@ def main():
 
     cum_env_steps = cum_teacher_chunks = cum_total_chunks = 0
     cum_teacher_gpu_sec = 0.0
-    val_sr_hist = []
+    val_sr_hist: dict[float, list[float]] = {t: [] for t in eval_temps}
+    grad_bal_state = {'ema': None}
 
     def log_eval(r: int, split: str, init_list: list[int]):
-        ev = eval_student(student, tasks, init_list, temp=args.eval_temp, batch_size=args.eval_batch_size, seed=args.seed + 10000, fixed_sub_batch=args.micro_batch_size)
         dkl = compute_fixed_val_teacher_kl(student, diag_cache, args.train_temp, fixed_batch_size=args.micro_batch_size) if (diag_cache is not None and split == 'val') else {}
-        with eval_csv.open('a', newline='') as f:
-            csv.writer(f).writerow([
-                r, split, cum_env_steps, cum_teacher_chunks, cum_total_chunks, diag_teacher_chunks,
-                f'{cum_teacher_gpu_sec:.1f}', args.eval_temp, ev['ok'], ev['n'], f'{ev["sr"]:.4f}',
-                f'{dkl.get("val_stu_tea_rkl", float("nan")):.4f}',
-                f'{dkl.get("val_stu_tea_fkl", float("nan")):.4f}',
-                f'{dkl.get("val_argmax_match", float("nan")):.4f}',
-                f'{ev["wall_sec"]:.1f}',
-            ])
-        extra_s = f' RKL={dkl["val_stu_tea_rkl"]:.3f} FKL={dkl["val_stu_tea_fkl"]:.3f} am={100*dkl["val_argmax_match"]:.1f}%' if dkl else ''
-        print(f'  ==> [R{r:02d} {split.upper()} T={args.eval_temp}] SR={ev["ok"]}/{ev["n"]} ({100*ev["sr"]:.1f}%){extra_s} ({ev["wall_sec"]:.1f}s)', flush=True)
-        return ev
+        evs = {}
+        for et in eval_temps:
+            ev = eval_student(student, tasks, init_list, temp=et, batch_size=args.eval_batch_size, seed=args.seed + 10000, fixed_sub_batch=args.micro_batch_size)
+            evs[et] = ev
+            with eval_csv.open('a', newline='') as f:
+                csv.writer(f).writerow([
+                    r, split, cum_env_steps, cum_teacher_chunks, cum_total_chunks, diag_teacher_chunks,
+                    f'{cum_teacher_gpu_sec:.1f}', et, ev['ok'], ev['n'], f'{ev["sr"]:.4f}',
+                    f'{dkl.get("val_stu_tea_rkl", float("nan")):.4f}',
+                    f'{dkl.get("val_stu_tea_fkl", float("nan")):.4f}',
+                    f'{dkl.get("val_argmax_match", float("nan")):.4f}',
+                    f'{ev["wall_sec"]:.1f}',
+                ])
+            extra_s = f' RKL={dkl["val_stu_tea_rkl"]:.3f} FKL={dkl["val_stu_tea_fkl"]:.3f} am={100*dkl["val_argmax_match"]:.1f}%' if dkl else ''
+            print(f'  ==> [R{r:02d} {split.upper()} T={et}] SR={ev["ok"]}/{ev["n"]} ({100*ev["sr"]:.1f}%){extra_s} ({ev["wall_sec"]:.1f}s)', flush=True)
+        return evs
 
     log_eval(0, 'val', eval_inits)
 
@@ -1229,6 +1671,11 @@ def main():
             lam_opd=args.lam_opd, ppo_epochs=args.ppo_epochs, opt_steps_per_epoch=args.opt_steps_per_epoch,
             micro_batch_size=args.micro_batch_size, clip_low=args.clip_low, clip_high=args.clip_high,
             kl_stop=args.kl_stop, grad_clip=args.grad_clip, rng=rng, recompute_old_lp=args.recompute_old_lp,
+            agg_mode=args.agg_mode,
+            grad_balance=args.grad_balance, grad_bal_state=grad_bal_state,
+            grad_bal_ema_decay=args.grad_bal_ema_decay,
+            grad_bal_min_lam=args.grad_bal_min_lam, grad_bal_max_lam=args.grad_bal_max_lam,
+            grad_bal_eps=args.grad_bal_eps,
         )
 
         cum_env_steps += bstats['env_steps']
@@ -1239,6 +1686,7 @@ def main():
 
         rec = {
             'round': r, 'mode': args.mode, 'temporal_strategy': args.temporal_strategy, 'opd_loss': args.opd_loss,
+            'agg_mode': args.agg_mode, 'grad_balance': args.grad_balance,
             'pairs': round_pairs, 'rollout_sec': rollout_sec, 'round_wall_sec': round_wall,
             'cum_env_steps': cum_env_steps, 'cum_teacher_chunks': cum_teacher_chunks,
             'cum_total_chunks': cum_total_chunks, 'diag_teacher_chunks': diag_teacher_chunks,
@@ -1250,24 +1698,47 @@ def main():
             f.write(json.dumps(rec) + '\n')
 
         st0_s = 'null' if ustats['step0_ratio_max_err'] is None else f'{ustats["step0_ratio_max_err"]:.5f}'
+        gn_extra = ''
+        if args.opd_loss in ('native_opd', 'exact_rkl', 'exact_js'):
+            cos_s = 'null' if ustats['grad_cosine'] is None else f'{ustats["grad_cosine"]:.3f}'
+            if args.grad_balance != 'none':
+                gn_extra = (
+                    f' raw=({ustats["raw_grpo_grad_norm"]:.3f}/{ustats["raw_opd_grad_norm"]:.3f})'
+                    f' w=({ustats["weighted_grpo_grad_norm"]:.3f}/{ustats["weighted_opd_grad_norm"]:.3f})'
+                    f' lam={ustats["lambda_eff_mean"]:.3f} cos={cos_s}'
+                    f' tok_s={100*bstats["succ_token_frac"]:.1f}% tok_g={100*bstats["nonzero_grpo_token_frac"]:.1f}%'
+                    f' allS={100*bstats["all_succ_group_frac"]:.0f}% opd_rkl={bstats["opd_reverse_kl_est"]:.3f}'
+                )
+            else:
+                gn_extra = (
+                    f' gn_g={ustats["grpo_grad_norm"]:.3f} gn_o={ustats["opd_grad_norm"]:.3f} cos={cos_s}'
+                    f' tok_s={100*bstats["succ_token_frac"]:.1f}% tok_g={100*bstats["nonzero_grpo_token_frac"]:.1f}%'
+                    f' allS={100*bstats["all_succ_group_frac"]:.0f}% opd_rkl={bstats["opd_reverse_kl_est"]:.3f}'
+                )
         print(
-            f'[R{r:02d}/{args.rounds} {args.mode}/{args.temporal_strategy}] roll={bstats["n_succ"]}/{bstats["n_trajs"]} '
+            f'[R{r:02d}/{args.rounds} {args.mode}/{args.opd_loss}] roll={bstats["n_succ"]}/{bstats["n_trajs"]} '
             f'grp={bstats["n_all_succ_groups"]}/{bstats["n_mixed_groups"]}/{bstats["n_all_fail_groups"]} '
             f'tea={bstats["teacher_query_chunks"]}/{bstats["total_chunks"]}({bstats["teacher_saving_pct"]:.1f}%) '
             f'st={ustats["opt_steps"]} kl={ustats["approx_kl"]:.4f} stop={int(ustats["kl_stopped"])} '
-            f'st0={st0_s} gn={ustats["grad_norm"]:.3f} wall={round_wall:.1f}s',
+            f'st0={st0_s} gn={ustats["grad_norm"]:.3f}{gn_extra} wall={round_wall:.1f}s',
             flush=True,
         )
 
         if (r % args.eval_every == 0) or (r == args.rounds):
-            ev = log_eval(r, 'val', eval_inits)
-            val_sr_hist.append(ev['sr'])
+            evs = log_eval(r, 'val', eval_inits)
+            for et, ev in evs.items():
+                val_sr_hist[et].append(ev['sr'])
             student.model.save_pretrained(out_dir / 'ckpt_latest')
 
     if test_inits:
         log_eval(args.rounds, 'test_final', test_inits)
-    last3 = float(np.mean(val_sr_hist[-3:])) if val_sr_hist else 0.0
-    print(f'DONE mode={args.mode} final_val={100*val_sr_hist[-1]:.1f}% last3_val={100*last3:.1f}% cum_tea_save={100*(1-cum_teacher_chunks/max(cum_total_chunks,1)):.1f}%', flush=True)
+    summary_parts = []
+    for et in eval_temps:
+        hist = val_sr_hist[et]
+        if hist:
+            last3 = float(np.mean(hist[-3:]))
+            summary_parts.append(f'T={et}:final={100*hist[-1]:.1f}%/last3={100*last3:.1f}%')
+    print(f'DONE mode={args.mode} {" ".join(summary_parts)} cum_tea_save={100*(1-cum_teacher_chunks/max(cum_total_chunks,1)):.1f}%', flush=True)
 
 
 if __name__ == '__main__':

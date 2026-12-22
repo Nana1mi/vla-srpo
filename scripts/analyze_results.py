@@ -90,8 +90,63 @@ def show_diag1():
         )
 
 
+def _show_diag_phase(title: str, sub: str, names: list[str]):
+    print("\n" + "=" * 80)
+    print(title)
+    print("=" * 80)
+    base = RES / sub
+    for name in names:
+        d = base / name
+        if not (d / "metrics.jsonl").exists():
+            continue
+        ms = [json.loads(l) for l in (d / "metrics.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        evs = list(csv.DictReader((d / "eval.csv").open("r", encoding="utf-8")))
+        ev0 = [float(r["sr"]) for r in evs if r["split"] == "val" and float(r["temp"]) == 0.0]
+        ev16 = [float(r["sr"]) for r in evs if r["split"] == "val" and float(r["temp"]) == 1.6]
+        rkl = [float(r["val_stu_tea_rkl"]) for r in evs if r["split"] == "val" and float(r["temp"]) == 0.0]
+        am = [float(r["val_argmax_match"]) for r in evs if r["split"] == "val" and float(r["temp"]) == 0.0]
+        roll = [m["rollout_sr"] for m in ms]
+        gng = sum(m["grpo_grad_norm"] for m in ms) / max(len(ms), 1)
+        gno = sum(m["opd_grad_norm"] for m in ms) / max(len(ms), 1)
+        cos_v = [m["grad_cosine"] for m in ms if m.get("grad_cosine") is not None]
+        cos_s = f"{sum(cos_v)/len(cos_v):+.4f}" if cos_v else "  n/a "
+        sv = ms[-1]["cum_teacher_saving_pct"]
+        st0 = max((m.get("step0_ratio_max_err") or 0.0) for m in ms)
+        m0 = sum(ev0[1:]) / max(len(ev0[1:]), 1) if len(ev0) > 1 else 0.0
+        l3_0 = sum(ev0[-3:]) / max(min(len(ev0), 3), 1) if ev0 else 0.0
+        m16 = sum(ev16[1:]) / max(len(ev16[1:]), 1) if len(ev16) > 1 else 0.0
+        l3_16 = sum(ev16[-3:]) / max(min(len(ev16), 3), 1) if ev16 else 0.0
+        print(
+            f"  {name:30s} | R={len(ms):2d}/30 | Roll={100*sum(roll)/len(roll):5.2f}% "
+            f"| V0(mean/l3)={100*m0:4.1f}/{100*l3_0:4.1f}% | V16(mean/l3)={100*m16:4.1f}/{100*l3_16:4.1f}% "
+            f"| RKL {rkl[0]:.3f}->{rkl[-1]:.3f} ({rkl[-1]-rkl[0]:+.3f}) | am {100*am[0]:4.1f}->{100*am[-1]:4.1f}% "
+            f"| save={sv:5.1f}% | gn=({gng:.3f}/{gno:.3f}) cos={cos_s} st0={st0:.5f}"
+        )
+
+
 if __name__ == "__main__":
     show_phase0()
     show_phase2a()
     show_diag0()
     show_diag1()
+    _show_diag_phase(
+        "PHASE 2-DIAG 2: NATIVE SAMPLED REVERSE-KL — FULL OPD vs DECOUPLED SRPO vs EMA GRADBAL (T2)",
+        "phase2_diag2_sampled_rkl",
+        [
+            "seed42_4090_full_native_opd",
+            "seed42_4090_srpo_decoupled",
+            "seed43_5090_full_native_opd",
+            "seed43_5090_srpo_decoupled",
+            "seed42_h20_srpo_gradbal_ema",
+        ],
+    )
+    _show_diag_phase(
+        "PHASE 2-DIAG 3: EXACT 256-BIN REVERSE-KL — FULL OPD vs DECOUPLED SRPO (LIVE SNAPSHOT, T2)",
+        "phase2_diag3_exact_rkl",
+        [
+            "seed42_4090_full_exact_rkl",
+            "seed42_4090_srpo_exact_rkl",
+            "seed43_5090_full_exact_rkl",
+            "seed43_5090_srpo_exact_rkl",
+        ],
+    )

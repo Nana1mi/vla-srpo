@@ -1,0 +1,5 @@
+round,split,cum_env_steps,cum_teacher_chunks,cum_total_chunks,diag_teacher_chunks,cum_teacher_gpu_sec,temp,ok,n,sr,val_stu_tea_rkl,val_stu_tea_fkl,val_argmax_match,wall_sec
+0,val,0,0,0,32,0.0,0.0,6,10,0.6000,2.4755,5.7082,0.4063,106.1
+0,val,0,0,0,32,0.0,1.6,7,10,0.7000,2.4755,5.7082,0.4063,93.9
+3,val,34756,4368,4368,32,126.0,0.0,4,10,0.4000,2.4462,5.6696,0.4063,108.5
+3,val,34756,4368,4368,32,126.0,1.6,4,10,0.4000,2.4462,5.6696,0.4063,112.3

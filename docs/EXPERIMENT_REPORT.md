@@ -170,16 +170,52 @@
 
 ---
 
-## 八、下一步实验路线图（待启动）
+## 八、Phase 2-Diag 2：对齐 RLinf 原生 Reverse-KL 与解耦 SRPO（30 轮完整终盘 + EMA 梯度平衡）
 
-### Step 1：Phase 2-Diag 2（T2 4 卡快速验证，8 轮 ~1 小时，`40–49` 继续封存）
-1. **Card 0 (`exact_fkl` + 教师置信门控)**：`full_opd`、`tea_ent ≤ 1.0`、`T_stu=T_tea=0.7`、`lr=1e-5`、`kl_stop=0.05` — 验证滤掉盲区后 `exact_fkl` 能否干净拉升 T2 至 `75–85%+`。
-2. **Card 1 (`exact_rkl` + 教师置信门控)**：`full_opd`、`tea_ent ≤ 1.0`、`T_stu=T_tea=1.0`、`lr=1e-5`、`kl_stop=0.05` — 同机对照精确无方差 Reverse-KL。
-3. **Card 2（对齐 VLA-OPD 论文原配方）**：`full_opd`、`sampled_ppo`、`T_stu=T_tea=1.6`、`lam_opd=1.0`、`opd_clip=10.0`、`lr=1e-5`、`kl_stop=0.05` — 验证高采样温度匹配是否恢复 `sampled_ppo` 有效学习。
-4. **Card 3（事前早期窗口路由前瞻验证）**：`early_prefix`（仅查失败轨迹前 40%，直省 ~75% 教师查询）+ `exact_fkl` + `tea_ent ≤ 1.0` — 检验事前跳过盲区能否省 75% 算力且追平/反超 Full-OPD。
+### 8.1 对照 RLinf 官方源码定位 Phase 2-Diag 1 失灵的 5 项根因
+核验 RLinf 官方源码（`compute_opd_actor_loss`、`compute_opd_advantages`、`embodied_fsdp_actor_worker.py`、`libero_10_opd_openvlaoft.yaml`）后，确认 Phase 2-Diag 1 未能复现原生 VLA-OPD 的 5 项关键差异：
+1. **损失形式**：官方为纯策略梯度 `masked_mean_ratio(-logprobs * opd_rewards.detach())`，无 PPO ratio/clip、无 `kl_stop`、无 `[-5, 5]` 裁剪、无 `0.25` 缩放；
+2. **师生温度失配**：官方 rollout、教师打分、Actor 更新严格共用 **`T=1.6`**；Phase 2-Diag 1 误用 `T_stu=0.7 / T_tea=1.0`，即使师生 logits 完全一致也会产生负偏移惩罚正确动作；
+3. **损失聚合口径**：官方采用 `token-mean`（分母为该 step 全部有效动作 token 数）；
+4. **更新规模与权重衰减**：官方采用 `weight_decay=0.01`, `grad_clip=1.0`，并持续训练 30–50+ 轮；
+5. **SRPO 损失解耦**：将 SRPO 改写为严格独立的双分支目标：
+   $$\mathcal{L}_{\mathrm{SRPO}} = \mathcal{L}_{\mathrm{GRPO}}^{\mathrm{success}} + \lambda \, \mathcal{L}_{\mathrm{NativeOPD}}^{\mathrm{failure}}$$
+   并采用无额外 GPU 显存开销的**分分支累积 + CPU 暂存**实现，精确记录每步 `grpo_grad_norm`、`opd_grad_norm`、`grad_cosine`、`succ_token_frac`、`nonzero_grpo_token_frac` 与 `all_succ_group_frac`。
 
-### Step 2：Phase 2B（正式等预算对照与多任务泛化）
-锁定 Phase 2-Diag 2 中稳定提分的基础蒸馏配方后，开展：
-- 严格等预算四方法主对照：`Early/Temporal Routing` vs `Random-Matched` vs `Uniform-Matched` vs `Hard Routing` vs `GRPO + Full OPD` vs `Pure GRPO`；
-- 多 seed（Seed 42/43/44）跨机互换消除硬件偏差；
-- 多任务难度分档评测（`T2` 路由效率档、`T3` 平衡档、`T5` 高差距困难档、`T4/T8/T9` 零启动全败救援档），最终在严格封存的 `test inits 40–49` 统一解锁正式报告。
+### 8.2 完整 30 轮双 Seed 配对终盘结果（Task 2，同机同卡配对，`test 40–49` 封存）
+统一配置：`T2`、`rounds=30`、`8 groups × 4 trajs = 32 trajs/rd`、`T_stu=T_tea=1.6`、`lr=5e-6`、`wd=0.01`、`grad_clip=1.0`、`opd_clip=0`、`kl_stop=0`、`agg_mode=token_mean`、`eval_temps=0.0,1.6`（每 3 轮）。全部 120 轮 `max_st0 = 0.00000` 零漂移：
+
+| 组别（Seed / GPU） | 进度 | Val `T=0.0` (R3..30均 / 近3次 / 终轮) | Val `T=1.6` (R3..30均 / 近3次 / 终轮) | Rollout SR (`全期` / `R1-10→R11-20→R21-30`) | RKL 降幅 & `am` | 累计教师节省 | `gn_g / gn_o` & `cos` |
+|---|---|---:|---:|---|---|---|---|
+| `seed42_4090_full_native_opd` | ✅ 30/30 | `42.0%` / `50.0%` / `50%` | `40.0%` / `43.3%` / `40%` | `53.8%` (`48.4→53.8→59.1%`) | `-0.451` (`50.6→55.4%`) | `0.0%` | `0.000 / 3.519` / — |
+| `seed42_4090_srpo_decoupled` | ✅ 30/30 | **`48.0%`** / **`56.7%`** / `40%` | **`47.0%`** / `36.7%` / **`50%`** | `53.4%` (`51.3→51.6→57.5%`) | `-0.308` (`50.6→54.0%`) | **34.5%** | `0.288 / 2.817` (`9.8×`) / `-0.012` |
+| `seed43_5090_full_native_opd` | ✅ 30/30 | `51.0%` / **`56.7%`** / `50%` | `56.0%` / **`70.0%`** / **`80%`** | `53.4%` (`51.9→51.6→56.9%`) | `-0.285` (`40.6→43.0%`) | `0.0%` | `0.000 / 3.112` / — |
+| `seed43_5090_srpo_decoupled` | ✅ 30/30 | `47.0%` / `46.7%` / `50%` | `55.0%` / `50.0%` / `60%` | **`54.2%`** (`55.6→50.3→56.6%`) | `-0.200` (`40.6→41.6%`) | **35.3%** | `0.246 / 2.495` (`10.1×`) / `-0.007` |
+| **双 Seed 均值：Full OPD** | 30/30 | `46.5%` / **`53.3%`** / `50.0%` | `48.0%` / **`56.7%`** / **`60.0%`** | `53.60%` (`50.2→52.7→58.0%`) | **`-0.368`** | `0.0%` | — |
+| **双 Seed 均值：SRPO** | 30/30 | **`47.5%`** / `51.7%` / `45.0%` | **`51.0%`** / `43.3%` / `55.0%` | **`53.80%`** (`53.4→50.9→57.0%`) | `-0.254` | **34.9%** | **10.0×** / `-0.009` |
+| `seed42_h20_srpo_gradbal_ema` | R22/30 | `51.4%` / `46.7%` / `40%` | `48.6%` / `56.7%` / **`70%`** | `53.0%` (R22 达 `68.8%`) | `-0.079` (`41.3→42.0%`) | **35.2%** | raw `0.30/2.84`→w `0.30/0.31` |
+
+### 8.3 核心机理发现
+1. **10× 跨分支梯度失衡 + 近似正交（无明显方向冲突）**：在两颗 Seed 共 60 轮中，$\|g_{\mathrm{OPD}}\| / \|g_{\mathrm{GRPO}}\|$ 长期稳定在 `9.8×–10.1×`，而梯度余弦为 `-0.012 / -0.007`。当成功率升至 `71.9%`（s42 R25，全成功组占 `50%`）时，由于全成功组 GRPO 优势归零，失衡反升至 **15.6×**。
+2. **强制 EMA 1:1 梯度平衡（H20 `SRPO-GradBal`）的诊断结论**：在 96G H20 上实测发现 `torch 2.14.1+cu130` 的 `to_cpu()/to_gpu()` 会引发 `1.346 nat` 漂移，新增 `--no-offload` 师生同驻后彻底修复至 `st0=0.00000`。EMA 平衡将 `lam` 稳定在 `0.10–0.13` 并精确实现 `w_g ≈ w_o`，但将 OPD 压低近 9 倍后，固定态 RKL 21 轮仅降 `-0.079`，表明**强行压低教师信号会减慢知识吸收，核心矛盾是 Sampled RKL 自身的高采样方差**。
+
+---
+
+## 九、Phase 2-Diag 3（进行中）：Exact 256-bin Reverse-KL 精确分布蒸馏
+
+### 9.1 理论依据（GKD + OpenVLA-OFT 并行 chunk 精确分解）
+在 OpenVLA-OFT 并行双向 8-chunk 解码中，同一 chunk 内 56 个动作 token 条件独立且每个维度仅 256 个离散桶，因此全桶 **Exact Reverse-KL** $\sum_{b=1}^{256} P_\theta(b)\log(P_\theta(b)/Q(b))$ 是无近似的精确 chunk 级 Reverse-KL，也是 Sampled Reverse-KL 梯度的精确 Rao-Blackwell 零方差期望（自动减基线 $D_{\mathrm{RKL}}$，并消除单轮内第 2–4 步的旧 `old_lp` 过时偏差，且零额外教师前向开销）。
+
+### 9.2 首批实时快照（R4–R5 / 30，与 Phase 2-Diag 2 构成严格 2×2 控制变量矩阵）
+- **OPD 梯度方差直接腰斩（-48% ~ -58%）**：在逐条完全相同的 R1 轨迹上，Full OPD `gn_o` 从 `4.04 / 3.48` 降至 **`2.10 / 1.71`**；SRPO `gn_o` 从 `2.70 / 2.20` 降至 **`1.25 / 0.92`**，**无需显式归一化即令跨分支失衡从 `7.2×–9.2×` 自动缩至 `3.3×–3.8×`**（前 4–5 轮均值 `4.1×–4.2×`）。
+- **RKL 收敛速度翻倍（2.0×–2.2×）**：前 3 轮固定态 RKL 降幅由 Sampled RKL 的 `-0.027 / -0.021 / -0.018 / -0.014` 跃升至 **`-0.053 / -0.042 / -0.029 / -0.031`**，且 s42 Full OPD 彻底消除了上轮 R3 贪心验证暴跌至 `20%` 的现象。
+- **下一步**：待 Phase 2-Diag 3 四卡与 H20-1 全部完成 30 轮后，更新终盘 2×2 汇总表，并视结果依次推进 **Exact JS 散度**、**时间步预过滤路由** 与 **封存测试集（`40–49`）多任务正式评测**。
+
+---
+
+## 十、相关文献核对与差异定位
+- **Sample-Routed SRPO** ([arXiv:2604.02288](https://arxiv.org/abs/2604.02288))：LLM 领域提出成功 GRPO + 失败自蒸馏路由（采用 JS 散度）。
+- **VLA SRPO (V-JEPA 2)**：*SRPO: Self-Referential Policy Optimization for Vision-Language-Action Models*（世界模型进展奖励，与本仓库路由机制不同）。
+- **VLA-OPD** ([arXiv:2603.26666](https://arxiv.org/abs/2603.26666)) & **GKD** ([arXiv:2306.13649](https://arxiv.org/abs/2306.13649)) & **ReOPD** ([arXiv:2612.26675](https://arxiv.org/abs/2612.26675)) & **VLA-MOPD** ([arXiv:2611.12286](https://arxiv.org/abs/2611.12286))：分别代表 VLA Sampled Reverse-KL OPD、全词表 Exact RKL/JS OPD 以及阶段自适应 OPD+RL（ReOPD 报 LIBERO-Long 95.2%）。
+- **UA-OPD** (Diff4RL @ RSS 2026W) & **SCOUT** ([arXiv:2609.38360](https://arxiv.org/abs/2609.38360))：分别研究具身策略教师不确定性截断与长前缀教师熵差距问题。
+- **梯度平衡相关**：GradNorm ([arXiv:1711.02257](https://arxiv.org/abs/1711.02257))、Follow the Bisector ([arXiv:2007.06937](https://arxiv.org/abs/2007.06937))、GAPO ([arXiv:2507.01915](https://arxiv.org/abs/2507.01915))、Outcome-Routed dLLM ([arXiv:2610.19271](https://arxiv.org/abs/2610.19271))。
