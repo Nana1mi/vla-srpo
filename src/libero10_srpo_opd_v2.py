@@ -797,6 +797,10 @@ def _import_runtime():
     from openvla.modeling_prismatic import OpenVLAConfig, OpenVLAForActionPrediction
 
     OpenVLAForActionPrediction._supports_sdpa = True
+    # Disable Hopper cuDNN SDPA backend which exhibits up to 1.35 nat no_grad vs with_grad drift on torch 2.14+cu130;
+    # Flash/MemEff SDPA preserves exact 0.00000 parity at full speed.
+    if hasattr(torch.backends.cuda, 'enable_cudnn_sdp'):
+        torch.backends.cuda.enable_cudnn_sdp(False)
     return torch, F, Image, LoraConfig, PeftModel, get_peft_model, LlamaTokenizerFast, OpenVLAConfig, OpenVLAForActionPrediction
 
 
