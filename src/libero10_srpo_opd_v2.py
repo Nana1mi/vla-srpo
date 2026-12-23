@@ -1796,6 +1796,7 @@ def build_training_batch(
         'n_active_chunks': len(samples),
         'n_grpo_chunks': n_grpo_chunks,
         'n_opd_chunks': n_opd_chunks,
+        'all_strata': _count_strata(trajs, [np.ones(len(tr.imgs), dtype=bool) for tr in trajs]),
         'q_strata': q_strata,
         'train_strata': train_strata,
         'student_ent_mean': float(np.mean([tr.student_ent.mean() for tr in trajs])),
