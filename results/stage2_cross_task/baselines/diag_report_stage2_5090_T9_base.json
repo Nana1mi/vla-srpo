@@ -574,10 +574,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 0.005139862187206745,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           },
@@ -734,10 +734,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 0.02582101710140705,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           }
@@ -1296,10 +1296,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 0.00033459404949098825,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           },
@@ -1456,10 +1456,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 0.0022209130693227053,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           }
@@ -4639,10 +4639,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 0.0003025552141480148,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           },
@@ -4799,10 +4799,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 0.0010632933117449284,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           }
@@ -5361,10 +5361,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 1.7818401829572394e-05,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           },
@@ -5521,10 +5521,10 @@
                 "grip_bin_match": 1.0,
                 "grip_open_prob_mae": 9.00145314517431e-05,
                 "tea_switch_chunks": 0,
-                "stu_also_switch_rate": NaN,
-                "intra_chunk_switch_step_err": NaN,
+                "stu_also_switch_rate": null,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
-                "grip_match_when_tea_closed": NaN
+                "grip_match_when_tea_closed": null
               }
             }
           }

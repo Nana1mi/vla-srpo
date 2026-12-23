@@ -255,12 +255,17 @@ def compute_dim_metrics_subset(
                 else:
                     s_sw_on_t.append(0.0)
             entry["tea_switch_chunks"] = int(len(t_sw_chunks))
-            entry["stu_also_switch_rate"] = float(np.mean(s_sw_on_t)) if s_sw_on_t else float("nan")
-            entry["intra_chunk_switch_step_err"] = float(np.mean(timing_errs)) if timing_errs else float("nan")
-            # Separate match on teacher-closed vs teacher-open frames
+            entry["n_timing_errs"] = int(len(timing_errs))
+            entry["stu_also_switch_rate"] = float(np.mean(s_sw_on_t)) if s_sw_on_t else None
+            entry["intra_chunk_switch_step_err"] = float(np.mean(timing_errs)) if timing_errs else None
+            # Separate match on teacher-closed vs teacher-open frames (strict null when 0 valid steps)
             t_closed_mask = ~t_open
-            entry["grip_match_when_tea_open"] = float((s_open[t_open] == t_open[t_open]).mean()) if t_open.any() else float("nan")
-            entry["grip_match_when_tea_closed"] = float((s_open[t_closed_mask] == t_open[t_closed_mask]).mean()) if t_closed_mask.any() else float("nan")
+            n_open = int(t_open.sum())
+            n_closed = int(t_closed_mask.sum())
+            entry["n_tea_open_steps"] = n_open
+            entry["n_tea_closed_steps"] = n_closed
+            entry["grip_match_when_tea_open"] = float((s_open[t_open] == t_open[t_open]).mean()) if n_open > 0 else None
+            entry["grip_match_when_tea_closed"] = float((s_open[t_closed_mask] == t_open[t_closed_mask]).mean()) if n_closed > 0 else None
         per_dim[name] = entry
 
     return {
@@ -659,7 +664,9 @@ def main():
             print(f"  [640-Bank T=1.6 ALL] RKL={o16['overall_rkl']:.4f} FKL={o16['overall_fkl']:.4f} am={100*o16['overall_argmax_match']:.2f}%", flush=True)
             for dn in DIM_NAMES:
                 dm = o16["per_dim"][dn]
-                extra = f" bin={100*dm['grip_bin_match']:.1f}% sw_err={dm['intra_chunk_switch_step_err']:.2f}" if dn == "Gripper" else ""
+                sw_e = dm.get("intra_chunk_switch_step_err")
+                sw_s = "null" if sw_e is None else f"{sw_e:.2f}"
+                extra = f" bin={100*dm['grip_bin_match']:.1f}% sw_err={sw_s}" if dn == "Gripper" else ""
                 print(f"    {dn:7s}: RKL={dm['rkl']:.4f} am={100*dm['argmax_match']:.1f}% mae_am={dm['decoded_am_mae']:.4f} mae_exp={dm['decoded_exp_mae']:.4f} H_s={dm['stu_ent']:.2f} H_t={dm['tea_ent']:.2f}{extra}", flush=True)
         else:
             # Self-consistency check + teacher entropy profile across all 7 dims
@@ -686,7 +693,7 @@ def main():
                 )
         entry["total_wall_sec"] = round(time.monotonic() - t0, 1)
         report["models"][name] = entry
-        out_path.write_text(json.dumps(report, indent=2))
+        out_path.write_text(json.dumps(report, indent=2, allow_nan=False))
 
         del w
         gc.collect()

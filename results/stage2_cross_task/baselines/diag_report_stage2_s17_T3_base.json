@@ -735,7 +735,7 @@
                 "grip_open_prob_mae": 0.02035832405090332,
                 "tea_switch_chunks": 1,
                 "stu_also_switch_rate": 0.0,
-                "intra_chunk_switch_step_err": NaN,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
                 "grip_match_when_tea_closed": 0.0
               }
@@ -1457,7 +1457,7 @@
                 "grip_open_prob_mae": 0.004955494310706854,
                 "tea_switch_chunks": 1,
                 "stu_also_switch_rate": 0.0,
-                "intra_chunk_switch_step_err": NaN,
+                "intra_chunk_switch_step_err": null,
                 "grip_match_when_tea_open": 1.0,
                 "grip_match_when_tea_closed": 0.0
               }
