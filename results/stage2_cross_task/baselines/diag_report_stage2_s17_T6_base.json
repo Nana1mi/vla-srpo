@@ -1,0 +1,7092 @@
+{
+  "bank_path": "v2/diag_640/diag_bank_T6_val640.npz",
+  "n_states": 640,
+  "n_succ_states": 0,
+  "n_fail_states": 640,
+  "val_inits": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "models": {
+    "student_r0": {
+      "kind": "base",
+      "path": "",
+      "bank_7dim": {
+        "T1.6": {
+          "all": {
+            "n_states": 640,
+            "overall_rkl": 2.471414804458618,
+            "overall_fkl": 5.840388774871826,
+            "overall_argmax_match": 0.5352957589285714,
+            "overall_stu_ent": 0.5634596943855286,
+            "overall_tea_ent": 2.5201447010040283,
+            "per_dim": {
+              "dX": {
+                "rkl": 2.7993037700653076,
+                "fkl": 5.284093379974365,
+                "argmax_match": 0.407421875,
+                "decoded_am_mae": 0.0897970760569853,
+                "decoded_exp_mae": 0.08114025152759194,
+                "stu_ent": 0.790681004524231,
+                "tea_ent": 2.6624956130981445
+              },
+              "dY": {
+                "rkl": 2.7409567832946777,
+                "fkl": 6.1199445724487305,
+                "argmax_match": 0.45625,
+                "decoded_am_mae": 0.0733287453543687,
+                "decoded_exp_mae": 0.06137843697714257,
+                "stu_ent": 0.5576680898666382,
+                "tea_ent": 2.635401964187622
+              },
+              "dZ": {
+                "rkl": 3.153017997741699,
+                "fkl": 5.55387020111084,
+                "argmax_match": 0.362890625,
+                "decoded_am_mae": 0.14384764671211553,
+                "decoded_exp_mae": 0.11821163305183244,
+                "stu_ent": 0.8402530550956726,
+                "tea_ent": 2.7355215549468994
+              },
+              "RotX": {
+                "rkl": 2.5152368545532227,
+                "fkl": 6.3791046142578125,
+                "argmax_match": 0.6435546875,
+                "decoded_am_mae": 0.01078684410632716,
+                "decoded_exp_mae": 0.009074153213330062,
+                "stu_ent": 0.3367098271846771,
+                "tea_ent": 2.503037691116333
+              },
+              "RotY": {
+                "rkl": 3.014664888381958,
+                "fkl": 5.5957536697387695,
+                "argmax_match": 0.43828125,
+                "decoded_am_mae": 0.020099856359124472,
+                "decoded_exp_mae": 0.015754178648629723,
+                "stu_ent": 0.7568262815475464,
+                "tea_ent": 2.843337297439575
+              },
+              "RotZ": {
+                "rkl": 2.3304524421691895,
+                "fkl": 5.631987571716309,
+                "argmax_match": 0.5779296875,
+                "decoded_am_mae": 0.011160182497811085,
+                "decoded_exp_mae": 0.010991455532256885,
+                "stu_ent": 0.5767393112182617,
+                "tea_ent": 2.469085216522217
+              },
+              "Gripper": {
+                "rkl": 0.7462707757949829,
+                "fkl": 6.317963600158691,
+                "argmax_match": 0.8607421875,
+                "decoded_am_mae": 0.13871170343137257,
+                "decoded_exp_mae": 0.1871460276737826,
+                "stu_ent": 0.08534017950296402,
+                "tea_ent": 1.7921340465545654,
+                "grip_bin_match": 0.8607421875,
+                "grip_open_prob_mae": 0.1865115910768509,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.6802030456852792,
+                "intra_chunk_switch_step_err": 0.9925373134328358,
+                "grip_match_when_tea_open": 0.8209309220278683,
+                "grip_match_when_tea_closed": 0.9376073268460218
+              }
+            }
+          },
+          "fail_trajs": {
+            "n_states": 640,
+            "overall_rkl": 2.471414804458618,
+            "overall_fkl": 5.840388774871826,
+            "overall_argmax_match": 0.5352957589285714,
+            "overall_stu_ent": 0.5634596943855286,
+            "overall_tea_ent": 2.5201447010040283,
+            "per_dim": {
+              "dX": {
+                "rkl": 2.7993037700653076,
+                "fkl": 5.284093379974365,
+                "argmax_match": 0.407421875,
+                "decoded_am_mae": 0.0897970760569853,
+                "decoded_exp_mae": 0.08114025152759194,
+                "stu_ent": 0.790681004524231,
+                "tea_ent": 2.6624956130981445
+              },
+              "dY": {
+                "rkl": 2.7409567832946777,
+                "fkl": 6.1199445724487305,
+                "argmax_match": 0.45625,
+                "decoded_am_mae": 0.0733287453543687,
+                "decoded_exp_mae": 0.06137843697714257,
+                "stu_ent": 0.5576680898666382,
+                "tea_ent": 2.635401964187622
+              },
+              "dZ": {
+                "rkl": 3.153017997741699,
+                "fkl": 5.55387020111084,
+                "argmax_match": 0.362890625,
+                "decoded_am_mae": 0.14384764671211553,
+                "decoded_exp_mae": 0.11821163305183244,
+                "stu_ent": 0.8402530550956726,
+                "tea_ent": 2.7355215549468994
+              },
+              "RotX": {
+                "rkl": 2.5152368545532227,
+                "fkl": 6.3791046142578125,
+                "argmax_match": 0.6435546875,
+                "decoded_am_mae": 0.01078684410632716,
+                "decoded_exp_mae": 0.009074153213330062,
+                "stu_ent": 0.3367098271846771,
+                "tea_ent": 2.503037691116333
+              },
+              "RotY": {
+                "rkl": 3.014664888381958,
+                "fkl": 5.5957536697387695,
+                "argmax_match": 0.43828125,
+                "decoded_am_mae": 0.020099856359124472,
+                "decoded_exp_mae": 0.015754178648629723,
+                "stu_ent": 0.7568262815475464,
+                "tea_ent": 2.843337297439575
+              },
+              "RotZ": {
+                "rkl": 2.3304524421691895,
+                "fkl": 5.631987571716309,
+                "argmax_match": 0.5779296875,
+                "decoded_am_mae": 0.011160182497811085,
+                "decoded_exp_mae": 0.010991455532256885,
+                "stu_ent": 0.5767393112182617,
+                "tea_ent": 2.469085216522217
+              },
+              "Gripper": {
+                "rkl": 0.7462707757949829,
+                "fkl": 6.317963600158691,
+                "argmax_match": 0.8607421875,
+                "decoded_am_mae": 0.13871170343137257,
+                "decoded_exp_mae": 0.1871460276737826,
+                "stu_ent": 0.08534017950296402,
+                "tea_ent": 1.7921340465545654,
+                "grip_bin_match": 0.8607421875,
+                "grip_open_prob_mae": 0.1865115910768509,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.6802030456852792,
+                "intra_chunk_switch_step_err": 0.9925373134328358,
+                "grip_match_when_tea_open": 0.8209309220278683,
+                "grip_match_when_tea_closed": 0.9376073268460218
+              }
+            }
+          },
+          "fail_early": {
+            "n_states": 240,
+            "overall_rkl": 2.2712318897247314,
+            "overall_fkl": 3.3227243423461914,
+            "overall_argmax_match": 0.5885416666666666,
+            "overall_stu_ent": 0.4218704104423523,
+            "overall_tea_ent": 0.9607645869255066,
+            "per_dim": {
+              "dX": {
+                "rkl": 2.563289165496826,
+                "fkl": 3.393613338470459,
+                "argmax_match": 0.5239583333333333,
+                "decoded_am_mae": 0.04964096966911765,
+                "decoded_exp_mae": 0.05093216118845978,
+                "stu_ent": 0.5301081538200378,
+                "tea_ent": 0.9734755754470825
+              },
+              "dY": {
+                "rkl": 2.5578885078430176,
+                "fkl": 3.525970935821533,
+                "argmax_match": 0.4890625,
+                "decoded_am_mae": 0.05042990686749323,
+                "decoded_exp_mae": 0.043425860659165934,
+                "stu_ent": 0.5023740530014038,
+                "tea_ent": 1.0487021207809448
+              },
+              "dZ": {
+                "rkl": 3.2275640964508057,
+                "fkl": 3.9382197856903076,
+                "argmax_match": 0.4005208333333333,
+                "decoded_am_mae": 0.07145417577787942,
+                "decoded_exp_mae": 0.06221411307647977,
+                "stu_ent": 0.6454820036888123,
+                "tea_ent": 1.1257959604263306
+              },
+              "RotX": {
+                "rkl": 2.8554484844207764,
+                "fkl": 4.039042949676514,
+                "argmax_match": 0.5848958333333333,
+                "decoded_am_mae": 0.005974776673988968,
+                "decoded_exp_mae": 0.0062083815630260076,
+                "stu_ent": 0.40427812933921814,
+                "tea_ent": 1.0263302326202393
+              },
+              "RotY": {
+                "rkl": 2.5744354724884033,
+                "fkl": 3.606442451477051,
+                "argmax_match": 0.5145833333333333,
+                "decoded_am_mae": 0.012616149898594109,
+                "decoded_exp_mae": 0.011263623080953496,
+                "stu_ent": 0.5323067903518677,
+                "tea_ent": 1.1802525520324707
+              },
+              "RotZ": {
+                "rkl": 1.794769048690796,
+                "fkl": 2.8815414905548096,
+                "argmax_match": 0.6979166666666666,
+                "decoded_am_mae": 0.005063246230235677,
+                "decoded_exp_mae": 0.005493553452717932,
+                "stu_ent": 0.3003620207309723,
+                "tea_ent": 0.849118173122406
+              },
+              "Gripper": {
+                "rkl": 0.32522815465927124,
+                "fkl": 1.8742401599884033,
+                "argmax_match": 0.9088541666666666,
+                "decoded_am_mae": 0.09078839869281045,
+                "decoded_exp_mae": 0.09337176401094131,
+                "stu_ent": 0.03818177804350853,
+                "tea_ent": 0.5216771364212036,
+                "grip_bin_match": 0.9088541666666666,
+                "grip_open_prob_mae": 0.0944303646683693,
+                "tea_switch_chunks": 48,
+                "stu_also_switch_rate": 0.7083333333333334,
+                "intra_chunk_switch_step_err": 1.0294117647058822,
+                "grip_match_when_tea_open": 0.8782608695652174,
+                "grip_match_when_tea_closed": 0.9545454545454546
+              }
+            }
+          },
+          "fail_mid": {
+            "n_states": 160,
+            "overall_rkl": 2.415709972381592,
+            "overall_fkl": 4.332181453704834,
+            "overall_argmax_match": 0.5485491071428571,
+            "overall_stu_ent": 0.6075634360313416,
+            "overall_tea_ent": 1.9051482677459717,
+            "per_dim": {
+              "dX": {
+                "rkl": 3.0290980339050293,
+                "fkl": 4.566737174987793,
+                "argmax_match": 0.4078125,
+                "decoded_am_mae": 0.08938131893382353,
+                "decoded_exp_mae": 0.07877631927946156,
+                "stu_ent": 0.7461880445480347,
+                "tea_ent": 2.088648557662964
+              },
+              "dY": {
+                "rkl": 2.463423490524292,
+                "fkl": 4.590109348297119,
+                "argmax_match": 0.546875,
+                "decoded_am_mae": 0.048755088485046935,
+                "decoded_exp_mae": 0.04469157919045134,
+                "stu_ent": 0.4829491674900055,
+                "tea_ent": 1.9587955474853516
+              },
+              "dZ": {
+                "rkl": 3.240924835205078,
+                "fkl": 4.559910774230957,
+                "argmax_match": 0.38828125,
+                "decoded_am_mae": 0.1435649462281635,
+                "decoded_exp_mae": 0.11894155480953927,
+                "stu_ent": 0.8072059750556946,
+                "tea_ent": 2.1621451377868652
+              },
+              "RotX": {
+                "rkl": 1.3555736541748047,
+                "fkl": 3.699779510498047,
+                "argmax_match": 0.80625,
+                "decoded_am_mae": 0.006487667289398172,
+                "decoded_exp_mae": 0.006099249248436215,
+                "stu_ent": 0.2139691859483719,
+                "tea_ent": 1.6493117809295654
+              },
+              "RotY": {
+                "rkl": 3.522162675857544,
+                "fkl": 4.480841636657715,
+                "argmax_match": 0.36484375,
+                "decoded_am_mae": 0.017316160887479778,
+                "decoded_exp_mae": 0.013773884674435372,
+                "stu_ent": 0.9720944166183472,
+                "tea_ent": 2.3063533306121826
+              },
+              "RotZ": {
+                "rkl": 2.7104084491729736,
+                "fkl": 4.4246039390563965,
+                "argmax_match": 0.484375,
+                "decoded_am_mae": 0.01030876443155256,
+                "decoded_exp_mae": 0.010346360022894407,
+                "stu_ent": 0.8736580014228821,
+                "tea_ent": 1.928846001625061
+              },
+              "Gripper": {
+                "rkl": 0.58837890625,
+                "fkl": 4.003286838531494,
+                "argmax_match": 0.84140625,
+                "decoded_am_mae": 0.15797181372549018,
+                "decoded_exp_mae": 0.18097033155485565,
+                "stu_ent": 0.156879261136055,
+                "tea_ent": 1.2419373989105225,
+                "grip_bin_match": 0.84140625,
+                "grip_open_prob_mae": 0.1839461624622345,
+                "tea_switch_chunks": 64,
+                "stu_also_switch_rate": 0.71875,
+                "intra_chunk_switch_step_err": 1.065217391304348,
+                "grip_match_when_tea_open": 0.8191126279863481,
+                "grip_match_when_tea_closed": 0.8902743142144638
+              }
+            }
+          },
+          "fail_late": {
+            "n_states": 240,
+            "overall_rkl": 2.7087345123291016,
+            "overall_fkl": 9.363523483276367,
+            "overall_argmax_match": 0.4732142857142857,
+            "overall_stu_ent": 0.6756463646888733,
+            "overall_tea_ent": 4.489522933959961,
+            "per_dim": {
+              "dX": {
+                "rkl": 2.882122278213501,
+                "fkl": 7.652811050415039,
+                "argmax_match": 0.290625,
+                "decoded_am_mae": 0.1302303538602941,
+                "decoded_exp_mae": 0.112924296698811,
+                "stu_ent": 1.0809158086776733,
+                "tea_ent": 4.7340803146362305
+              },
+              "dY": {
+                "rkl": 3.1090469360351562,
+                "fkl": 9.733809471130371,
+                "argmax_match": 0.36302083333333335,
+                "decoded_am_mae": 0.11261002175412536,
+                "decoded_exp_mae": 0.09045558515291337,
+                "stu_ent": 0.6627748012542725,
+                "tea_ent": 4.673172473907471
+              },
+              "dZ": {
+                "rkl": 3.019867420196533,
+                "fkl": 7.832160949707031,
+                "argmax_match": 0.30833333333333335,
+                "decoded_am_mae": 0.21642958463565296,
+                "decoded_exp_mae": 0.17372253852204717,
+                "stu_ent": 1.0570553541183472,
+                "tea_ent": 4.727498531341553
+              },
+              "RotX": {
+                "rkl": 2.948134183883667,
+                "fkl": 10.505383491516113,
+                "argmax_match": 0.59375,
+                "decoded_am_mae": 0.018465029416618005,
+                "decoded_exp_mae": 0.013923194173563348,
+                "stu_ent": 0.3509686589241028,
+                "tea_ent": 4.548895835876465
+              },
+              "RotY": {
+                "rkl": 3.116562604904175,
+                "fkl": 8.328339576721191,
+                "argmax_match": 0.4109375,
+                "decoded_am_mae": 0.029439359800751293,
+                "decoded_exp_mae": 0.021564930199102186,
+                "stu_ent": 0.8378337621688843,
+                "tea_ent": 4.864411354064941
+              },
+              "RotZ": {
+                "rkl": 2.6128318309783936,
+                "fkl": 9.187355995178223,
+                "argmax_match": 0.5203125,
+                "decoded_am_mae": 0.01782473080955884,
+                "decoded_exp_mae": 0.016919421284704153,
+                "stu_ent": 0.6551706790924072,
+                "tea_ent": 4.449211597442627
+              },
+              "Gripper": {
+                "rkl": 1.272574782371521,
+                "fkl": 12.304805755615234,
+                "argmax_match": 0.8255208333333334,
+                "decoded_am_mae": 0.17379493464052287,
+                "decoded_exp_mae": 0.2850374220825752,
+                "stu_ent": 0.08480586111545563,
+                "tea_ent": 3.429388999938965,
+                "grip_bin_match": 0.8255208333333334,
+                "grip_open_prob_mae": 0.28030309081077576,
+                "tea_switch_chunks": 85,
+                "stu_also_switch_rate": 0.6352941176470588,
+                "intra_chunk_switch_step_err": 0.9074074074074074,
+                "grip_match_when_tea_open": 0.7730654761904762,
+                "grip_match_when_tea_closed": 0.9479166666666666
+              }
+            }
+          }
+        },
+        "T1.0": {
+          "all": {
+            "n_states": 640,
+            "overall_rkl": 3.0399696826934814,
+            "overall_fkl": 8.092819213867188,
+            "overall_argmax_match": 0.5352957589285714,
+            "overall_stu_ent": 0.3120274245738983,
+            "overall_tea_ent": 1.9200892448425293,
+            "per_dim": {
+              "dX": {
+                "rkl": 3.6495556831359863,
+                "fkl": 8.140989303588867,
+                "argmax_match": 0.407421875,
+                "decoded_am_mae": 0.0897970760569853,
+                "decoded_exp_mae": 0.07855832230034396,
+                "stu_ent": 0.43430376052856445,
+                "tea_ent": 2.16493821144104
+              },
+              "dY": {
+                "rkl": 3.3714470863342285,
+                "fkl": 9.34778118133545,
+                "argmax_match": 0.45625,
+                "decoded_am_mae": 0.0733287453543687,
+                "decoded_exp_mae": 0.06691197633232013,
+                "stu_ent": 0.3040679097175598,
+                "tea_ent": 2.1465868949890137
+              },
+              "dZ": {
+                "rkl": 4.230117321014404,
+                "fkl": 8.667601585388184,
+                "argmax_match": 0.362890625,
+                "decoded_am_mae": 0.14384764671211553,
+                "decoded_exp_mae": 0.1185445198506642,
+                "stu_ent": 0.4684526324272156,
+                "tea_ent": 2.1769561767578125
+              },
+              "RotX": {
+                "rkl": 2.904294967651367,
+                "fkl": 9.333992004394531,
+                "argmax_match": 0.6435546875,
+                "decoded_am_mae": 0.01078684410632716,
+                "decoded_exp_mae": 0.00961346726253654,
+                "stu_ent": 0.17941398918628693,
+                "tea_ent": 1.9954783916473389
+              },
+              "RotY": {
+                "rkl": 3.8395209312438965,
+                "fkl": 8.882290840148926,
+                "argmax_match": 0.43828125,
+                "decoded_am_mae": 0.020099856359124472,
+                "decoded_exp_mae": 0.01727099081202238,
+                "stu_ent": 0.40900835394859314,
+                "tea_ent": 2.3181653022766113
+              },
+              "RotZ": {
+                "rkl": 2.8114216327667236,
+                "fkl": 7.8897857666015625,
+                "argmax_match": 0.5779296875,
+                "decoded_am_mae": 0.011160182497811085,
+                "decoded_exp_mae": 0.011168387112091699,
+                "stu_ent": 0.3353545367717743,
+                "tea_ent": 1.8720195293426514
+              },
+              "Gripper": {
+                "rkl": 0.47342929244041443,
+                "fkl": 4.387285232543945,
+                "argmax_match": 0.8607421875,
+                "decoded_am_mae": 0.13871170343137257,
+                "decoded_exp_mae": 0.15314494478929513,
+                "stu_ent": 0.05359058454632759,
+                "tea_ent": 0.7664799094200134,
+                "grip_bin_match": 0.8607421875,
+                "grip_open_prob_mae": 0.15351343154907227,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.6802030456852792,
+                "intra_chunk_switch_step_err": 0.9925373134328358,
+                "grip_match_when_tea_open": 0.8209309220278683,
+                "grip_match_when_tea_closed": 0.9376073268460218
+              }
+            }
+          },
+          "fail_trajs": {
+            "n_states": 640,
+            "overall_rkl": 3.0399696826934814,
+            "overall_fkl": 8.092819213867188,
+            "overall_argmax_match": 0.5352957589285714,
+            "overall_stu_ent": 0.3120274245738983,
+            "overall_tea_ent": 1.9200892448425293,
+            "per_dim": {
+              "dX": {
+                "rkl": 3.6495556831359863,
+                "fkl": 8.140989303588867,
+                "argmax_match": 0.407421875,
+                "decoded_am_mae": 0.0897970760569853,
+                "decoded_exp_mae": 0.07855832230034396,
+                "stu_ent": 0.43430376052856445,
+                "tea_ent": 2.16493821144104
+              },
+              "dY": {
+                "rkl": 3.3714470863342285,
+                "fkl": 9.34778118133545,
+                "argmax_match": 0.45625,
+                "decoded_am_mae": 0.0733287453543687,
+                "decoded_exp_mae": 0.06691197633232013,
+                "stu_ent": 0.3040679097175598,
+                "tea_ent": 2.1465868949890137
+              },
+              "dZ": {
+                "rkl": 4.230117321014404,
+                "fkl": 8.667601585388184,
+                "argmax_match": 0.362890625,
+                "decoded_am_mae": 0.14384764671211553,
+                "decoded_exp_mae": 0.1185445198506642,
+                "stu_ent": 0.4684526324272156,
+                "tea_ent": 2.1769561767578125
+              },
+              "RotX": {
+                "rkl": 2.904294967651367,
+                "fkl": 9.333992004394531,
+                "argmax_match": 0.6435546875,
+                "decoded_am_mae": 0.01078684410632716,
+                "decoded_exp_mae": 0.00961346726253654,
+                "stu_ent": 0.17941398918628693,
+                "tea_ent": 1.9954783916473389
+              },
+              "RotY": {
+                "rkl": 3.8395209312438965,
+                "fkl": 8.882290840148926,
+                "argmax_match": 0.43828125,
+                "decoded_am_mae": 0.020099856359124472,
+                "decoded_exp_mae": 0.01727099081202238,
+                "stu_ent": 0.40900835394859314,
+                "tea_ent": 2.3181653022766113
+              },
+              "RotZ": {
+                "rkl": 2.8114216327667236,
+                "fkl": 7.8897857666015625,
+                "argmax_match": 0.5779296875,
+                "decoded_am_mae": 0.011160182497811085,
+                "decoded_exp_mae": 0.011168387112091699,
+                "stu_ent": 0.3353545367717743,
+                "tea_ent": 1.8720195293426514
+              },
+              "Gripper": {
+                "rkl": 0.47342929244041443,
+                "fkl": 4.387285232543945,
+                "argmax_match": 0.8607421875,
+                "decoded_am_mae": 0.13871170343137257,
+                "decoded_exp_mae": 0.15314494478929513,
+                "stu_ent": 0.05359058454632759,
+                "tea_ent": 0.7664799094200134,
+                "grip_bin_match": 0.8607421875,
+                "grip_open_prob_mae": 0.15351343154907227,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.6802030456852792,
+                "intra_chunk_switch_step_err": 0.9925373134328358,
+                "grip_match_when_tea_open": 0.8209309220278683,
+                "grip_match_when_tea_closed": 0.9376073268460218
+              }
+            }
+          },
+          "fail_early": {
+            "n_states": 240,
+            "overall_rkl": 3.4036948680877686,
+            "overall_fkl": 4.8058624267578125,
+            "overall_argmax_match": 0.5885416666666666,
+            "overall_stu_ent": 0.23846857249736786,
+            "overall_tea_ent": 0.6287917494773865,
+            "per_dim": {
+              "dX": {
+                "rkl": 3.914017915725708,
+                "fkl": 5.163929462432861,
+                "argmax_match": 0.5239583333333333,
+                "decoded_am_mae": 0.04964096966911765,
+                "decoded_exp_mae": 0.04781274274577894,
+                "stu_ent": 0.28854450583457947,
+                "tea_ent": 0.6642799377441406
+              },
+              "dY": {
+                "rkl": 3.8651232719421387,
+                "fkl": 5.414804458618164,
+                "argmax_match": 0.4890625,
+                "decoded_am_mae": 0.05042990686749323,
+                "decoded_exp_mae": 0.04529089069982758,
+                "stu_ent": 0.2819949686527252,
+                "tea_ent": 0.7326642870903015
+              },
+              "dZ": {
+                "rkl": 4.9965667724609375,
+                "fkl": 6.180846214294434,
+                "argmax_match": 0.4005208333333333,
+                "decoded_am_mae": 0.07145417577787942,
+                "decoded_exp_mae": 0.06350133010445065,
+                "stu_ent": 0.3746534287929535,
+                "tea_ent": 0.7738146185874939
+              },
+              "RotX": {
+                "rkl": 4.254267692565918,
+                "fkl": 5.9164557456970215,
+                "argmax_match": 0.5848958333333333,
+                "decoded_am_mae": 0.005974776673988968,
+                "decoded_exp_mae": 0.006172780808091729,
+                "stu_ent": 0.22884775698184967,
+                "tea_ent": 0.6894389986991882
+              },
+              "RotY": {
+                "rkl": 3.8412821292877197,
+                "fkl": 5.577728748321533,
+                "argmax_match": 0.5145833333333333,
+                "decoded_am_mae": 0.012616149898594109,
+                "decoded_exp_mae": 0.011513666589518419,
+                "stu_ent": 0.29601097106933594,
+                "tea_ent": 0.8144477605819702
+              },
+              "RotZ": {
+                "rkl": 2.6166718006134033,
+                "fkl": 4.091609001159668,
+                "argmax_match": 0.6979166666666666,
+                "decoded_am_mae": 0.005063246230235677,
+                "decoded_exp_mae": 0.00545343721274204,
+                "stu_ent": 0.17442044615745544,
+                "tea_ent": 0.5603695511817932
+              },
+              "Gripper": {
+                "rkl": 0.3379354476928711,
+                "fkl": 1.2956598997116089,
+                "argmax_match": 0.9088541666666666,
+                "decoded_am_mae": 0.09078839869281045,
+                "decoded_exp_mae": 0.08816590487741618,
+                "stu_ent": 0.02480780892074108,
+                "tea_ent": 0.16652679443359375,
+                "grip_bin_match": 0.9088541666666666,
+                "grip_open_prob_mae": 0.0888662338256836,
+                "tea_switch_chunks": 48,
+                "stu_also_switch_rate": 0.7083333333333334,
+                "intra_chunk_switch_step_err": 1.0294117647058822,
+                "grip_match_when_tea_open": 0.8782608695652174,
+                "grip_match_when_tea_closed": 0.9545454545454546
+              }
+            }
+          },
+          "fail_mid": {
+            "n_states": 160,
+            "overall_rkl": 3.2687675952911377,
+            "overall_fkl": 5.91480016708374,
+            "overall_argmax_match": 0.5485491071428571,
+            "overall_stu_ent": 0.3439766764640808,
+            "overall_tea_ent": 1.3500136137008667,
+            "per_dim": {
+              "dX": {
+                "rkl": 4.255537986755371,
+                "fkl": 6.777880668640137,
+                "argmax_match": 0.4078125,
+                "decoded_am_mae": 0.08938131893382353,
+                "decoded_exp_mae": 0.07950628339805518,
+                "stu_ent": 0.4117985665798187,
+                "tea_ent": 1.5597624778747559
+              },
+              "dY": {
+                "rkl": 3.2061285972595215,
+                "fkl": 6.707505226135254,
+                "argmax_match": 0.546875,
+                "decoded_am_mae": 0.048755088485046935,
+                "decoded_exp_mae": 0.046748398224857476,
+                "stu_ent": 0.26591968536376953,
+                "tea_ent": 1.473980188369751
+              },
+              "dZ": {
+                "rkl": 4.640046119689941,
+                "fkl": 7.012030601501465,
+                "argmax_match": 0.38828125,
+                "decoded_am_mae": 0.1435649462281635,
+                "decoded_exp_mae": 0.12137696693742595,
+                "stu_ent": 0.4453060030937195,
+                "tea_ent": 1.5786943435668945
+              },
+              "RotX": {
+                "rkl": 1.4435877799987793,
+                "fkl": 5.197763919830322,
+                "argmax_match": 0.80625,
+                "decoded_am_mae": 0.006487667289398172,
+                "decoded_exp_mae": 0.006140922478524306,
+                "stu_ent": 0.10940422862768173,
+                "tea_ent": 1.2594168186187744
+              },
+              "RotY": {
+                "rkl": 5.035747051239014,
+                "fkl": 7.017664909362793,
+                "argmax_match": 0.36484375,
+                "decoded_am_mae": 0.017316160887479778,
+                "decoded_exp_mae": 0.015143940010816388,
+                "stu_ent": 0.542148768901825,
+                "tea_ent": 1.7421611547470093
+              },
+              "RotZ": {
+                "rkl": 3.796762466430664,
+                "fkl": 6.05015230178833,
+                "argmax_match": 0.484375,
+                "decoded_am_mae": 0.01030876443155256,
+                "decoded_exp_mae": 0.009910481338397623,
+                "stu_ent": 0.5335054397583008,
+                "tea_ent": 1.3261972665786743
+              },
+              "Gripper": {
+                "rkl": 0.503564715385437,
+                "fkl": 2.640601634979248,
+                "argmax_match": 0.84140625,
+                "decoded_am_mae": 0.15797181372549018,
+                "decoded_exp_mae": 0.1669986573458492,
+                "stu_ent": 0.09975394606590271,
+                "tea_ent": 0.5098832845687866,
+                "grip_bin_match": 0.84140625,
+                "grip_open_prob_mae": 0.16774049401283264,
+                "tea_switch_chunks": 64,
+                "stu_also_switch_rate": 0.71875,
+                "intra_chunk_switch_step_err": 1.065217391304348,
+                "grip_match_when_tea_open": 0.8191126279863481,
+                "grip_match_when_tea_closed": 0.8902743142144638
+              }
+            }
+          },
+          "fail_late": {
+            "n_states": 240,
+            "overall_rkl": 2.523711919784546,
+            "overall_fkl": 12.831787109375,
+            "overall_argmax_match": 0.4732142857142857,
+            "overall_stu_ent": 0.3642866909503937,
+            "overall_tea_ent": 3.5914371013641357,
+            "per_dim": {
+              "dX": {
+                "rkl": 2.9811055660247803,
+                "fkl": 12.0267915725708,
+                "argmax_match": 0.290625,
+                "decoded_am_mae": 0.1302303538602941,
+                "decoded_exp_mae": 0.10867192778976818,
+                "stu_ent": 0.5950663089752197,
+                "tea_ent": 4.069046974182129
+              },
+              "dY": {
+                "rkl": 2.987982749938965,
+                "fkl": 15.040940284729004,
+                "argmax_match": 0.36302083333333335,
+                "decoded_am_mae": 0.11261002175412536,
+                "decoded_exp_mae": 0.10197544736978778,
+                "stu_ent": 0.3515729606151581,
+                "tea_ent": 4.008913993835449
+              },
+              "dZ": {
+                "rkl": 3.1903817653656006,
+                "fkl": 12.258070945739746,
+                "argmax_match": 0.30833333333333335,
+                "decoded_am_mae": 0.21642958463565296,
+                "decoded_exp_mae": 0.17169941153903662,
+                "stu_ent": 0.5776830315589905,
+                "tea_ent": 3.9789392948150635
+              },
+              "RotX": {
+                "rkl": 2.528127431869507,
+                "fkl": 15.509015083312988,
+                "argmax_match": 0.59375,
+                "decoded_am_mae": 0.018465029416618005,
+                "decoded_exp_mae": 0.015369183572989508,
+                "stu_ent": 0.17665338516235352,
+                "tea_ent": 3.7922258377075195
+              },
+              "RotY": {
+                "rkl": 3.0402755737304688,
+                "fkl": 13.42993450164795,
+                "argmax_match": 0.4109375,
+                "decoded_am_mae": 0.029439359800751293,
+                "decoded_exp_mae": 0.024446348901997005,
+                "stu_ent": 0.43324539065361023,
+                "tea_ent": 4.205885887145996
+              },
+              "RotZ": {
+                "rkl": 2.3492772579193115,
+                "fkl": 12.914385795593262,
+                "argmax_match": 0.5203125,
+                "decoded_am_mae": 0.01782473080955884,
+                "decoded_exp_mae": 0.01772194086057074,
+                "stu_ent": 0.364188015460968,
+                "tea_ent": 3.547550916671753
+              },
+              "Gripper": {
+                "rkl": 0.5888328552246094,
+                "fkl": 8.643365859985352,
+                "argmax_match": 0.8255208333333334,
+                "decoded_am_mae": 0.17379493464052287,
+                "decoded_exp_mae": 0.20888817633013804,
+                "stu_ent": 0.05159779265522957,
+                "tea_ent": 1.5374974012374878,
+                "grip_bin_match": 0.8255208333333334,
+                "grip_open_prob_mae": 0.20867593586444855,
+                "tea_switch_chunks": 85,
+                "stu_also_switch_rate": 0.6352941176470588,
+                "intra_chunk_switch_step_err": 0.9074074074074074,
+                "grip_match_when_tea_open": 0.7730654761904762,
+                "grip_match_when_tea_closed": 0.9479166666666666
+              }
+            }
+          }
+        }
+      },
+      "subtask_T0.0": {
+        "task_id": 6,
+        "temp": 0.0,
+        "eval_seed": 10042,
+        "n_episodes": 10,
+        "wall_sec": 102.8,
+        "rates": {
+          "full_success": 0.0,
+          "on_chocolate_pudding_1_living_room_table_plate_right_region": 0.2,
+          "on_porcelain_mug_1_plate_1": 0.0
+        },
+        "avg_milestone_steps": {
+          "full_success": null,
+          "mean_all_steps": 520.0
+        },
+        "failure_modes": {
+          "FAIL_0_GOALS": 8,
+          "PARTIAL_1of2": 2
+        },
+        "episodes": [
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 30,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 48,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                133,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                139,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                201,
+                -1
+              ],
+              [
+                208,
+                1
+              ],
+              [
+                209,
+                -1
+              ],
+              [
+                216,
+                1
+              ],
+              [
+                217,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 31,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 49,
+            "n_grip_switches": 20,
+            "grip_switches": [
+              [
+                49,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                131,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                185,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                190,
+                -1
+              ],
+              [
+                269,
+                1
+              ],
+              [
+                336,
+                -1
+              ],
+              [
+                337,
+                1
+              ],
+              [
+                344,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 32,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 16,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                56,
+                -1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                144,
+                1
+              ],
+              [
+                145,
+                -1
+              ],
+              [
+                170,
+                1
+              ],
+              [
+                173,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                180,
+                -1
+              ],
+              [
+                181,
+                1
+              ],
+              [
+                182,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 33,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 79,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                41,
+                -1
+              ],
+              [
+                43,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                132,
+                -1
+              ],
+              [
+                133,
+                1
+              ],
+              [
+                137,
+                -1
+              ],
+              [
+                187,
+                1
+              ],
+              [
+                189,
+                -1
+              ],
+              [
+                190,
+                1
+              ],
+              [
+                193,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 34,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 30,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                108,
+                -1
+              ],
+              [
+                120,
+                1
+              ],
+              [
+                121,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                137,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                185,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                201,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 35,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 54,
+            "n_grip_switches": 32,
+            "grip_switches": [
+              [
+                54,
+                1
+              ],
+              [
+                130,
+                -1
+              ],
+              [
+                131,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                139,
+                -1
+              ],
+              [
+                140,
+                1
+              ],
+              [
+                141,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                146,
+                -1
+              ],
+              [
+                152,
+                1
+              ],
+              [
+                153,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 36,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 34,
+            "n_grip_switches": 20,
+            "grip_switches": [
+              [
+                34,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                128,
+                1
+              ],
+              [
+                133,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                138,
+                -1
+              ],
+              [
+                256,
+                1
+              ],
+              [
+                257,
+                -1
+              ],
+              [
+                262,
+                1
+              ],
+              [
+                265,
+                -1
+              ],
+              [
+                270,
+                1
+              ],
+              [
+                273,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 37,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 57,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                124,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                248,
+                1
+              ],
+              [
+                249,
+                -1
+              ],
+              [
+                254,
+                1
+              ],
+              [
+                257,
+                -1
+              ],
+              [
+                260,
+                1
+              ],
+              [
+                267,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 38,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 34,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                124,
+                -1
+              ],
+              [
+                232,
+                1
+              ],
+              [
+                233,
+                -1
+              ],
+              [
+                240,
+                1
+              ],
+              [
+                241,
+                -1
+              ],
+              [
+                246,
+                1
+              ],
+              [
+                254,
+                -1
+              ],
+              [
+                256,
+                1
+              ],
+              [
+                259,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 39,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 12,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                143,
+                -1
+              ],
+              [
+                144,
+                1
+              ],
+              [
+                149,
+                -1
+              ],
+              [
+                150,
+                1
+              ],
+              [
+                319,
+                -1
+              ],
+              [
+                321,
+                1
+              ],
+              [
+                327,
+                -1
+              ],
+              [
+                328,
+                1
+              ],
+              [
+                335,
+                -1
+              ],
+              [
+                496,
+                1
+              ],
+              [
+                497,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          }
+        ]
+      },
+      "subtask_T1.6": {
+        "task_id": 6,
+        "temp": 1.6,
+        "eval_seed": 20042,
+        "n_episodes": 30,
+        "wall_sec": 306.0,
+        "rates": {
+          "full_success": 0.13333333333333333,
+          "on_chocolate_pudding_1_living_room_table_plate_right_region": 0.23333333333333334,
+          "on_porcelain_mug_1_plate_1": 0.16666666666666666
+        },
+        "avg_milestone_steps": {
+          "full_success": 441.5,
+          "mean_all_steps": 509.5
+        },
+        "failure_modes": {
+          "FAIL_0_GOALS": 22,
+          "SUCCESS": 4,
+          "PARTIAL_1of2": 4
+        },
+        "episodes": [
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 30,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 44,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                128,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                142,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                151,
+                -1
+              ],
+              [
+                153,
+                1
+              ],
+              [
+                158,
+                -1
+              ],
+              [
+                161,
+                1
+              ],
+              [
+                166,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 31,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 56,
+            "n_grip_switches": 53,
+            "grip_switches": [
+              [
+                56,
+                1
+              ],
+              [
+                139,
+                -1
+              ],
+              [
+                216,
+                1
+              ],
+              [
+                217,
+                -1
+              ],
+              [
+                232,
+                1
+              ],
+              [
+                233,
+                -1
+              ],
+              [
+                242,
+                1
+              ],
+              [
+                245,
+                -1
+              ],
+              [
+                247,
+                1
+              ],
+              [
+                249,
+                -1
+              ],
+              [
+                258,
+                1
+              ],
+              [
+                259,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 32,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 68,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                56,
+                -1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                122,
+                -1
+              ],
+              [
+                124,
+                1
+              ],
+              [
+                125,
+                -1
+              ],
+              [
+                128,
+                1
+              ],
+              [
+                129,
+                -1
+              ],
+              [
+                144,
+                1
+              ],
+              [
+                145,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 33,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 64,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                41,
+                -1
+              ],
+              [
+                43,
+                1
+              ],
+              [
+                104,
+                -1
+              ],
+              [
+                105,
+                1
+              ],
+              [
+                111,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                119,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                127,
+                1
+              ],
+              [
+                128,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 34,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 63,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                108,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                114,
+                -1
+              ],
+              [
+                120,
+                1
+              ],
+              [
+                121,
+                -1
+              ],
+              [
+                176,
+                1
+              ],
+              [
+                177,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                185,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 35,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 52,
+            "n_grip_switches": 14,
+            "grip_switches": [
+              [
+                52,
+                1
+              ],
+              [
+                130,
+                -1
+              ],
+              [
+                288,
+                1
+              ],
+              [
+                289,
+                -1
+              ],
+              [
+                293,
+                1
+              ],
+              [
+                294,
+                -1
+              ],
+              [
+                296,
+                1
+              ],
+              [
+                297,
+                -1
+              ],
+              [
+                299,
+                1
+              ],
+              [
+                300,
+                -1
+              ],
+              [
+                304,
+                1
+              ],
+              [
+                305,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 36,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 34,
+            "n_grip_switches": 24,
+            "grip_switches": [
+              [
+                34,
+                1
+              ],
+              [
+                111,
+                -1
+              ],
+              [
+                112,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                128,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                174,
+                -1
+              ],
+              [
+                175,
+                1
+              ],
+              [
+                198,
+                -1
+              ],
+              [
+                199,
+                1
+              ],
+              [
+                207,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 37,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 431,
+            "full_success": true,
+            "succ_step": 431,
+            "first_close_cmd_step": 40,
+            "n_grip_switches": 53,
+            "grip_switches": [
+              [
+                40,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                116,
+                1
+              ],
+              [
+                117,
+                -1
+              ],
+              [
+                160,
+                1
+              ],
+              [
+                161,
+                -1
+              ],
+              [
+                166,
+                1
+              ],
+              [
+                168,
+                -1
+              ],
+              [
+                170,
+                1
+              ],
+              [
+                171,
+                -1
+              ],
+              [
+                182,
+                1
+              ],
+              [
+                183,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 38,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 12,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                130,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                224,
+                1
+              ],
+              [
+                225,
+                -1
+              ],
+              [
+                230,
+                1
+              ],
+              [
+                231,
+                -1
+              ],
+              [
+                239,
+                1
+              ],
+              [
+                241,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 39,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 26,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                185,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                201,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                203,
+                -1
+              ],
+              [
+                208,
+                1
+              ],
+              [
+                209,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 30,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 28,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                133,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                141,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                147,
+                -1
+              ],
+              [
+                224,
+                1
+              ],
+              [
+                225,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 31,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 49,
+            "n_grip_switches": 12,
+            "grip_switches": [
+              [
+                49,
+                1
+              ],
+              [
+                131,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                211,
+                -1
+              ],
+              [
+                216,
+                1
+              ],
+              [
+                217,
+                -1
+              ],
+              [
+                296,
+                1
+              ],
+              [
+                297,
+                -1
+              ],
+              [
+                376,
+                1
+              ],
+              [
+                377,
+                -1
+              ],
+              [
+                384,
+                1
+              ],
+              [
+                385,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 32,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 80,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                152,
+                1
+              ],
+              [
+                153,
+                -1
+              ],
+              [
+                168,
+                1
+              ],
+              [
+                169,
+                -1
+              ],
+              [
+                176,
+                1
+              ],
+              [
+                177,
+                -1
+              ],
+              [
+                179,
+                1
+              ],
+              [
+                183,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                189,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 33,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 54,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                41,
+                -1
+              ],
+              [
+                43,
+                1
+              ],
+              [
+                88,
+                -1
+              ],
+              [
+                89,
+                1
+              ],
+              [
+                145,
+                -1
+              ],
+              [
+                149,
+                1
+              ],
+              [
+                382,
+                -1
+              ],
+              [
+                385,
+                1
+              ],
+              [
+                390,
+                -1
+              ],
+              [
+                393,
+                1
+              ],
+              [
+                397,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 34,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 38,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                109,
+                -1
+              ],
+              [
+                112,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                122,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                216,
+                1
+              ],
+              [
+                217,
+                -1
+              ],
+              [
+                240,
+                1
+              ],
+              [
+                241,
+                -1
+              ],
+              [
+                248,
+                1
+              ],
+              [
+                249,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 35,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 54,
+            "n_grip_switches": 18,
+            "grip_switches": [
+              [
+                54,
+                1
+              ],
+              [
+                142,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                146,
+                -1
+              ],
+              [
+                316,
+                1
+              ],
+              [
+                317,
+                -1
+              ],
+              [
+                340,
+                1
+              ],
+              [
+                341,
+                -1
+              ],
+              [
+                347,
+                1
+              ],
+              [
+                351,
+                -1
+              ],
+              [
+                352,
+                1
+              ],
+              [
+                366,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 36,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 422,
+            "full_success": true,
+            "succ_step": 422,
+            "first_close_cmd_step": 34,
+            "n_grip_switches": 54,
+            "grip_switches": [
+              [
+                34,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                119,
+                1
+              ],
+              [
+                125,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                201,
+                -1
+              ],
+              [
+                216,
+                1
+              ],
+              [
+                217,
+                -1
+              ],
+              [
+                224,
+                1
+              ],
+              [
+                225,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 37,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 440,
+            "full_success": true,
+            "succ_step": 440,
+            "first_close_cmd_step": 40,
+            "n_grip_switches": 45,
+            "grip_switches": [
+              [
+                40,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                125,
+                -1
+              ],
+              [
+                130,
+                1
+              ],
+              [
+                131,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                238,
+                1
+              ],
+              [
+                239,
+                -1
+              ],
+              [
+                247,
+                1
+              ],
+              [
+                249,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 38,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 70,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                185,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                219,
+                -1
+              ],
+              [
+                224,
+                1
+              ],
+              [
+                225,
+                -1
+              ],
+              [
+                231,
+                1
+              ],
+              [
+                233,
+                -1
+              ],
+              [
+                236,
+                1
+              ],
+              [
+                237,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 39,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 26,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                133,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                138,
+                -1
+              ],
+              [
+                240,
+                1
+              ],
+              [
+                241,
+                -1
+              ],
+              [
+                258,
+                1
+              ],
+              [
+                259,
+                -1
+              ],
+              [
+                262,
+                1
+              ],
+              [
+                263,
+                -1
+              ],
+              [
+                271,
+                1
+              ],
+              [
+                273,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 30,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 75,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                133,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                142,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                151,
+                -1
+              ],
+              [
+                156,
+                1
+              ],
+              [
+                161,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 31,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 48,
+            "n_grip_switches": 74,
+            "grip_switches": [
+              [
+                48,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                129,
+                1
+              ],
+              [
+                132,
+                -1
+              ],
+              [
+                224,
+                1
+              ],
+              [
+                225,
+                -1
+              ],
+              [
+                230,
+                1
+              ],
+              [
+                231,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                235,
+                -1
+              ],
+              [
+                236,
+                1
+              ],
+              [
+                237,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 32,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 78,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                56,
+                -1
+              ],
+              [
+                57,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                120,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                144,
+                1
+              ],
+              [
+                145,
+                -1
+              ],
+              [
+                151,
+                1
+              ],
+              [
+                152,
+                -1
+              ],
+              [
+                158,
+                1
+              ],
+              [
+                159,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 33,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 90,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                41,
+                -1
+              ],
+              [
+                42,
+                1
+              ],
+              [
+                86,
+                -1
+              ],
+              [
+                87,
+                1
+              ],
+              [
+                88,
+                -1
+              ],
+              [
+                89,
+                1
+              ],
+              [
+                95,
+                -1
+              ],
+              [
+                96,
+                1
+              ],
+              [
+                102,
+                -1
+              ],
+              [
+                104,
+                1
+              ],
+              [
+                118,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 34,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 72,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                111,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                118,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                122,
+                -1
+              ],
+              [
+                176,
+                1
+              ],
+              [
+                177,
+                -1
+              ],
+              [
+                232,
+                1
+              ],
+              [
+                233,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 35,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 52,
+            "n_grip_switches": 20,
+            "grip_switches": [
+              [
+                52,
+                1
+              ],
+              [
+                129,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                201,
+                -1
+              ],
+              [
+                256,
+                1
+              ],
+              [
+                257,
+                -1
+              ],
+              [
+                264,
+                1
+              ],
+              [
+                265,
+                -1
+              ],
+              [
+                272,
+                1
+              ],
+              [
+                273,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 36,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 34,
+            "n_grip_switches": 49,
+            "grip_switches": [
+              [
+                34,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                166,
+                -1
+              ],
+              [
+                169,
+                1
+              ],
+              [
+                207,
+                -1
+              ],
+              [
+                209,
+                1
+              ],
+              [
+                343,
+                -1
+              ],
+              [
+                344,
+                1
+              ],
+              [
+                368,
+                -1
+              ],
+              [
+                369,
+                1
+              ],
+              [
+                385,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 37,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 473,
+            "full_success": true,
+            "succ_step": 473,
+            "first_close_cmd_step": 40,
+            "n_grip_switches": 47,
+            "grip_switches": [
+              [
+                40,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                192,
+                1
+              ],
+              [
+                193,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                202,
+                -1
+              ],
+              [
+                216,
+                1
+              ],
+              [
+                217,
+                -1
+              ],
+              [
+                246,
+                1
+              ],
+              [
+                247,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 38,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 49,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                142,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                148,
+                -1
+              ],
+              [
+                153,
+                1
+              ],
+              [
+                157,
+                -1
+              ],
+              [
+                161,
+                1
+              ],
+              [
+                202,
+                -1
+              ],
+              [
+                203,
+                1
+              ],
+              [
+                207,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 39,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 32,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                127,
+                1
+              ],
+              [
+                132,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                139,
+                -1
+              ],
+              [
+                240,
+                1
+              ],
+              [
+                241,
+                -1
+              ],
+              [
+                248,
+                1
+              ],
+              [
+                249,
+                -1
+              ],
+              [
+                256,
+                1
+              ],
+              [
+                257,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          }
+        ]
+      },
+      "total_wall_sec": 452.0
+    },
+    "teacher": {
+      "kind": "teacher",
+      "path": "",
+      "bank_7dim": {
+        "T1.6": {
+          "all": {
+            "n_states": 640,
+            "overall_rkl": 0.0012809354811906815,
+            "overall_fkl": 0.0012845423771068454,
+            "overall_argmax_match": 0.9789620535714286,
+            "overall_stu_ent": 2.5205841064453125,
+            "overall_tea_ent": 2.5201447010040283,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.001529405708424747,
+                "fkl": 0.0015234311576932669,
+                "argmax_match": 0.973046875,
+                "decoded_am_mae": 0.004617489085477941,
+                "decoded_exp_mae": 0.002185294956133488,
+                "stu_ent": 2.6628878116607666,
+                "tea_ent": 2.6624956130981445
+              },
+              "dY": {
+                "rkl": 0.0014546058373525739,
+                "fkl": 0.0014674720587208867,
+                "argmax_match": 0.973828125,
+                "decoded_am_mae": 0.0030757410709253133,
+                "decoded_exp_mae": 0.0016814252358194719,
+                "stu_ent": 2.6361687183380127,
+                "tea_ent": 2.635401964187622
+              },
+              "dZ": {
+                "rkl": 0.0017749255057424307,
+                "fkl": 0.0017901748651638627,
+                "argmax_match": 0.9724609375,
+                "decoded_am_mae": 0.005071672737443198,
+                "decoded_exp_mae": 0.0031177870731864494,
+                "stu_ent": 2.735886335372925,
+                "tea_ent": 2.7355215549468994
+              },
+              "RotX": {
+                "rkl": 0.0011022889520972967,
+                "fkl": 0.001102333189919591,
+                "argmax_match": 0.9841796875,
+                "decoded_am_mae": 0.00054662387370698,
+                "decoded_exp_mae": 0.0002879153534585643,
+                "stu_ent": 2.5048046112060547,
+                "tea_ent": 2.503037691116333
+              },
+              "RotY": {
+                "rkl": 0.0015475436812266707,
+                "fkl": 0.0015466711483895779,
+                "argmax_match": 0.9701171875,
+                "decoded_am_mae": 0.0009113148397346041,
+                "decoded_exp_mae": 0.0005323675096848557,
+                "stu_ent": 2.842236042022705,
+                "tea_ent": 2.843337297439575
+              },
+              "RotZ": {
+                "rkl": 0.0011912340996786952,
+                "fkl": 0.0011907184962183237,
+                "argmax_match": 0.9814453125,
+                "decoded_am_mae": 0.0005188328841262881,
+                "decoded_exp_mae": 0.00043078019259623797,
+                "stu_ent": 2.469884157180786,
+                "tea_ent": 2.469085216522217
+              },
+              "Gripper": {
+                "rkl": 0.00036654467112384737,
+                "fkl": 0.00037099546170793474,
+                "argmax_match": 0.99765625,
+                "decoded_am_mae": 0.002334558823529412,
+                "decoded_exp_mae": 0.0038722859473745317,
+                "stu_ent": 1.7922195196151733,
+                "tea_ent": 1.7921340465545654,
+                "grip_bin_match": 0.99765625,
+                "grip_open_prob_mae": 0.0035532303154468536,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.9898477157360406,
+                "intra_chunk_switch_step_err": 0.05128205128205128,
+                "grip_match_when_tea_open": 0.9982211680996146,
+                "grip_match_when_tea_closed": 0.996565540927304
+              }
+            }
+          },
+          "fail_trajs": {
+            "n_states": 640,
+            "overall_rkl": 0.0012809354811906815,
+            "overall_fkl": 0.0012845423771068454,
+            "overall_argmax_match": 0.9789620535714286,
+            "overall_stu_ent": 2.5205841064453125,
+            "overall_tea_ent": 2.5201447010040283,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.001529405708424747,
+                "fkl": 0.0015234311576932669,
+                "argmax_match": 0.973046875,
+                "decoded_am_mae": 0.004617489085477941,
+                "decoded_exp_mae": 0.002185294956133488,
+                "stu_ent": 2.6628878116607666,
+                "tea_ent": 2.6624956130981445
+              },
+              "dY": {
+                "rkl": 0.0014546058373525739,
+                "fkl": 0.0014674720587208867,
+                "argmax_match": 0.973828125,
+                "decoded_am_mae": 0.0030757410709253133,
+                "decoded_exp_mae": 0.0016814252358194719,
+                "stu_ent": 2.6361687183380127,
+                "tea_ent": 2.635401964187622
+              },
+              "dZ": {
+                "rkl": 0.0017749255057424307,
+                "fkl": 0.0017901748651638627,
+                "argmax_match": 0.9724609375,
+                "decoded_am_mae": 0.005071672737443198,
+                "decoded_exp_mae": 0.0031177870731864494,
+                "stu_ent": 2.735886335372925,
+                "tea_ent": 2.7355215549468994
+              },
+              "RotX": {
+                "rkl": 0.0011022889520972967,
+                "fkl": 0.001102333189919591,
+                "argmax_match": 0.9841796875,
+                "decoded_am_mae": 0.00054662387370698,
+                "decoded_exp_mae": 0.0002879153534585643,
+                "stu_ent": 2.5048046112060547,
+                "tea_ent": 2.503037691116333
+              },
+              "RotY": {
+                "rkl": 0.0015475436812266707,
+                "fkl": 0.0015466711483895779,
+                "argmax_match": 0.9701171875,
+                "decoded_am_mae": 0.0009113148397346041,
+                "decoded_exp_mae": 0.0005323675096848557,
+                "stu_ent": 2.842236042022705,
+                "tea_ent": 2.843337297439575
+              },
+              "RotZ": {
+                "rkl": 0.0011912340996786952,
+                "fkl": 0.0011907184962183237,
+                "argmax_match": 0.9814453125,
+                "decoded_am_mae": 0.0005188328841262881,
+                "decoded_exp_mae": 0.00043078019259623797,
+                "stu_ent": 2.469884157180786,
+                "tea_ent": 2.469085216522217
+              },
+              "Gripper": {
+                "rkl": 0.00036654467112384737,
+                "fkl": 0.00037099546170793474,
+                "argmax_match": 0.99765625,
+                "decoded_am_mae": 0.002334558823529412,
+                "decoded_exp_mae": 0.0038722859473745317,
+                "stu_ent": 1.7922195196151733,
+                "tea_ent": 1.7921340465545654,
+                "grip_bin_match": 0.99765625,
+                "grip_open_prob_mae": 0.0035532303154468536,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.9898477157360406,
+                "intra_chunk_switch_step_err": 0.05128205128205128,
+                "grip_match_when_tea_open": 0.9982211680996146,
+                "grip_match_when_tea_closed": 0.996565540927304
+              }
+            }
+          },
+          "fail_early": {
+            "n_states": 240,
+            "overall_rkl": 0.0019013050477951765,
+            "overall_fkl": 0.0019048156682401896,
+            "overall_argmax_match": 0.984375,
+            "overall_stu_ent": 0.9608545899391174,
+            "overall_tea_ent": 0.9607645869255066,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.0022485624067485332,
+                "fkl": 0.002251018537208438,
+                "argmax_match": 0.9786458333333333,
+                "decoded_am_mae": 0.0024040670955882354,
+                "decoded_exp_mae": 0.0013539766072833586,
+                "stu_ent": 0.973305344581604,
+                "tea_ent": 0.9734755754470825
+              },
+              "dY": {
+                "rkl": 0.002248781966045499,
+                "fkl": 0.002258088905364275,
+                "argmax_match": 0.9833333333333333,
+                "decoded_am_mae": 0.0009433265592829862,
+                "decoded_exp_mae": 0.0010231295860907224,
+                "stu_ent": 1.0487191677093506,
+                "tea_ent": 1.0487021207809448
+              },
+              "dZ": {
+                "rkl": 0.00280354218557477,
+                "fkl": 0.0028384679462760687,
+                "argmax_match": 0.9755208333333333,
+                "decoded_am_mae": 0.002796606938019882,
+                "decoded_exp_mae": 0.0018914721358125957,
+                "stu_ent": 1.1248184442520142,
+                "tea_ent": 1.1257959604263306
+              },
+              "RotX": {
+                "rkl": 0.0020629095379263163,
+                "fkl": 0.0020574608352035284,
+                "argmax_match": 0.9885416666666667,
+                "decoded_am_mae": 0.0001982886867682918,
+                "decoded_exp_mae": 0.00022018945612723389,
+                "stu_ent": 1.0276957750320435,
+                "tea_ent": 1.0263302326202393
+              },
+              "RotY": {
+                "rkl": 0.0021011685021221638,
+                "fkl": 0.0020958175882697105,
+                "argmax_match": 0.9796875,
+                "decoded_am_mae": 0.0007092458054131151,
+                "decoded_exp_mae": 0.0004214484335679478,
+                "stu_ent": 1.1804211139678955,
+                "tea_ent": 1.1802525520324707
+              },
+              "RotZ": {
+                "rkl": 0.0016159459482878447,
+                "fkl": 0.0016019063768908381,
+                "argmax_match": 0.9854166666666667,
+                "decoded_am_mae": 0.00025200017478341365,
+                "decoded_exp_mae": 0.00020727306957380324,
+                "stu_ent": 0.8486632108688354,
+                "tea_ent": 0.849118173122406
+              },
+              "Gripper": {
+                "rkl": 0.00022822468599770218,
+                "fkl": 0.00023095027427189052,
+                "argmax_match": 0.9994791666666667,
+                "decoded_am_mae": 0.0005187908496732027,
+                "decoded_exp_mae": 0.002222605298644907,
+                "stu_ent": 0.5223596692085266,
+                "tea_ent": 0.5216771364212036,
+                "grip_bin_match": 0.9994791666666667,
+                "grip_open_prob_mae": 0.0021047177724540234,
+                "tea_switch_chunks": 48,
+                "stu_also_switch_rate": 1.0,
+                "intra_chunk_switch_step_err": 0.041666666666666664,
+                "grip_match_when_tea_open": 0.9991304347826087,
+                "grip_match_when_tea_closed": 1.0
+              }
+            }
+          },
+          "fail_mid": {
+            "n_states": 160,
+            "overall_rkl": 0.0012396834790706635,
+            "overall_fkl": 0.001244960818439722,
+            "overall_argmax_match": 0.9838169642857143,
+            "overall_stu_ent": 1.9041918516159058,
+            "overall_tea_ent": 1.9051482677459717,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.0016351811354979873,
+                "fkl": 0.0015991335967555642,
+                "argmax_match": 0.98203125,
+                "decoded_am_mae": 0.003528550091911764,
+                "decoded_exp_mae": 0.0023810044938189167,
+                "stu_ent": 2.0891451835632324,
+                "tea_ent": 2.088648557662964
+              },
+              "dY": {
+                "rkl": 0.0015383608406409621,
+                "fkl": 0.001554299844428897,
+                "argmax_match": 0.9765625,
+                "decoded_am_mae": 0.001653303917059127,
+                "decoded_exp_mae": 0.0014166126282725406,
+                "stu_ent": 1.9587875604629517,
+                "tea_ent": 1.9587955474853516
+              },
+              "dZ": {
+                "rkl": 0.0016782942693680525,
+                "fkl": 0.0016878282185643911,
+                "argmax_match": 0.97578125,
+                "decoded_am_mae": 0.005945829533442271,
+                "decoded_exp_mae": 0.003258649675100295,
+                "stu_ent": 2.162592649459839,
+                "tea_ent": 2.1621451377868652
+              },
+              "RotX": {
+                "rkl": 0.00039887489401735365,
+                "fkl": 0.00040867264033295214,
+                "argmax_match": 0.9953125,
+                "decoded_am_mae": 0.00020965401393671827,
+                "decoded_exp_mae": 0.00018285609732566395,
+                "stu_ent": 1.6485958099365234,
+                "tea_ent": 1.6493117809295654
+              },
+              "RotY": {
+                "rkl": 0.001786137348972261,
+                "fkl": 0.001816007075831294,
+                "argmax_match": 0.96953125,
+                "decoded_am_mae": 0.0005526835664522412,
+                "decoded_exp_mae": 0.00045821828494295664,
+                "stu_ent": 2.3025612831115723,
+                "tea_ent": 2.3063533306121826
+              },
+              "RotZ": {
+                "rkl": 0.001222481718286872,
+                "fkl": 0.001222739345394075,
+                "argmax_match": 0.990625,
+                "decoded_am_mae": 0.0001302816437593862,
+                "decoded_exp_mae": 0.00034694340019704114,
+                "stu_ent": 1.930133581161499,
+                "tea_ent": 1.928846001625061
+              },
+              "Gripper": {
+                "rkl": 0.00041845356463454664,
+                "fkl": 0.00042604500777088106,
+                "argmax_match": 0.996875,
+                "decoded_am_mae": 0.0031127450980392157,
+                "decoded_exp_mae": 0.004696480370233301,
+                "stu_ent": 1.237525463104248,
+                "tea_ent": 1.2419373989105225,
+                "grip_bin_match": 0.996875,
+                "grip_open_prob_mae": 0.004536847583949566,
+                "tea_switch_chunks": 64,
+                "stu_also_switch_rate": 0.984375,
+                "intra_chunk_switch_step_err": 0.031746031746031744,
+                "grip_match_when_tea_open": 0.9977246871444824,
+                "grip_match_when_tea_closed": 0.9950124688279302
+              }
+            }
+          },
+          "fail_late": {
+            "n_states": 240,
+            "overall_rkl": 0.0006880673463456333,
+            "overall_fkl": 0.000690656597726047,
+            "overall_argmax_match": 0.9703125,
+            "overall_stu_ent": 4.491240978240967,
+            "overall_tea_ent": 4.489522933959961,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.0007397323497571051,
+                "fkl": 0.0007453752914443612,
+                "argmax_match": 0.9614583333333333,
+                "decoded_am_mae": 0.007556870404411765,
+                "decoded_exp_mae": 0.0028861402798599973,
+                "stu_ent": 4.7349653244018555,
+                "tea_ent": 4.7340803146362305
+              },
+              "dY": {
+                "rkl": 0.0006045930203981698,
+                "fkl": 0.0006189699051901698,
+                "argmax_match": 0.9625,
+                "decoded_am_mae": 0.006156447018478432,
+                "decoded_exp_mae": 0.0025162626239128424,
+                "stu_ent": 4.675206184387207,
+                "tea_ent": 4.673172473907471
+              },
+              "dZ": {
+                "rkl": 0.0008107295725494623,
+                "fkl": 0.000810112978797406,
+                "argmax_match": 0.9671875,
+                "decoded_am_mae": 0.0067639673395338,
+                "decoded_exp_mae": 0.004250193609284406,
+                "stu_ent": 4.729150295257568,
+                "tea_ent": 4.727498531341553
+              },
+              "RotX": {
+                "rkl": 0.0006106111686676741,
+                "fkl": 0.0006096458528190851,
+                "argmax_match": 0.9723958333333333,
+                "decoded_am_mae": 0.0011196056338258426,
+                "decoded_exp_mae": 0.00042568075487849506,
+                "stu_ent": 4.552719593048096,
+                "tea_ent": 4.548895835876465
+              },
+              "RotY": {
+                "rkl": 0.0008348561241291463,
+                "fkl": 0.0008179678698070347,
+                "argmax_match": 0.9609375,
+                "decoded_am_mae": 0.0013524713895776688,
+                "decoded_exp_mae": 0.0006927194022963628,
+                "stu_ent": 4.863833427429199,
+                "tea_ent": 4.864411354064941
+              },
+              "RotZ": {
+                "rkl": 0.0007456906605511904,
+                "fkl": 0.0007581831887364388,
+                "argmax_match": 0.9713541666666666,
+                "decoded_am_mae": 0.0010446997537137638,
+                "decoded_exp_mae": 0.0007101785105514704,
+                "stu_ent": 4.450938701629639,
+                "tea_ent": 4.449211597442627
+              },
+              "Gripper": {
+                "rkl": 0.00047025876119732857,
+                "fkl": 0.0004743410390801728,
+                "argmax_match": 0.9963541666666667,
+                "decoded_am_mae": 0.0036315359477124185,
+                "decoded_exp_mae": 0.004972503647531645,
+                "stu_ent": 3.431874990463257,
+                "tea_ent": 3.429388999938965,
+                "grip_bin_match": 0.9963541666666667,
+                "grip_open_prob_mae": 0.004345997236669064,
+                "tea_switch_chunks": 85,
+                "stu_also_switch_rate": 0.9882352941176471,
+                "intra_chunk_switch_step_err": 0.07142857142857142,
+                "grip_match_when_tea_open": 0.9977678571428571,
+                "grip_match_when_tea_closed": 0.9930555555555556
+              }
+            }
+          }
+        },
+        "T1.0": {
+          "all": {
+            "n_states": 640,
+            "overall_rkl": 0.0020459701772779226,
+            "overall_fkl": 0.0020449496805667877,
+            "overall_argmax_match": 0.9789620535714286,
+            "overall_stu_ent": 1.9208310842514038,
+            "overall_tea_ent": 1.9200892448425293,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.002470678184181452,
+                "fkl": 0.0024393212515860796,
+                "argmax_match": 0.973046875,
+                "decoded_am_mae": 0.004617489085477941,
+                "decoded_exp_mae": 0.002448087111273681,
+                "stu_ent": 2.1650428771972656,
+                "tea_ent": 2.16493821144104
+              },
+              "dY": {
+                "rkl": 0.002360638929530978,
+                "fkl": 0.0023682317696511745,
+                "argmax_match": 0.973828125,
+                "decoded_am_mae": 0.0030757410709253133,
+                "decoded_exp_mae": 0.0019131600457632212,
+                "stu_ent": 2.1474990844726562,
+                "tea_ent": 2.1465868949890137
+              },
+              "dZ": {
+                "rkl": 0.0029150955379009247,
+                "fkl": 0.0029562886338680983,
+                "argmax_match": 0.9724609375,
+                "decoded_am_mae": 0.005071672737443198,
+                "decoded_exp_mae": 0.0036328314101621837,
+                "stu_ent": 2.177708148956299,
+                "tea_ent": 2.1769561767578125
+              },
+              "RotX": {
+                "rkl": 0.0016793429385870695,
+                "fkl": 0.001669225050136447,
+                "argmax_match": 0.9841796875,
+                "decoded_am_mae": 0.00054662387370698,
+                "decoded_exp_mae": 0.0003134976181301022,
+                "stu_ent": 1.997689962387085,
+                "tea_ent": 1.9954783916473389
+              },
+              "RotY": {
+                "rkl": 0.002610621275380254,
+                "fkl": 0.002610038500279188,
+                "argmax_match": 0.9701171875,
+                "decoded_am_mae": 0.0009113148397346041,
+                "decoded_exp_mae": 0.0006178146188919449,
+                "stu_ent": 2.318524122238159,
+                "tea_ent": 2.3181653022766113
+              },
+              "RotZ": {
+                "rkl": 0.0019056502496823668,
+                "fkl": 0.0018946314230561256,
+                "argmax_match": 0.9814453125,
+                "decoded_am_mae": 0.0005188328841262881,
+                "decoded_exp_mae": 0.0004344528068429188,
+                "stu_ent": 1.873395562171936,
+                "tea_ent": 1.8720195293426514
+              },
+              "Gripper": {
+                "rkl": 0.00037976421299390495,
+                "fkl": 0.0003769091854337603,
+                "argmax_match": 0.99765625,
+                "decoded_am_mae": 0.002334558823529412,
+                "decoded_exp_mae": 0.0038732913934794075,
+                "stu_ent": 0.7659577131271362,
+                "tea_ent": 0.7664799094200134,
+                "grip_bin_match": 0.99765625,
+                "grip_open_prob_mae": 0.003761652857065201,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.9898477157360406,
+                "intra_chunk_switch_step_err": 0.05128205128205128,
+                "grip_match_when_tea_open": 0.9982211680996146,
+                "grip_match_when_tea_closed": 0.996565540927304
+              }
+            }
+          },
+          "fail_trajs": {
+            "n_states": 640,
+            "overall_rkl": 0.0020459701772779226,
+            "overall_fkl": 0.0020449496805667877,
+            "overall_argmax_match": 0.9789620535714286,
+            "overall_stu_ent": 1.9208310842514038,
+            "overall_tea_ent": 1.9200892448425293,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.002470678184181452,
+                "fkl": 0.0024393212515860796,
+                "argmax_match": 0.973046875,
+                "decoded_am_mae": 0.004617489085477941,
+                "decoded_exp_mae": 0.002448087111273681,
+                "stu_ent": 2.1650428771972656,
+                "tea_ent": 2.16493821144104
+              },
+              "dY": {
+                "rkl": 0.002360638929530978,
+                "fkl": 0.0023682317696511745,
+                "argmax_match": 0.973828125,
+                "decoded_am_mae": 0.0030757410709253133,
+                "decoded_exp_mae": 0.0019131600457632212,
+                "stu_ent": 2.1474990844726562,
+                "tea_ent": 2.1465868949890137
+              },
+              "dZ": {
+                "rkl": 0.0029150955379009247,
+                "fkl": 0.0029562886338680983,
+                "argmax_match": 0.9724609375,
+                "decoded_am_mae": 0.005071672737443198,
+                "decoded_exp_mae": 0.0036328314101621837,
+                "stu_ent": 2.177708148956299,
+                "tea_ent": 2.1769561767578125
+              },
+              "RotX": {
+                "rkl": 0.0016793429385870695,
+                "fkl": 0.001669225050136447,
+                "argmax_match": 0.9841796875,
+                "decoded_am_mae": 0.00054662387370698,
+                "decoded_exp_mae": 0.0003134976181301022,
+                "stu_ent": 1.997689962387085,
+                "tea_ent": 1.9954783916473389
+              },
+              "RotY": {
+                "rkl": 0.002610621275380254,
+                "fkl": 0.002610038500279188,
+                "argmax_match": 0.9701171875,
+                "decoded_am_mae": 0.0009113148397346041,
+                "decoded_exp_mae": 0.0006178146188919449,
+                "stu_ent": 2.318524122238159,
+                "tea_ent": 2.3181653022766113
+              },
+              "RotZ": {
+                "rkl": 0.0019056502496823668,
+                "fkl": 0.0018946314230561256,
+                "argmax_match": 0.9814453125,
+                "decoded_am_mae": 0.0005188328841262881,
+                "decoded_exp_mae": 0.0004344528068429188,
+                "stu_ent": 1.873395562171936,
+                "tea_ent": 1.8720195293426514
+              },
+              "Gripper": {
+                "rkl": 0.00037976421299390495,
+                "fkl": 0.0003769091854337603,
+                "argmax_match": 0.99765625,
+                "decoded_am_mae": 0.002334558823529412,
+                "decoded_exp_mae": 0.0038732913934794075,
+                "stu_ent": 0.7659577131271362,
+                "tea_ent": 0.7664799094200134,
+                "grip_bin_match": 0.99765625,
+                "grip_open_prob_mae": 0.003761652857065201,
+                "tea_switch_chunks": 197,
+                "stu_also_switch_rate": 0.9898477157360406,
+                "intra_chunk_switch_step_err": 0.05128205128205128,
+                "grip_match_when_tea_open": 0.9982211680996146,
+                "grip_match_when_tea_closed": 0.996565540927304
+              }
+            }
+          },
+          "fail_early": {
+            "n_states": 240,
+            "overall_rkl": 0.0028989689890295267,
+            "overall_fkl": 0.002907478017732501,
+            "overall_argmax_match": 0.984375,
+            "overall_stu_ent": 0.6289209127426147,
+            "overall_tea_ent": 0.6287917494773865,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.0033220553305000067,
+                "fkl": 0.003320421325042844,
+                "argmax_match": 0.9786458333333333,
+                "decoded_am_mae": 0.0024040670955882354,
+                "decoded_exp_mae": 0.001410987672028911,
+                "stu_ent": 0.6627704501152039,
+                "tea_ent": 0.6642799377441406
+              },
+              "dY": {
+                "rkl": 0.0033603827469050884,
+                "fkl": 0.003374029416590929,
+                "argmax_match": 0.9833333333333333,
+                "decoded_am_mae": 0.0009433265592829862,
+                "decoded_exp_mae": 0.00104668508505675,
+                "stu_ent": 0.7327423691749573,
+                "tea_ent": 0.7326642870903015
+              },
+              "dZ": {
+                "rkl": 0.004412313923239708,
+                "fkl": 0.0045323423109948635,
+                "argmax_match": 0.9755208333333333,
+                "decoded_am_mae": 0.002796606938019882,
+                "decoded_exp_mae": 0.0021671808324042873,
+                "stu_ent": 0.7721838355064392,
+                "tea_ent": 0.7738146185874939
+              },
+              "RotX": {
+                "rkl": 0.0031355933751910925,
+                "fkl": 0.0031278140377253294,
+                "argmax_match": 0.9885416666666667,
+                "decoded_am_mae": 0.0001982886867682918,
+                "decoded_exp_mae": 0.00022630193000782202,
+                "stu_ent": 0.6914565563201904,
+                "tea_ent": 0.6894389986991882
+              },
+              "RotY": {
+                "rkl": 0.0033802171237766743,
+                "fkl": 0.003362992312759161,
+                "argmax_match": 0.9796875,
+                "decoded_am_mae": 0.0007092458054131151,
+                "decoded_exp_mae": 0.00048181506759291626,
+                "stu_ent": 0.8147581815719604,
+                "tea_ent": 0.8144477605819702
+              },
+              "RotZ": {
+                "rkl": 0.002464289078488946,
+                "fkl": 0.0024169706739485264,
+                "argmax_match": 0.9854166666666667,
+                "decoded_am_mae": 0.00025200017478341365,
+                "decoded_exp_mae": 0.0002035095719138862,
+                "stu_ent": 0.5607469081878662,
+                "tea_ent": 0.5603695511817932
+              },
+              "Gripper": {
+                "rkl": 0.0002179318107664585,
+                "fkl": 0.00021777614892926067,
+                "argmax_match": 0.9994791666666667,
+                "decoded_am_mae": 0.0005187908496732027,
+                "decoded_exp_mae": 0.0018799461342275032,
+                "stu_ent": 0.16778825223445892,
+                "tea_ent": 0.16652679443359375,
+                "grip_bin_match": 0.9994791666666667,
+                "grip_open_prob_mae": 0.001854893285781145,
+                "tea_switch_chunks": 48,
+                "stu_also_switch_rate": 1.0,
+                "intra_chunk_switch_step_err": 0.041666666666666664,
+                "grip_match_when_tea_open": 0.9991304347826087,
+                "grip_match_when_tea_closed": 1.0
+              }
+            }
+          },
+          "fail_mid": {
+            "n_states": 160,
+            "overall_rkl": 0.0019371620146557689,
+            "overall_fkl": 0.0019394212868064642,
+            "overall_argmax_match": 0.9838169642857143,
+            "overall_stu_ent": 1.3492883443832397,
+            "overall_tea_ent": 1.3500136137008667,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.0026518269442021847,
+                "fkl": 0.002588981296867132,
+                "argmax_match": 0.98203125,
+                "decoded_am_mae": 0.003528550091911764,
+                "decoded_exp_mae": 0.002565645091344966,
+                "stu_ent": 1.5593862533569336,
+                "tea_ent": 1.5597624778747559
+              },
+              "dY": {
+                "rkl": 0.002521561924368143,
+                "fkl": 0.0025040667969733477,
+                "argmax_match": 0.9765625,
+                "decoded_am_mae": 0.001653303917059127,
+                "decoded_exp_mae": 0.0015557893950043753,
+                "stu_ent": 1.4742376804351807,
+                "tea_ent": 1.473980188369751
+              },
+              "dZ": {
+                "rkl": 0.002593034878373146,
+                "fkl": 0.0026405020616948605,
+                "argmax_match": 0.97578125,
+                "decoded_am_mae": 0.005945829533442271,
+                "decoded_exp_mae": 0.0035371716952047176,
+                "stu_ent": 1.5795702934265137,
+                "tea_ent": 1.5786943435668945
+              },
+              "RotX": {
+                "rkl": 0.0005348180420696735,
+                "fkl": 0.0005302117206156254,
+                "argmax_match": 0.9953125,
+                "decoded_am_mae": 0.00020965401393671827,
+                "decoded_exp_mae": 0.0001846464695750652,
+                "stu_ent": 1.2577109336853027,
+                "tea_ent": 1.2594168186187744
+              },
+              "RotY": {
+                "rkl": 0.002914774464443326,
+                "fkl": 0.0029639811255037785,
+                "argmax_match": 0.96953125,
+                "decoded_am_mae": 0.0005526835664522412,
+                "decoded_exp_mae": 0.0004923763968923406,
+                "stu_ent": 1.7395786046981812,
+                "tea_ent": 1.7421611547470093
+              },
+              "RotZ": {
+                "rkl": 0.0018229152774438262,
+                "fkl": 0.001828289357945323,
+                "argmax_match": 0.990625,
+                "decoded_am_mae": 0.0001302816437593862,
+                "decoded_exp_mae": 0.0003373350415677003,
+                "stu_ent": 1.3280508518218994,
+                "tea_ent": 1.3261972665786743
+              },
+              "Gripper": {
+                "rkl": 0.0005212044343352318,
+                "fkl": 0.000519915483891964,
+                "argmax_match": 0.996875,
+                "decoded_am_mae": 0.0031127450980392157,
+                "decoded_exp_mae": 0.005150472936018881,
+                "stu_ent": 0.5064829587936401,
+                "tea_ent": 0.5098832845687866,
+                "grip_bin_match": 0.996875,
+                "grip_open_prob_mae": 0.0050950488075613976,
+                "tea_switch_chunks": 64,
+                "stu_also_switch_rate": 0.984375,
+                "intra_chunk_switch_step_err": 0.031746031746031744,
+                "grip_match_when_tea_open": 0.9977246871444824,
+                "grip_match_when_tea_closed": 0.9950124688279302
+              }
+            }
+          },
+          "fail_late": {
+            "n_states": 240,
+            "overall_rkl": 0.0012655101018026471,
+            "overall_fkl": 0.0012527731014415622,
+            "overall_argmax_match": 0.9703125,
+            "overall_stu_ent": 3.5937697887420654,
+            "overall_tea_ent": 3.5914371013641357,
+            "per_dim": {
+              "dX": {
+                "rkl": 0.0014985346933826804,
+                "fkl": 0.0014584478922188282,
+                "argmax_match": 0.9614583333333333,
+                "decoded_am_mae": 0.007556870404411765,
+                "decoded_exp_mae": 0.0034068145638042617,
+                "stu_ent": 4.0710859298706055,
+                "tea_ent": 4.069046974182129
+              },
+              "dY": {
+                "rkl": 0.0012536136200651526,
+                "fkl": 0.0012718777870759368,
+                "argmax_match": 0.9625,
+                "decoded_am_mae": 0.006156447018478432,
+                "decoded_exp_mae": 0.00301788210697559,
+                "stu_ent": 4.011096000671387,
+                "tea_ent": 4.008913993835449
+              },
+              "dZ": {
+                "rkl": 0.0016325853066518903,
+                "fkl": 0.0015907601919025183,
+                "argmax_match": 0.9671875,
+                "decoded_am_mae": 0.0067639673395338,
+                "decoded_exp_mae": 0.005162255131225057,
+                "stu_ent": 3.9819910526275635,
+                "tea_ent": 3.9789392948150635
+              },
+              "RotX": {
+                "rkl": 0.000986109022051096,
+                "fkl": 0.0009699783404357731,
+                "argmax_match": 0.9723958333333333,
+                "decoded_am_mae": 0.0011196056338258426,
+                "decoded_exp_mae": 0.00048659407195574044,
+                "stu_ent": 3.7972426414489746,
+                "tea_ent": 3.7922258377075195
+              },
+              "RotY": {
+                "rkl": 0.0016382564790546894,
+                "fkl": 0.0016211223555728793,
+                "argmax_match": 0.9609375,
+                "decoded_am_mae": 0.0013524713895776688,
+                "decoded_exp_mae": 0.0008374396515240431,
+                "stu_ent": 4.208253860473633,
+                "tea_ent": 4.205885887145996
+              },
+              "RotZ": {
+                "rkl": 0.0014021684182807803,
+                "fkl": 0.0014165203319862485,
+                "argmax_match": 0.9713541666666666,
+                "decoded_am_mae": 0.0010446997537137638,
+                "decoded_exp_mae": 0.0007301412186220972,
+                "stu_ent": 3.5496068000793457,
+                "tea_ent": 3.547550916671753
+              },
+              "Gripper": {
+                "rkl": 0.0004473030858207494,
+                "fkl": 0.0004407046362757683,
+                "argmax_match": 0.9963541666666667,
+                "decoded_am_mae": 0.0036315359477124185,
+                "decoded_exp_mae": 0.00501518229103833,
+                "stu_ent": 1.537110447883606,
+                "tea_ent": 1.5374974012374878,
+                "grip_bin_match": 0.9963541666666667,
+                "grip_open_prob_mae": 0.004779481329023838,
+                "tea_switch_chunks": 85,
+                "stu_also_switch_rate": 0.9882352941176471,
+                "intra_chunk_switch_step_err": 0.07142857142857142,
+                "grip_match_when_tea_open": 0.9977678571428571,
+                "grip_match_when_tea_closed": 0.9930555555555556
+              }
+            }
+          }
+        }
+      },
+      "subtask_T0.0": {
+        "task_id": 6,
+        "temp": 0.0,
+        "eval_seed": 10042,
+        "n_episodes": 10,
+        "wall_sec": 87.4,
+        "rates": {
+          "full_success": 0.7,
+          "on_chocolate_pudding_1_living_room_table_plate_right_region": 0.7,
+          "on_porcelain_mug_1_plate_1": 0.7
+        },
+        "avg_milestone_steps": {
+          "full_success": 336.4,
+          "mean_all_steps": 391.5
+        },
+        "failure_modes": {
+          "SUCCESS": 7,
+          "FAIL_0_GOALS": 3
+        },
+        "episodes": [
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 30,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 287,
+            "full_success": true,
+            "succ_step": 287,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 25,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                111,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                122,
+                1
+              ],
+              [
+                124,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                180,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                188,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                197,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 31,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 50,
+            "n_grip_switches": 40,
+            "grip_switches": [
+              [
+                50,
+                1
+              ],
+              [
+                129,
+                -1
+              ],
+              [
+                242,
+                1
+              ],
+              [
+                245,
+                -1
+              ],
+              [
+                246,
+                1
+              ],
+              [
+                247,
+                -1
+              ],
+              [
+                250,
+                1
+              ],
+              [
+                254,
+                -1
+              ],
+              [
+                258,
+                1
+              ],
+              [
+                263,
+                -1
+              ],
+              [
+                265,
+                1
+              ],
+              [
+                351,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 32,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 310,
+            "full_success": true,
+            "succ_step": 310,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 25,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                187,
+                -1
+              ],
+              [
+                193,
+                1
+              ],
+              [
+                195,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                203,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                211,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                219,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 33,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 12,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                65,
+                -1
+              ],
+              [
+                66,
+                1
+              ],
+              [
+                71,
+                -1
+              ],
+              [
+                72,
+                1
+              ],
+              [
+                73,
+                -1
+              ],
+              [
+                74,
+                1
+              ],
+              [
+                76,
+                -1
+              ],
+              [
+                95,
+                1
+              ],
+              [
+                97,
+                -1
+              ],
+              [
+                135,
+                1
+              ],
+              [
+                136,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 34,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 408,
+            "full_success": true,
+            "succ_step": 408,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 36,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                121,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                235,
+                -1
+              ],
+              [
+                250,
+                1
+              ],
+              [
+                251,
+                -1
+              ],
+              [
+                258,
+                1
+              ],
+              [
+                259,
+                -1
+              ],
+              [
+                266,
+                1
+              ],
+              [
+                267,
+                -1
+              ],
+              [
+                274,
+                1
+              ],
+              [
+                275,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 35,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 396,
+            "full_success": true,
+            "succ_step": 396,
+            "first_close_cmd_step": 51,
+            "n_grip_switches": 41,
+            "grip_switches": [
+              [
+                51,
+                1
+              ],
+              [
+                130,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                203,
+                -1
+              ],
+              [
+                226,
+                1
+              ],
+              [
+                227,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                235,
+                -1
+              ],
+              [
+                236,
+                1
+              ],
+              [
+                237,
+                -1
+              ],
+              [
+                244,
+                1
+              ],
+              [
+                245,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 36,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 282,
+            "full_success": true,
+            "succ_step": 282,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 19,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                109,
+                -1
+              ],
+              [
+                114,
+                1
+              ],
+              [
+                117,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                180,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                189,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                197,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                206,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 37,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 304,
+            "full_success": true,
+            "succ_step": 304,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 17,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                120,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                188,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                196,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                204,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                213,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                222,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 38,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 32,
+            "n_grip_switches": 37,
+            "grip_switches": [
+              [
+                32,
+                1
+              ],
+              [
+                33,
+                -1
+              ],
+              [
+                35,
+                1
+              ],
+              [
+                122,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                220,
+                -1
+              ],
+              [
+                226,
+                1
+              ],
+              [
+                229,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                238,
+                -1
+              ],
+              [
+                243,
+                1
+              ],
+              [
+                246,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 39,
+            "eval_seed": 10042,
+            "temperature": 0.0,
+            "steps": 368,
+            "full_success": true,
+            "succ_step": 368,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 21,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                117,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                195,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                203,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                211,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                219,
+                -1
+              ],
+              [
+                220,
+                1
+              ],
+              [
+                221,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          }
+        ]
+      },
+      "subtask_T1.6": {
+        "task_id": 6,
+        "temp": 1.6,
+        "eval_seed": 20042,
+        "n_episodes": 30,
+        "wall_sec": 261.2,
+        "rates": {
+          "full_success": 0.6666666666666666,
+          "on_chocolate_pudding_1_living_room_table_plate_right_region": 0.6666666666666666,
+          "on_porcelain_mug_1_plate_1": 0.7
+        },
+        "avg_milestone_steps": {
+          "full_success": 335.1,
+          "mean_all_steps": 396.8
+        },
+        "failure_modes": {
+          "SUCCESS": 20,
+          "FAIL_0_GOALS": 9,
+          "PARTIAL_1of2": 1
+        },
+        "episodes": [
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 30,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 285,
+            "full_success": true,
+            "succ_step": 285,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 29,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                103,
+                -1
+              ],
+              [
+                105,
+                1
+              ],
+              [
+                111,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                122,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                135,
+                1
+              ],
+              [
+                137,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                180,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 31,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 49,
+            "n_grip_switches": 90,
+            "grip_switches": [
+              [
+                49,
+                1
+              ],
+              [
+                132,
+                -1
+              ],
+              [
+                133,
+                1
+              ],
+              [
+                135,
+                -1
+              ],
+              [
+                156,
+                1
+              ],
+              [
+                157,
+                -1
+              ],
+              [
+                159,
+                1
+              ],
+              [
+                160,
+                -1
+              ],
+              [
+                200,
+                1
+              ],
+              [
+                201,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                236,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 32,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 95,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                188,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                196,
+                -1
+              ],
+              [
+                201,
+                1
+              ],
+              [
+                204,
+                -1
+              ],
+              [
+                209,
+                1
+              ],
+              [
+                214,
+                -1
+              ],
+              [
+                217,
+                1
+              ],
+              [
+                220,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 33,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 182,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                59,
+                -1
+              ],
+              [
+                60,
+                1
+              ],
+              [
+                65,
+                -1
+              ],
+              [
+                67,
+                1
+              ],
+              [
+                68,
+                -1
+              ],
+              [
+                71,
+                1
+              ],
+              [
+                72,
+                -1
+              ],
+              [
+                82,
+                1
+              ],
+              [
+                83,
+                -1
+              ],
+              [
+                93,
+                1
+              ],
+              [
+                95,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 34,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 370,
+            "full_success": true,
+            "succ_step": 370,
+            "first_close_cmd_step": 32,
+            "n_grip_switches": 64,
+            "grip_switches": [
+              [
+                32,
+                1
+              ],
+              [
+                110,
+                -1
+              ],
+              [
+                111,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                118,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                158,
+                1
+              ],
+              [
+                159,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                188,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                197,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 35,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 46,
+            "n_grip_switches": 81,
+            "grip_switches": [
+              [
+                46,
+                1
+              ],
+              [
+                129,
+                -1
+              ],
+              [
+                131,
+                1
+              ],
+              [
+                132,
+                -1
+              ],
+              [
+                203,
+                1
+              ],
+              [
+                204,
+                -1
+              ],
+              [
+                250,
+                1
+              ],
+              [
+                251,
+                -1
+              ],
+              [
+                257,
+                1
+              ],
+              [
+                258,
+                -1
+              ],
+              [
+                266,
+                1
+              ],
+              [
+                267,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 36,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 287,
+            "full_success": true,
+            "succ_step": 287,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 19,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                76,
+                -1
+              ],
+              [
+                77,
+                1
+              ],
+              [
+                109,
+                -1
+              ],
+              [
+                115,
+                1
+              ],
+              [
+                116,
+                -1
+              ],
+              [
+                172,
+                1
+              ],
+              [
+                173,
+                -1
+              ],
+              [
+                180,
+                1
+              ],
+              [
+                181,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                189,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 37,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 306,
+            "full_success": true,
+            "succ_step": 306,
+            "first_close_cmd_step": 40,
+            "n_grip_switches": 23,
+            "grip_switches": [
+              [
+                40,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                116,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                184,
+                1
+              ],
+              [
+                185,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                187,
+                -1
+              ],
+              [
+                195,
+                1
+              ],
+              [
+                196,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                211,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 38,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 379,
+            "full_success": true,
+            "succ_step": 379,
+            "first_close_cmd_step": 32,
+            "n_grip_switches": 41,
+            "grip_switches": [
+              [
+                32,
+                1
+              ],
+              [
+                34,
+                -1
+              ],
+              [
+                35,
+                1
+              ],
+              [
+                115,
+                -1
+              ],
+              [
+                122,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                179,
+                -1
+              ],
+              [
+                187,
+                1
+              ],
+              [
+                188,
+                -1
+              ],
+              [
+                195,
+                1
+              ],
+              [
+                196,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 0,
+            "init_id": 39,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 292,
+            "full_success": true,
+            "succ_step": 292,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 15,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                113,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                189,
+                -1
+              ],
+              [
+                193,
+                1
+              ],
+              [
+                195,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                203,
+                -1
+              ],
+              [
+                209,
+                1
+              ],
+              [
+                213,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                219,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 30,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 294,
+            "full_success": true,
+            "succ_step": 294,
+            "first_close_cmd_step": 37,
+            "n_grip_switches": 27,
+            "grip_switches": [
+              [
+                37,
+                1
+              ],
+              [
+                109,
+                -1
+              ],
+              [
+                110,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                122,
+                -1
+              ],
+              [
+                124,
+                1
+              ],
+              [
+                125,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                181,
+                -1
+              ],
+              [
+                187,
+                1
+              ],
+              [
+                189,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 31,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 401,
+            "full_success": true,
+            "succ_step": 401,
+            "first_close_cmd_step": 49,
+            "n_grip_switches": 38,
+            "grip_switches": [
+              [
+                49,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                139,
+                1
+              ],
+              [
+                140,
+                -1
+              ],
+              [
+                211,
+                1
+              ],
+              [
+                212,
+                -1
+              ],
+              [
+                227,
+                1
+              ],
+              [
+                228,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                235,
+                -1
+              ],
+              [
+                243,
+                1
+              ],
+              [
+                244,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 32,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 320,
+            "full_success": true,
+            "succ_step": 320,
+            "first_close_cmd_step": 40,
+            "n_grip_switches": 30,
+            "grip_switches": [
+              [
+                40,
+                1
+              ],
+              [
+                121,
+                -1
+              ],
+              [
+                185,
+                1
+              ],
+              [
+                188,
+                -1
+              ],
+              [
+                202,
+                1
+              ],
+              [
+                203,
+                -1
+              ],
+              [
+                204,
+                1
+              ],
+              [
+                205,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                212,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                219,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 33,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 34,
+            "n_grip_switches": 182,
+            "grip_switches": [
+              [
+                34,
+                1
+              ],
+              [
+                57,
+                -1
+              ],
+              [
+                58,
+                1
+              ],
+              [
+                65,
+                -1
+              ],
+              [
+                70,
+                1
+              ],
+              [
+                72,
+                -1
+              ],
+              [
+                73,
+                1
+              ],
+              [
+                81,
+                -1
+              ],
+              [
+                84,
+                1
+              ],
+              [
+                88,
+                -1
+              ],
+              [
+                89,
+                1
+              ],
+              [
+                90,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 34,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 173,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                112,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                124,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                128,
+                1
+              ],
+              [
+                135,
+                -1
+              ],
+              [
+                136,
+                1
+              ],
+              [
+                139,
+                -1
+              ],
+              [
+                140,
+                1
+              ],
+              [
+                142,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 35,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 390,
+            "full_success": true,
+            "succ_step": 390,
+            "first_close_cmd_step": 47,
+            "n_grip_switches": 47,
+            "grip_switches": [
+              [
+                47,
+                1
+              ],
+              [
+                133,
+                -1
+              ],
+              [
+                258,
+                1
+              ],
+              [
+                259,
+                -1
+              ],
+              [
+                265,
+                1
+              ],
+              [
+                266,
+                -1
+              ],
+              [
+                274,
+                1
+              ],
+              [
+                275,
+                -1
+              ],
+              [
+                281,
+                1
+              ],
+              [
+                283,
+                -1
+              ],
+              [
+                284,
+                1
+              ],
+              [
+                285,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 36,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 274,
+            "full_success": true,
+            "succ_step": 274,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 25,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                110,
+                -1
+              ],
+              [
+                112,
+                1
+              ],
+              [
+                113,
+                -1
+              ],
+              [
+                114,
+                1
+              ],
+              [
+                117,
+                -1
+              ],
+              [
+                122,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                133,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                168,
+                1
+              ],
+              [
+                169,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 37,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 332,
+            "full_success": true,
+            "succ_step": 332,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 27,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                113,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                179,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                189,
+                -1
+              ],
+              [
+                203,
+                1
+              ],
+              [
+                204,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                211,
+                -1
+              ],
+              [
+                212,
+                1
+              ],
+              [
+                213,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 38,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 391,
+            "full_success": true,
+            "succ_step": 391,
+            "first_close_cmd_step": 32,
+            "n_grip_switches": 45,
+            "grip_switches": [
+              [
+                32,
+                1
+              ],
+              [
+                113,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                179,
+                -1
+              ],
+              [
+                185,
+                1
+              ],
+              [
+                189,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                195,
+                -1
+              ],
+              [
+                219,
+                1
+              ],
+              [
+                220,
+                -1
+              ],
+              [
+                226,
+                1
+              ],
+              [
+                229,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 1,
+            "init_id": 39,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 412,
+            "full_success": true,
+            "succ_step": 412,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 41,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                116,
+                -1
+              ],
+              [
+                117,
+                1
+              ],
+              [
+                119,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                124,
+                -1
+              ],
+              [
+                226,
+                1
+              ],
+              [
+                228,
+                -1
+              ],
+              [
+                234,
+                1
+              ],
+              [
+                237,
+                -1
+              ],
+              [
+                242,
+                1
+              ],
+              [
+                243,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 30,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 36,
+            "n_grip_switches": 121,
+            "grip_switches": [
+              [
+                36,
+                1
+              ],
+              [
+                105,
+                -1
+              ],
+              [
+                106,
+                1
+              ],
+              [
+                111,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                120,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                125,
+                -1
+              ],
+              [
+                126,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                130,
+                1
+              ],
+              [
+                131,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "PARTIAL_1of2"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 31,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 376,
+            "full_success": true,
+            "succ_step": 376,
+            "first_close_cmd_step": 53,
+            "n_grip_switches": 25,
+            "grip_switches": [
+              [
+                53,
+                1
+              ],
+              [
+                141,
+                -1
+              ],
+              [
+                226,
+                1
+              ],
+              [
+                227,
+                -1
+              ],
+              [
+                251,
+                1
+              ],
+              [
+                252,
+                -1
+              ],
+              [
+                269,
+                1
+              ],
+              [
+                270,
+                -1
+              ],
+              [
+                272,
+                1
+              ],
+              [
+                273,
+                -1
+              ],
+              [
+                274,
+                1
+              ],
+              [
+                278,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 32,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 319,
+            "full_success": true,
+            "succ_step": 319,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 42,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                122,
+                -1
+              ],
+              [
+                123,
+                1
+              ],
+              [
+                126,
+                -1
+              ],
+              [
+                130,
+                1
+              ],
+              [
+                131,
+                -1
+              ],
+              [
+                133,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                135,
+                1
+              ],
+              [
+                136,
+                -1
+              ],
+              [
+                194,
+                1
+              ],
+              [
+                195,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 33,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 152,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                65,
+                -1
+              ],
+              [
+                66,
+                1
+              ],
+              [
+                70,
+                -1
+              ],
+              [
+                72,
+                1
+              ],
+              [
+                73,
+                -1
+              ],
+              [
+                76,
+                1
+              ],
+              [
+                77,
+                -1
+              ],
+              [
+                79,
+                1
+              ],
+              [
+                80,
+                -1
+              ],
+              [
+                99,
+                1
+              ],
+              [
+                104,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 34,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 337,
+            "full_success": true,
+            "succ_step": 337,
+            "first_close_cmd_step": 32,
+            "n_grip_switches": 39,
+            "grip_switches": [
+              [
+                32,
+                1
+              ],
+              [
+                118,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                213,
+                -1
+              ],
+              [
+                218,
+                1
+              ],
+              [
+                219,
+                -1
+              ],
+              [
+                220,
+                1
+              ],
+              [
+                221,
+                -1
+              ],
+              [
+                226,
+                1
+              ],
+              [
+                228,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 35,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 376,
+            "full_success": true,
+            "succ_step": 376,
+            "first_close_cmd_step": 51,
+            "n_grip_switches": 23,
+            "grip_switches": [
+              [
+                51,
+                1
+              ],
+              [
+                130,
+                -1
+              ],
+              [
+                131,
+                1
+              ],
+              [
+                132,
+                -1
+              ],
+              [
+                266,
+                1
+              ],
+              [
+                267,
+                -1
+              ],
+              [
+                282,
+                1
+              ],
+              [
+                283,
+                -1
+              ],
+              [
+                290,
+                1
+              ],
+              [
+                291,
+                -1
+              ],
+              [
+                292,
+                1
+              ],
+              [
+                293,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 36,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 278,
+            "full_success": true,
+            "succ_step": 278,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 31,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                102,
+                -1
+              ],
+              [
+                103,
+                1
+              ],
+              [
+                104,
+                -1
+              ],
+              [
+                105,
+                1
+              ],
+              [
+                109,
+                -1
+              ],
+              [
+                113,
+                1
+              ],
+              [
+                117,
+                -1
+              ],
+              [
+                121,
+                1
+              ],
+              [
+                122,
+                -1
+              ],
+              [
+                178,
+                1
+              ],
+              [
+                179,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 37,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 284,
+            "full_success": true,
+            "succ_step": 284,
+            "first_close_cmd_step": 41,
+            "n_grip_switches": 17,
+            "grip_switches": [
+              [
+                41,
+                1
+              ],
+              [
+                113,
+                -1
+              ],
+              [
+                177,
+                1
+              ],
+              [
+                178,
+                -1
+              ],
+              [
+                179,
+                1
+              ],
+              [
+                180,
+                -1
+              ],
+              [
+                186,
+                1
+              ],
+              [
+                187,
+                -1
+              ],
+              [
+                193,
+                1
+              ],
+              [
+                196,
+                -1
+              ],
+              [
+                210,
+                1
+              ],
+              [
+                211,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": true,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": true
+            },
+            "failure_mode": "SUCCESS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 38,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 35,
+            "n_grip_switches": 157,
+            "grip_switches": [
+              [
+                35,
+                1
+              ],
+              [
+                121,
+                -1
+              ],
+              [
+                122,
+                1
+              ],
+              [
+                123,
+                -1
+              ],
+              [
+                124,
+                1
+              ],
+              [
+                127,
+                -1
+              ],
+              [
+                130,
+                1
+              ],
+              [
+                134,
+                -1
+              ],
+              [
+                137,
+                1
+              ],
+              [
+                143,
+                -1
+              ],
+              [
+                145,
+                1
+              ],
+              [
+                151,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          },
+          {
+            "task_id": 6,
+            "rep": 2,
+            "init_id": 39,
+            "eval_seed": 20042,
+            "temperature": 1.6,
+            "steps": 520,
+            "full_success": false,
+            "succ_step": null,
+            "first_close_cmd_step": 33,
+            "n_grip_switches": 168,
+            "grip_switches": [
+              [
+                33,
+                1
+              ],
+              [
+                65,
+                -1
+              ],
+              [
+                66,
+                1
+              ],
+              [
+                74,
+                -1
+              ],
+              [
+                76,
+                1
+              ],
+              [
+                77,
+                -1
+              ],
+              [
+                78,
+                1
+              ],
+              [
+                79,
+                -1
+              ],
+              [
+                87,
+                1
+              ],
+              [
+                88,
+                -1
+              ],
+              [
+                101,
+                1
+              ],
+              [
+                102,
+                -1
+              ]
+            ],
+            "final_goal_preds": {
+              "on_porcelain_mug_1_plate_1": false,
+              "on_chocolate_pudding_1_living_room_table_plate_right_region": false
+            },
+            "failure_mode": "FAIL_0_GOALS"
+          }
+        ]
+      },
+      "total_wall_sec": 409.6
+    }
+  }
+}

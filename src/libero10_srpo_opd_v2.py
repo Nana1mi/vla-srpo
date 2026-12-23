@@ -155,11 +155,14 @@ class DualHeadRidgeRouter:
         eta_h: float = 0.92,
         eta_d: float = 0.75,
         buffer_max: int = 4096,
+        device: str = 'auto',
     ):
         self.ridge_alpha = float(ridge_alpha)
         self.eta_h = float(eta_h)
         self.eta_d = float(eta_d)
         self.buffer_max = int(buffer_max)
+        self.device = str(device)
+        self.last_backend: str = 'cpu'
         self.buf_x: list[np.ndarray] = []       # list of [N_r, D] float16
         self.buf_ht: list[np.ndarray] = []      # list of [N_r] float32
         self.buf_log_rkl: list[np.ndarray] = [] # list of [N_r] float32
@@ -186,8 +189,57 @@ class DualHeadRidgeRouter:
         y: np.ndarray,
         weights: np.ndarray,
         alpha: float,
+        device: str = 'auto',
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
-        """Exact closed-form weighted Ridge with unpenalized intercept (dual Woodbury when N <= D, primal otherwise)."""
+        """Exact closed-form weighted Ridge with unpenalized intercept (dual Woodbury when N <= D, primal otherwise).
+        Uses GPU float64 torch.linalg.solve when device in ('auto','cuda') and CUDA is available, with exact CPU fallback.
+        """
+        if device in ('auto', 'cuda'):
+            try:
+                import torch
+                if torch.cuda.is_available():
+                    with torch.no_grad():
+                        X64_t = torch.as_tensor(np.asarray(X, dtype=np.float64), dtype=torch.float64, device='cuda')
+                        y64_t = torch.as_tensor(np.asarray(y, dtype=np.float64), dtype=torch.float64, device='cuda')
+                        w_t = torch.as_tensor(np.asarray(weights, dtype=np.float64), dtype=torch.float64, device='cuda')
+                        w_sum = torch.clamp(w_t.sum(), min=1e-12)
+                        wn_t = w_t / w_sum
+                        mu_x_t = (wn_t[:, None] * X64_t).sum(dim=0)
+                        xc_t = X64_t - mu_x_t[None, :]
+                        var_x_t = (wn_t[:, None] * (xc_t * xc_t)).sum(dim=0)
+                        sd_x_t = torch.clamp(torch.sqrt(torch.clamp(var_x_t, min=0.0)), min=1e-5)
+                        Z_t = xc_t / sd_x_t[None, :]
+
+                        y_mu = float((wn_t * y64_t).sum().item())
+                        yc_t = y64_t - y_mu
+                        sw_t = torch.sqrt(torch.clamp(w_t, min=1e-12))
+                        Zw_t = Z_t * sw_t[:, None]
+                        yw_t = yc_t * sw_t
+
+                        N, D = Z_t.shape
+                        if N <= D:
+                            K_t = Zw_t @ Zw_t.T
+                            K_t.diagonal().add_(float(alpha))
+                            dual_t = torch.linalg.solve(K_t, yw_t)
+                            w_vec_t = Zw_t.T @ dual_t
+                            del K_t, dual_t
+                        else:
+                            A_t = Zw_t.T @ Zw_t
+                            A_t.diagonal().add_(float(alpha))
+                            w_vec_t = torch.linalg.solve(A_t, Zw_t.T @ yw_t)
+                            del A_t
+
+                        mu_out = mu_x_t.float().cpu().numpy()
+                        sd_out = sd_x_t.float().cpu().numpy()
+                        w_out = w_vec_t.float().cpu().numpy()
+                        del X64_t, y64_t, w_t, wn_t, mu_x_t, xc_t, var_x_t, sd_x_t, Z_t, yc_t, sw_t, Zw_t, yw_t, w_vec_t
+                        torch.cuda.synchronize()
+                        return mu_out, sd_out, w_out, float(y_mu)
+            except Exception as exc:
+                if device == 'cuda':
+                    raise
+                print(f'[RidgeRouter] CUDA fp64 solve failed ({exc}); falling back to CPU.', flush=True)
+
         X64 = np.asarray(X, dtype=np.float64)
         y64 = np.asarray(y, dtype=np.float64)
         w = np.asarray(weights, dtype=np.float64)
@@ -260,8 +312,8 @@ class DualHeadRidgeRouter:
             w_h = np.power(self.eta_h, age)
             w_d = np.power(self.eta_d, age)
             X_f32 = X_all.astype(np.float32)
-            self._head_h = self._fit_weighted_ridge_head(X_f32, ht_all, w_h, self.ridge_alpha)
-            self._head_d = self._fit_weighted_ridge_head(X_f32, ld_all, w_d, self.ridge_alpha)
+            self._head_h = self._fit_weighted_ridge_head(X_f32, ht_all, w_h, self.ridge_alpha, device=self.device)
+            self._head_d = self._fit_weighted_ridge_head(X_f32, ld_all, w_d, self.ridge_alpha, device=self.device)
             self.fitted = True
         return time.monotonic() - t0
 
@@ -776,12 +828,52 @@ def unit_test_routing():
         )
         assert st_ng['teacher_query_chunks'] == exp_k30 and st_ng['n_grpo_chunks'] == 0 and st_ng['n_opd_chunks'] == exp_k30
 
+        # GPU vs CPU fp64 Ridge parity & Top-K overlap benchmark (full production size 4096 x 4110 when CUDA available)
+        gpu_ridge_msg = 'gpu_ridge=no_cuda'
+        if torch.cuda.is_available():
+            rng_g = np.random.default_rng(777)
+            N_g, D_g, N_te = 4096, 4110, 1600
+            X_g = rng_g.normal(size=(N_g, D_g)).astype(np.float16).astype(np.float32)
+            X_te_g = rng_g.normal(size=(N_te, D_g)).astype(np.float16).astype(np.float32)
+            w_ref = rng_g.normal(size=(D_g,)).astype(np.float32) * 0.02
+            y_h_g = np.clip(1.2 + X_g @ w_ref + 0.1 * rng_g.normal(size=N_g), 0.05, 5.0).astype(np.float32)
+            y_d_g = np.clip(0.9 + X_g @ (w_ref * 0.8) + 0.1 * rng_g.normal(size=N_g), 0.01, 3.0).astype(np.float32)
+            wt_g = np.power(0.92, rng_g.integers(0, 12, size=N_g)).astype(np.float64)
+            t_c0 = time.monotonic()
+            hc_h = DualHeadRidgeRouter._fit_weighted_ridge_head(X_g, y_h_g, wt_g, 5000.0, device='cpu')
+            hc_d = DualHeadRidgeRouter._fit_weighted_ridge_head(X_g, y_d_g, wt_g, 5000.0, device='cpu')
+            cpu_ms = (time.monotonic() - t_c0) * 1000.0
+            # Warmup CUDA context then time GPU fp64 dual solve
+            _ = DualHeadRidgeRouter._fit_weighted_ridge_head(X_g[:64], y_h_g[:64], wt_g[:64], 5000.0, device='cuda')
+            t_g0 = time.monotonic()
+            hg_h = DualHeadRidgeRouter._fit_weighted_ridge_head(X_g, y_h_g, wt_g, 5000.0, device='cuda')
+            hg_d = DualHeadRidgeRouter._fit_weighted_ridge_head(X_g, y_d_g, wt_g, 5000.0, device='cuda')
+            gpu_ms = (time.monotonic() - t_g0) * 1000.0
+            w_diff_h = float(np.max(np.abs(hc_h[2] - hg_h[2])))
+            w_diff_d = float(np.max(np.abs(hc_d[2] - hg_d[2])))
+            p_hc = DualHeadRidgeRouter._predict_head(hc_h, X_te_g)
+            p_dc = DualHeadRidgeRouter._predict_head(hc_d, X_te_g)
+            v_c = np.maximum(0.0, np.expm1(np.clip(p_dc, -1.0, 5.0))) * np.exp(-np.clip(p_hc, 0.0, LN256))
+            p_hg = DualHeadRidgeRouter._predict_head(hg_h, X_te_g)
+            p_dg = DualHeadRidgeRouter._predict_head(hg_d, X_te_g)
+            v_g = np.maximum(0.0, np.expm1(np.clip(p_dg, -1.0, 5.0))) * np.exp(-np.clip(p_hg, 0.0, LN256))
+            v_diff = float(np.max(np.abs(v_c - v_g)))
+            k30 = int(round(0.30 * N_te))
+            top_c = set(np.argsort(v_c, kind='mergesort')[-k30:].tolist())
+            top_g = set(np.argsort(v_g, kind='mergesort')[-k30:].tolist())
+            overlap_pct = 100.0 * len(top_c & top_g) / k30
+            assert max(w_diff_h, w_diff_d) < 1e-5 and v_diff < 1e-4 and overlap_pct >= 99.5, (
+                f'GPU vs CPU Ridge drift! w_diff={max(w_diff_h,w_diff_d):.2e} v_diff={v_diff:.2e} overlap={overlap_pct:.2f}%'
+            )
+            gpu_ridge_msg = f'gpu_ridge_4096(cpu={cpu_ms:.0f}ms,gpu={gpu_ms:.0f}ms,w_diff={max(w_diff_h,w_diff_d):.2e},v_diff={v_diff:.2e},top30_ov={overlap_pct:.2f}%)'
+
         print(
             f'DECOUPLED SRPO + STATE ROUTING + OVERLAP + EXACT RKL/JS + V-SRPO ROUTER + E2E ORACLE/ANTI/NOGRPO TESTS PASSED! '
             f'max_diff={max_diff:.2e} bal_diff={bal_diff:.2e} rkl_rb_diff={rkl_grad_diff:.2e} '
             f'js_diff={js_grad_diff:.2e} ov_diff={ov_diff:.2e} dual_primal_diff={dual_primal_diff:.2e} '
             f'rtr_sp_v={sp_v:.3f} rtr_sp_h={sp_h:.3f} ora_v={st_ora["router_diag"]["selected_mean_v"]:.3f} '
-            f'ant_v={st_ant["router_diag"]["selected_mean_v"]:.3f} vsrpo_r3_ratio={st_vs["router_diag"]["exploit_vs_explore_v_ratio"]:.2f}x'
+            f'ant_v={st_ant["router_diag"]["selected_mean_v"]:.3f} vsrpo_r3_ratio={st_vs["router_diag"]["exploit_vs_explore_v_ratio"]:.2f}x '
+            f'{gpu_ridge_msg}'
         )
     except ImportError:
         print('torch not installed; skipped decoupled grad test.')
@@ -1232,6 +1324,7 @@ def eval_student(student: OpenVLAOFTModelWrapper, tasks: list[int], eval_inits: 
         ok_t = 0
         steps_t = []
         per_init_ok = {}
+        per_init_steps = {}
         for s in range(0, len(eval_inits), batch_size):
             sub = eval_inits[s:s + batch_size]
             instruction, envs, obs_list = make_libero10_envs(tid, sub)
@@ -1269,9 +1362,10 @@ def eval_student(student: OpenVLAOFTModelWrapper, tasks: list[int], eval_inits: 
                         pass
             for loc_i, iid in enumerate(sub):
                 per_init_ok[int(iid)] = int(succ[loc_i])
+                per_init_steps[int(iid)] = int(st[loc_i])
             ok_t += sum(succ)
             steps_t.extend(st)
-        per_task[tid] = {'ok': ok_t, 'n': len(eval_inits), 'sr': ok_t / max(len(eval_inits), 1), 'mean_steps': float(np.mean(steps_t)), 'per_init': per_init_ok}
+        per_task[tid] = {'ok': ok_t, 'n': len(eval_inits), 'sr': ok_t / max(len(eval_inits), 1), 'mean_steps': float(np.mean(steps_t)), 'per_init': per_init_ok, 'per_init_steps': per_init_steps}
         total_ok += ok_t
         total_n += len(eval_inits)
 
@@ -2271,6 +2365,7 @@ def main():
     ap.add_argument('--router-buffer-max', type=int, default=4096, help='FIFO replay cap for online router')
     ap.add_argument('--router-warmup-rounds', type=int, default=2, help='Initial random warmup rounds (at exact budget B) before active routing')
     ap.add_argument('--router-explore-frac', type=float, default=0.15, help='Explore-first uniform random fraction of round query budget K')
+    ap.add_argument('--router-device', default='auto', choices=['auto', 'cuda', 'cpu'], help='Solve backend for DualHeadRidgeRouter (auto=CUDA fp64 with CPU fallback)')
     ap.add_argument('--fixed-diag-bank', default='', help='Optional pre-cached shared 640-state .npz diagnostic bank (0 teacher queries)')
     ap.add_argument('--save-milestone-rounds', default='', help='Comma-separated milestone rounds to preserve ckpt_rXX (e.g. "15,30")')
     ap.add_argument('--grad-balance', default='none', choices=['none', 'ema_ratio'], help='Branch gradient balancing mode for native_opd')
@@ -2393,6 +2488,7 @@ def main():
             eta_h=args.router_eta_h,
             eta_d=args.router_eta_d,
             buffer_max=args.router_buffer_max,
+            device=args.router_device,
         )
         if args.mode in ('v_srpo', 'v_srpo_nogrpo')
         else None
@@ -2400,6 +2496,7 @@ def main():
 
     milestone_rounds = set(parse_int_list(args.save_milestone_rounds)) if args.save_milestone_rounds else set()
     strata_log_path = out_dir / 'eval_diag_strata.jsonl'
+    eval_ep_log_path = out_dir / 'eval_episodes.jsonl'
 
     def log_eval(r: int, split: str, init_list: list[int]):
         dkl = compute_fixed_val_teacher_kl(student, diag_cache, args.train_temp, fixed_batch_size=args.micro_batch_size) if (diag_cache is not None and split == 'val') else {}
@@ -2407,8 +2504,9 @@ def main():
             with strata_log_path.open('a') as sf:
                 sf.write(json.dumps({'round': r, 'overall_rkl': dkl['val_stu_tea_rkl'], 'argmax_match': dkl['val_argmax_match'], 'stu_ent': dkl['val_stu_ent'], 'strata_rkl': dkl['strata_rkl']}) + '\n')
         evs = {}
+        eval_seed = args.seed + 10000
         for et in eval_temps:
-            ev = eval_student(student, tasks, init_list, temp=et, batch_size=args.eval_batch_size, seed=args.seed + 10000, fixed_sub_batch=args.micro_batch_size)
+            ev = eval_student(student, tasks, init_list, temp=et, batch_size=args.eval_batch_size, seed=eval_seed, fixed_sub_batch=args.micro_batch_size)
             evs[et] = ev
             with eval_csv.open('a', newline='') as f:
                 csv.writer(f).writerow([
@@ -2420,6 +2518,15 @@ def main():
                     f'{dkl.get("val_argmax_match", float("nan")):.4f}',
                     f'{ev["wall_sec"]:.1f}',
                 ])
+            with eval_ep_log_path.open('a') as ef:
+                for tid_e, tinfo in ev['per_task'].items():
+                    for iid_e, ok_e in tinfo['per_init'].items():
+                        ef.write(json.dumps({
+                            'task_id': int(tid_e), 'train_seed': int(args.seed), 'round': int(r),
+                            'split': split, 'init_id': int(iid_e), 'eval_seed': int(eval_seed),
+                            'temperature': float(et), 'method': args.mode,
+                            'success': int(ok_e), 'steps': int(tinfo['per_init_steps'][iid_e]),
+                        }) + '\n')
             extra_s = f' RKL={dkl["val_stu_tea_rkl"]:.3f} FKL={dkl["val_stu_tea_fkl"]:.3f} am={100*dkl["val_argmax_match"]:.1f}%' if dkl else ''
             print(f'  ==> [R{r:02d} {split.upper()} T={et}] SR={ev["ok"]}/{ev["n"]} ({100*ev["sr"]:.1f}%){extra_s} ({ev["wall_sec"]:.1f}s)', flush=True)
         return evs

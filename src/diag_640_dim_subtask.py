@@ -317,10 +317,101 @@ def eval_subtasks_closed_loop(
     seed: int = 12345,
     sub_batch: int = 4,
 ) -> dict:
-    """Runs closed-loop episodes on val_inits x reps, checking true LIBERO Task 2 physical milestones every step."""
+    """Runs closed-loop episodes on val_inits x reps, tracking Task-2 milestones or universal predicates for any LIBERO-10 task."""
     t0 = time.monotonic()
     rng = np.random.default_rng(seed)
     episodes = []
+
+    if task_id != 2:
+        for rep in range(reps):
+            instruction, envs, obs_list = eng.make_libero10_envs(task_id, val_inits)
+            p_cpu = model.encode_prompt_cpu(instruction)
+            B = len(envs)
+            done = [False] * B
+            steps = [0] * B
+            succ_step = [None] * B
+            first_close_cmd_step = [None] * B
+            prev_grip_cmd = [-1.0] * B
+            grip_switches = [[] for _ in range(B)]
+            final_goal_preds = [{} for _ in range(B)]
+            try:
+                while any(not d for d in done):
+                    active = [i for i, d in enumerate(done) if not d]
+                    batch_imgs = [eng.obs_to_rgb224(obs_list[i], jpeg_roundtrip=False) for i in active]
+                    env_acts, _, _, _ = model.sample_chunk_batch(
+                        batch_imgs, p_cpu, temp=temp, rng=rng, sub_batch=sub_batch,
+                    )
+                    for bi, i in enumerate(active):
+                        act_seq = env_acts[bi]
+                        for k in range(eng.NUM_CHUNKS):
+                            if done[i] or steps[i] >= eng.MAX_STEPS:
+                                done[i] = True
+                                break
+                            act_k = act_seq[k].tolist()
+                            grip_cmd = float(act_k[6])
+                            obs_list[i], _, env_done, _ = envs[i].step(act_k)
+                            steps[i] += 1
+                            s_now = steps[i]
+                            if first_close_cmd_step[i] is None and grip_cmd > 0.0:
+                                first_close_cmd_step[i] = s_now
+                            if (grip_cmd > 0.0) != (prev_grip_cmd[i] > 0.0):
+                                grip_switches[i].append([s_now, 1 if grip_cmd > 0.0 else -1])
+                                prev_grip_cmd[i] = grip_cmd
+                            if envs[i].check_success():
+                                succ_step[i] = s_now
+                                done[i] = True
+                                break
+                            elif env_done or steps[i] >= eng.MAX_STEPS:
+                                done[i] = True
+                                break
+                # Record final goal sub-predicates cleanly when available
+                for i in range(B):
+                    try:
+                        e = envs[i].env
+                        gs = getattr(e, "parsed_problem", {}).get("goal_state", [])
+                        for pred in gs:
+                            pname = "_".join(str(x) for x in pred)
+                            final_goal_preds[i][pname] = bool(e._eval_predicate(pred))
+                    except Exception:
+                        pass
+            finally:
+                for env in envs:
+                    env.close()
+
+            for i, iid in enumerate(val_inits):
+                ok = succ_step[i] is not None
+                n_gp_true = sum(1 for v in final_goal_preds[i].values() if v)
+                n_gp_tot = len(final_goal_preds[i])
+                fmode = "SUCCESS" if ok else (f"PARTIAL_{n_gp_true}of{n_gp_tot}" if n_gp_true > 0 else "FAIL_0_GOALS")
+                episodes.append({
+                    "task_id": int(task_id), "rep": int(rep), "init_id": int(iid),
+                    "eval_seed": int(seed), "temperature": float(temp),
+                    "steps": int(steps[i]), "full_success": bool(ok),
+                    "succ_step": succ_step[i], "first_close_cmd_step": first_close_cmd_step[i],
+                    "n_grip_switches": len(grip_switches[i]), "grip_switches": grip_switches[i][:12],
+                    "final_goal_preds": final_goal_preds[i], "failure_mode": fmode,
+                })
+
+        n = len(episodes)
+        fcounts = {}
+        pred_rates = {}
+        for ep in episodes:
+            fcounts[ep["failure_mode"]] = fcounts.get(ep["failure_mode"], 0) + 1
+            for pk, pv in ep["final_goal_preds"].items():
+                pred_rates[pk] = pred_rates.get(pk, 0) + int(bool(pv))
+        pred_rates = {k: v / n for k, v in sorted(pred_rates.items())}
+        succ_steps = [ep["succ_step"] for ep in episodes if ep["succ_step"] is not None]
+        return {
+            "task_id": int(task_id), "temp": float(temp), "eval_seed": int(seed),
+            "n_episodes": n, "wall_sec": round(time.monotonic() - t0, 1),
+            "rates": {"full_success": sum(ep["full_success"] for ep in episodes) / n, **pred_rates},
+            "avg_milestone_steps": {
+                "full_success": round(float(np.mean(succ_steps)), 1) if succ_steps else None,
+                "mean_all_steps": round(float(np.mean([ep["steps"] for ep in episodes])), 1),
+            },
+            "failure_modes": fcounts,
+            "episodes": episodes,
+        }
 
     for rep in range(reps):
         instruction, envs, obs_list = eng.make_libero10_envs(task_id, val_inits)
@@ -578,13 +669,21 @@ def main():
         entry["subtask_T1.6"] = eval_subtasks_closed_loop(w, args.task_id, val_inits, temp=1.6, reps=args.stoch_reps, seed=20042)
         for tk in ("subtask_T0.0", "subtask_T1.6"):
             rt = entry[tk]["rates"]
-            print(
-                f"  [{tk} n={entry[tk]['n_episodes']}] "
-                f"stove={100*rt['stove_turned_on']:.1f}% grasp={100*rt['moka_grasped']:.1f}% "
-                f"lift={100*rt['moka_lifted']:.1f}% on_stove={100*rt['moka_on_stove']:.1f}% "
-                f"FULL={100*rt['full_success']:.1f}% | modes={entry[tk]['failure_modes']}",
-                flush=True,
-            )
+            if args.task_id == 2:
+                print(
+                    f"  [{tk} n={entry[tk]['n_episodes']}] "
+                    f"stove={100*rt['stove_turned_on']:.1f}% grasp={100*rt['moka_grasped']:.1f}% "
+                    f"lift={100*rt['moka_lifted']:.1f}% on_stove={100*rt['moka_on_stove']:.1f}% "
+                    f"FULL={100*rt['full_success']:.1f}% | modes={entry[tk]['failure_modes']}",
+                    flush=True,
+                )
+            else:
+                sub_s = " ".join(f"{k}={100*v:.1f}%" for k, v in rt.items() if k != "full_success")
+                print(
+                    f"  [T{args.task_id} {tk} n={entry[tk]['n_episodes']}] "
+                    f"FULL={100*rt['full_success']:.1f}% ({sub_s}) | modes={entry[tk]['failure_modes']}",
+                    flush=True,
+                )
         entry["total_wall_sec"] = round(time.monotonic() - t0, 1)
         report["models"][name] = entry
         out_path.write_text(json.dumps(report, indent=2))
