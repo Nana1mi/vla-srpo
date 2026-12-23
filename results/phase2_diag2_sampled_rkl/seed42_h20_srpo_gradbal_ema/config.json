@@ -1,9 +1,9 @@
 {
   "unit_test_routing": false,
   "mode": "hard_routing",
-  "student_dir": "models/Openvla-oft-SFT-libero10-traj1",
-  "teacher_dir": "models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
-  "out_dir": "results/phase2_diag2_sampled_rkl/seed42_h20_srpo_gradbal_ema",
+  "student_dir": "<WORKSPACE>/models/Openvla-oft-SFT-libero10-traj1",
+  "teacher_dir": "<WORKSPACE>/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+  "out_dir": "<WORKSPACE>/runs/phase2_diag2_srpo/T2_s42_srpo_gradbal_ema",
   "tasks": "2",
   "train_inits": "0-29",
   "eval_inits": "30-39",

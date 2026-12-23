@@ -69,6 +69,211 @@ class Trajectory:
     act_disp: np.ndarray            # [M] float32
     reward: float                   # 0.0 or 1.0
     env_steps: int
+    stu_hidden: Optional[np.ndarray] = None    # [M, 4096] float16 detached rollout mean action hidden
+    stu_stats14: Optional[np.ndarray] = None   # [M, 14] float32 (7 per-dim ent + 7 per-dim max_p)
+    stu_lp_all: Optional[np.ndarray] = None    # [M, 8, 7, 256] float16 rollout student 256-bin logprobs
+
+
+LN256 = math.log(256.0)
+
+
+def _spearman_np(a: np.ndarray, b: np.ndarray) -> Optional[float]:
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    if len(a) < 3 or float(np.std(a)) < 1e-12 or float(np.std(b)) < 1e-12:
+        return None
+    ra = np.argsort(np.argsort(a, kind='mergesort'), kind='mergesort').astype(np.float64)
+    rb = np.argsort(np.argsort(b, kind='mergesort'), kind='mergesort').astype(np.float64)
+    ra -= ra.mean()
+    rb -= rb.mean()
+    denom = float(np.sqrt((ra * ra).sum() * (rb * rb).sum()))
+    return float((ra * rb).sum() / denom) if denom > 1e-12 else None
+
+
+def _pearson_np(a: np.ndarray, b: np.ndarray) -> Optional[float]:
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    if len(a) < 3 or float(np.std(a)) < 1e-12 or float(np.std(b)) < 1e-12:
+        return None
+    ac = a - a.mean()
+    bc = b - b.mean()
+    denom = float(np.sqrt((ac * ac).sum() * (bc * bc).sum()))
+    return float((ac * bc).sum() / denom) if denom > 1e-12 else None
+
+
+def _r2_np(y_true: np.ndarray, y_pred: np.ndarray) -> Optional[float]:
+    y_true = np.asarray(y_true, dtype=np.float64)
+    y_pred = np.asarray(y_pred, dtype=np.float64)
+    ss_tot = float(((y_true - y_true.mean()) ** 2).sum())
+    if len(y_true) < 3 or ss_tot < 1e-12:
+        return None
+    ss_res = float(((y_true - y_pred) ** 2).sum())
+    return float(1.0 - ss_res / ss_tot)
+
+
+def compute_exact_chunk_rkl_ht(
+    stu_lp_all: np.ndarray,
+    tea_lp_all: np.ndarray,
+    valid_mask: np.ndarray,
+) -> tuple[float, float, float]:
+    """Computes masked chunk-mean exact 256-bin RKL, teacher entropy H_T, and proxy value v = RKL * exp(-H_T)."""
+    s_lp = np.asarray(stu_lp_all, dtype=np.float32)
+    t_lp = np.asarray(tea_lp_all, dtype=np.float32)
+    s_p = np.exp(s_lp)
+    t_p = np.exp(t_lp)
+    rkl_tok = np.maximum((s_p * (s_lp - t_lp)).sum(axis=-1), 0.0)
+    ht_tok = np.clip(-(t_p * t_lp).sum(axis=-1), 0.0, LN256)
+    vm = np.asarray(valid_mask, dtype=bool)
+    if vm.any():
+        rkl = float(rkl_tok[vm].mean())
+        ht = float(ht_tok[vm].mean())
+    else:
+        rkl = float(rkl_tok.mean())
+        ht = float(ht_tok.mean())
+    v = float(rkl * math.exp(-ht))
+    return rkl, ht, v
+
+
+class DualHeadRidgeRouter:
+    """Dual-head online closed-form exponentially-weighted Ridge router for V-SRPO.
+
+    Strictly zero-lookahead pre-query features:
+      x_t = [h_t (4096-d detached student mean action hidden), z_t (14-d student self entropy/max-prob)]
+    NO trajectory outcome R, NO time index u_t, NO validation 640-state bank!
+
+    Two heads with asymmetric round-recency decay:
+      - Head 1 (H_T):       predicts teacher entropy H(Q_t) with slow decay eta_H (default 0.92)
+      - Head 2 (log1p_RKL): predicts log(1 + D_RKL(P_t || Q_t)) with fast decay eta_D (default 0.75)
+
+    Pre-query predicted value:
+      v_hat = max(0, expm1(clip(y_hat_D, -1.0, 5.0))) * exp(-clip(y_hat_H, 0.0, ln 256))
+    """
+
+    def __init__(
+        self,
+        ridge_alpha: float = 5000.0,
+        eta_h: float = 0.92,
+        eta_d: float = 0.75,
+        buffer_max: int = 4096,
+    ):
+        self.ridge_alpha = float(ridge_alpha)
+        self.eta_h = float(eta_h)
+        self.eta_d = float(eta_d)
+        self.buffer_max = int(buffer_max)
+        self.buf_x: list[np.ndarray] = []       # list of [N_r, D] float16
+        self.buf_ht: list[np.ndarray] = []      # list of [N_r] float32
+        self.buf_log_rkl: list[np.ndarray] = [] # list of [N_r] float32
+        self.buf_round: list[np.ndarray] = []   # list of [N_r] int32
+        self.fitted: bool = False
+        # Fitted parameters for each head: (mu_x, sd_x, w_vec, y_mu)
+        self._head_h = None
+        self._head_d = None
+
+    @property
+    def buffer_size(self) -> int:
+        return int(sum(len(a) for a in self.buf_ht))
+
+    @staticmethod
+    def build_features(stu_hidden: np.ndarray, stu_stats14: np.ndarray) -> np.ndarray:
+        """Builds [N, 4110] float32 raw feature matrix (strictly detached numpy arrays)."""
+        h = np.asarray(stu_hidden, dtype=np.float32)
+        z = np.asarray(stu_stats14, dtype=np.float32)
+        return np.concatenate([h, z], axis=1)
+
+    @staticmethod
+    def _fit_weighted_ridge_head(
+        X: np.ndarray,
+        y: np.ndarray,
+        weights: np.ndarray,
+        alpha: float,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+        """Exact closed-form weighted Ridge with unpenalized intercept (dual Woodbury when N <= D, primal otherwise)."""
+        X64 = np.asarray(X, dtype=np.float64)
+        y64 = np.asarray(y, dtype=np.float64)
+        w = np.asarray(weights, dtype=np.float64)
+        w_sum = float(w.sum())
+        wn = w / max(w_sum, 1e-12)  # sums to 1 for weighted mean/var
+        mu_x = (wn[:, None] * X64).sum(axis=0)
+        xc = X64 - mu_x[None, :]
+        var_x = (wn[:, None] * (xc * xc)).sum(axis=0)
+        sd_x = np.maximum(np.sqrt(np.maximum(var_x, 0.0)), 1e-5)
+        Z = xc / sd_x[None, :]
+
+        y_mu = float((wn * y64).sum())
+        yc = y64 - y_mu
+
+        sw = np.sqrt(np.maximum(w, 1e-12))
+        Zw = Z * sw[:, None]
+        yw = yc * sw
+
+        N, D = Z.shape
+        if N <= D:
+            # Exact dual Woodbury solve: (Zw Zw^T + alpha I_N) a = yw => w_vec = Zw^T a
+            K = Zw @ Zw.T
+            K[np.diag_indices(N)] += alpha
+            dual = np.linalg.solve(K, yw)
+            w_vec = Zw.T @ dual
+        else:
+            A = Zw.T @ Zw
+            A[np.diag_indices(D)] += alpha
+            w_vec = np.linalg.solve(A, Zw.T @ yw)
+        return mu_x.astype(np.float32), sd_x.astype(np.float32), w_vec.astype(np.float32), float(y_mu)
+
+    @staticmethod
+    def _predict_head(head, X: np.ndarray) -> np.ndarray:
+        mu_x, sd_x, w_vec, y_mu = head
+        Z = (np.asarray(X, dtype=np.float32) - mu_x[None, :]) / sd_x[None, :]
+        return (Z @ w_vec).astype(np.float64) + float(y_mu)
+
+    def add_and_fit(
+        self,
+        X_new: np.ndarray,
+        rkl_new: np.ndarray,
+        ht_new: np.ndarray,
+        round_idx: int,
+    ) -> float:
+        """Appends queried round labels (FIFO capped at buffer_max) and refits both heads; returns fit_sec."""
+        t0 = time.monotonic()
+        if len(rkl_new) > 0:
+            self.buf_x.append(np.asarray(X_new, dtype=np.float16))
+            self.buf_ht.append(np.asarray(ht_new, dtype=np.float32))
+            self.buf_log_rkl.append(np.log1p(np.maximum(np.asarray(rkl_new, dtype=np.float32), 0.0)))
+            self.buf_round.append(np.full(len(rkl_new), int(round_idx), dtype=np.int32))
+
+        # Concatenate and enforce FIFO cap at buffer_max (retaining newest entries)
+        X_all = np.concatenate(self.buf_x, axis=0)
+        ht_all = np.concatenate(self.buf_ht, axis=0)
+        ld_all = np.concatenate(self.buf_log_rkl, axis=0)
+        rd_all = np.concatenate(self.buf_round, axis=0)
+        if len(ht_all) > self.buffer_max:
+            X_all = X_all[-self.buffer_max:]
+            ht_all = ht_all[-self.buffer_max:]
+            ld_all = ld_all[-self.buffer_max:]
+            rd_all = rd_all[-self.buffer_max:]
+        self.buf_x = [X_all]
+        self.buf_ht = [ht_all]
+        self.buf_log_rkl = [ld_all]
+        self.buf_round = [rd_all]
+
+        if len(ht_all) >= 16:
+            age = np.maximum(int(round_idx) - rd_all, 0).astype(np.float64)
+            w_h = np.power(self.eta_h, age)
+            w_d = np.power(self.eta_d, age)
+            X_f32 = X_all.astype(np.float32)
+            self._head_h = self._fit_weighted_ridge_head(X_f32, ht_all, w_h, self.ridge_alpha)
+            self._head_d = self._fit_weighted_ridge_head(X_f32, ld_all, w_d, self.ridge_alpha)
+            self.fitted = True
+        return time.monotonic() - t0
+
+    def predict(self, X: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+        """Returns (v_hat, ht_hat, log_rkl_hat, predict_sec)."""
+        t0 = time.monotonic()
+        assert self.fitted and self._head_h is not None and self._head_d is not None
+        ht_hat = self._predict_head(self._head_h, X)
+        ld_hat = self._predict_head(self._head_d, X)
+        rkl_hat = np.maximum(0.0, np.expm1(np.clip(ld_hat, -1.0, 5.0)))
+        v_hat = rkl_hat * np.exp(-np.clip(ht_hat, 0.0, LN256))
+        return v_hat, ht_hat, ld_hat, (time.monotonic() - t0)
 
 
 def parse_int_list(spec: str) -> list[int]:
@@ -142,9 +347,48 @@ def compute_routing_masks(
     min_chunks_per_fail: int,
     temporal_strategy: str,
     rng: np.random.Generator,
+    state_budget_frac: float = 0.65,
 ) -> list[np.ndarray]:
     """Determines exact boolean teacher query masks strictly BEFORE loading Teacher."""
-    query_masks: list[np.ndarray] = []
+    if mode in ('state_random', 'state_temporal'):
+        total_chunks = sum(len(tr.imgs) for tr in trajs)
+        k_budget = min(total_chunks, max(0, int(round(float(state_budget_frac) * total_chunks))))
+        query_masks = [np.zeros(len(tr.imgs), dtype=bool) for tr in trajs]
+        if k_budget <= 0 or total_chunks == 0:
+            return query_masks
+        if mode == 'state_random':
+            flat = [(ti, m) for ti, tr in enumerate(trajs) for m in range(len(tr.imgs))]
+            chosen = rng.choice(total_chunks, size=k_budget, replace=False)
+            for idx in chosen:
+                ti, m = flat[int(idx)]
+                query_masks[ti][m] = True
+            return query_masks
+        # mode == 'state_temporal': strictly pre-query stage priority using ONLY (outcome, rel_pos u)
+        # Tier 0: fail_early (R=0, u < 1/3), ascending u
+        # Tier 1: succ_mid+late (R=1, u >= 1/3), descending u (late prioritized over mid)
+        # Tier 2: fail_mid+late quota fill (R=0, u >= 1/3), ascending u (drops dead-tail fail_late)
+        # Tier 3: succ_early fallback only if SR > ~95% (R=1, u < 1/3), descending u
+        ranked = []
+        for ti, tr in enumerate(trajs):
+            M = len(tr.imgs)
+            is_succ = tr.reward >= 0.5
+            for m in range(M):
+                u = float(m) / float(max(M - 1, 1))
+                if (not is_succ) and (u < 1.0 / 3.0):
+                    key = (0, u, ti, m)
+                elif is_succ and (u >= 1.0 / 3.0):
+                    key = (1, -u, ti, m)
+                elif not is_succ:
+                    key = (2, u, ti, m)
+                else:
+                    key = (3, -u, ti, m)
+                ranked.append((key, ti, m))
+        ranked.sort(key=lambda x: x[0])
+        for _, ti, m in ranked[:k_budget]:
+            query_masks[ti][m] = True
+        return query_masks
+
+    query_masks = []
     for tr in trajs:
         M = len(tr.imgs)
         if mode == 'grpo':
@@ -326,7 +570,219 @@ def unit_test_routing():
         js_grad_diff = float((g_exact_js - g_js_expected).abs().max().item())
         assert js_grad_diff < 1e-6, f'Exact JS analytical grad mismatch: {js_grad_diff}'
 
-        print(f'DECOUPLED SRPO + NATIVE OPD + EMA + EXACT RKL/JS TESTS PASSED! max_diff={max_diff:.2e} bal_diff={bal_diff:.2e} rkl_rb_diff={rkl_grad_diff:.2e} js_diff={js_grad_diff:.2e}')
+        # Verify state_random vs state_temporal exact equal budget (65%) & priority ordering
+        qm_sr = compute_routing_masks(trajs, mode='state_random', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4, temporal_strategy='stall_entropy', rng=np.random.default_rng(7), state_budget_frac=0.65)
+        qm_st = compute_routing_masks(trajs, mode='state_temporal', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4, temporal_strategy='stall_entropy', rng=np.random.default_rng(7), state_budget_frac=0.65)
+        tot_c = sum(len(t.imgs) for t in trajs)
+        exp_k = int(round(0.65 * tot_c))
+        assert sum(int(m.sum()) for m in qm_sr) == exp_k, 'state_random budget mismatch!'
+        assert sum(int(m.sum()) for m in qm_st) == exp_k, 'state_temporal budget mismatch!'
+        # Verify state_temporal selects 100% of succ_mid+late and 0% of succ_early, 100% of fail_early and 0% of fail_late tail
+        for tr, m in zip(trajs, qm_st):
+            u = np.arange(len(tr.imgs)) / max(len(tr.imgs) - 1, 1)
+            if tr.reward >= 0.5:
+                assert m[u >= 1.0 / 3.0].all(), 'state_temporal missed succ_mid+late!'
+                assert not m[u < 1.0 / 3.0].any(), 'state_temporal queried succ_early!'
+            else:
+                assert m[u < 1.0 / 3.0].all(), 'state_temporal missed fail_early!'
+                assert not m[-10:].any(), 'state_temporal queried fail_late dead tail!'
+
+        # Verify overlapping GRPO + Exact RKL separate-branch accumulation == exact joint backward
+        x_ov = torch.randn(4, 4)
+        tok_ov = torch.tensor([1, 5, 2, 7])
+        old_lp_ov = (x_ov @ w).log_softmax(-1).gather(-1, tok_ov[:, None]).squeeze(-1).detach() - 0.03
+        adv_g_ov = torch.tensor([1.1, 0.9, 0.0, 0.0])  # chunks 0,1 are success (GRPO)
+        q_lp_ov = torch.randn(4, 16).log_softmax(-1)    # chunks 1,2,3 are OPD -> chunk 1 OVERLAPS!
+        g_idx_ov = [0, 1]
+        o_idx_ov = [1, 2, 3]
+        denom_ov = 4.0
+        w.grad = None
+        lp_all_ov = (x_ov @ w).log_softmax(-1)
+        lp_g_ov = lp_all_ov[g_idx_ov].gather(-1, tok_ov[g_idx_ov, None]).squeeze(-1)
+        r_ov = (lp_g_ov - old_lp_ov[g_idx_ov]).exp()
+        loss_g_ov = -torch.minimum(r_ov * adv_g_ov[g_idx_ov], r_ov.clamp(0.8, 1.28) * adv_g_ov[g_idx_ov]).sum() / denom_ov
+        s_p_ov = lp_all_ov[o_idx_ov].exp()
+        loss_o_ov = (s_p_ov * (lp_all_ov[o_idx_ov] - q_lp_ov[o_idx_ov])).sum() / denom_ov
+        (loss_g_ov + 1.0 * loss_o_ov).backward()
+        g_ov_ref = w.grad.detach().clone()
+        # Separate-branch stash path
+        w.grad = None
+        lp_all_o2 = (x_ov[o_idx_ov] @ w).log_softmax(-1)
+        (lp_all_o2.exp() * (lp_all_o2 - q_lp_ov[o_idx_ov])).sum().div(denom_ov).backward()
+        stash_ov = w.grad.detach().cpu().clone()
+        w.grad = None
+        lp_g_o2 = (x_ov[g_idx_ov] @ w).log_softmax(-1).gather(-1, tok_ov[g_idx_ov, None]).squeeze(-1)
+        r_o2 = (lp_g_o2 - old_lp_ov[g_idx_ov]).exp()
+        (-torch.minimum(r_o2 * adv_g_ov[g_idx_ov], r_o2.clamp(0.8, 1.28) * adv_g_ov[g_idx_ov]).sum() / denom_ov).backward()
+        w.grad.add_(stash_ov)
+        ov_diff = float((w.grad - g_ov_ref).abs().max().item())
+        assert ov_diff < 1e-6, f'Overlapping branch grad mismatch: {ov_diff}'
+
+        # Verify V-SRPO DualHeadRidgeRouter: exact Dual==Primal weighted ridge, log1p/expm1 math, Explore-first 15% unbiased split
+        rng_r = np.random.default_rng(2026)
+        N_s, D_s = 120, 64
+        X_s = rng_r.normal(size=(N_s, D_s)).astype(np.float32)
+        w_true_h = rng_r.normal(size=(D_s,)) * 0.2
+        w_true_d = rng_r.normal(size=(D_s,)) * 0.15
+        ht_true = np.clip(1.5 + X_s @ w_true_h + 0.05 * rng_r.normal(size=N_s), 0.05, 5.0)
+        rkl_true = np.maximum(0.05, np.expm1(np.clip(0.8 + X_s @ w_true_d + 0.05 * rng_r.normal(size=N_s), 0.0, 3.0)))
+        wts_s = np.power(0.85, rng_r.integers(0, 6, size=N_s))
+        # Check Dual vs Primal equality (explicitly force both branches by varying N vs D)
+        mu_p, sd_p, w_p, ym_p = DualHeadRidgeRouter._fit_weighted_ridge_head(X_s, ht_true, wts_s, alpha=25.0)  # N > D -> primal
+        # Dual solve manually on exact same weighted problem
+        wn_s = wts_s / wts_s.sum()
+        xc_s = X_s.astype(np.float64) - mu_p[None, :]
+        Z_s = xc_s / sd_p[None, :]
+        sw_s = np.sqrt(wts_s)
+        Zw_s = Z_s * sw_s[:, None]
+        yw_s = (ht_true - ym_p) * sw_s
+        K_s = Zw_s @ Zw_s.T + 25.0 * np.eye(N_s)
+        w_dual_check = Zw_s.T @ np.linalg.solve(K_s, yw_s)
+        dual_primal_diff = float(np.max(np.abs(w_p - w_dual_check)))
+        assert dual_primal_diff < 1e-5, f'Dual vs Primal weighted ridge mismatch: {dual_primal_diff}'
+
+        # Check end-to-end DualHeadRidgeRouter add_and_fit + predict + log1p/expm1 recovery
+        rtr = DualHeadRidgeRouter(ridge_alpha=25.0, eta_h=0.92, eta_d=0.75, buffer_max=500)
+        rtr.add_and_fit(X_s[:90], rkl_true[:90], ht_true[:90], round_idx=1)
+        assert rtr.fitted and rtr.buffer_size == 90
+        vh, hth, ldh, _ = rtr.predict(X_s[90:])
+        v_true_te = rkl_true[90:] * np.exp(-ht_true[90:])
+        sp_v = _spearman_np(vh, v_true_te)
+        sp_h = _spearman_np(hth, ht_true[90:])
+        assert sp_v is not None and sp_v > 0.75 and sp_h is not None and sp_h > 0.80, f'Router CV weak: sp_v={sp_v}, sp_h={sp_h}'
+        # Exact formula check: v_hat == max(0, expm1(clip(ldh,-1,5))) * exp(-clip(hth,0,LN256))
+        vh_ref = np.maximum(0.0, np.expm1(np.clip(ldh, -1.0, 5.0))) * np.exp(-np.clip(hth, 0.0, LN256))
+        assert float(np.max(np.abs(vh - vh_ref))) < 1e-12
+
+        # Check Explore-First 15% + Exploit 85% disjointness & exact total budget K=30%
+        N_tot_u = 1600
+        K_u = int(round(0.30 * N_tot_u))  # 480
+        K_exp_u = max(1, int(round(0.15 * K_u)))  # 72
+        K_top_u = K_u - K_exp_u  # 408
+        scores_u = rng_r.random(N_tot_u)
+        exp_idx_u = rng_r.choice(N_tot_u, size=K_exp_u, replace=False)
+        exp_mask_u = np.zeros(N_tot_u, dtype=bool)
+        exp_mask_u[exp_idx_u] = True
+        rem_idx_u = np.flatnonzero(~exp_mask_u)
+        top_idx_u = rem_idx_u[np.argsort(scores_u[rem_idx_u], kind='mergesort')[-K_top_u:]]
+        assert len(exp_idx_u) == 72 and len(top_idx_u) == 408
+        assert len(set(exp_idx_u.tolist()) & set(top_idx_u.tolist())) == 0
+        assert len(set(exp_idx_u.tolist()) | set(top_idx_u.tolist())) == 480
+
+        # Check exact chunk RKL/H_T/v_t calculation with valid_mask
+        s_lp_u = torch.randn(8, 7, 256).log_softmax(-1).numpy().astype(np.float16)
+        t_lp_u = torch.randn(8, 7, 256).log_softmax(-1).numpy().astype(np.float16)
+        vm_u = np.ones((8, 7), dtype=bool)
+        vm_u[5:, :] = False
+        rkl_u, ht_u, v_u = compute_exact_chunk_rkl_ht(s_lp_u, t_lp_u, vm_u)
+        assert rkl_u >= 0.0 and 0.0 <= ht_u <= LN256 + 1e-4 and abs(v_u - rkl_u * math.exp(-ht_u)) < 1e-6
+
+        # End-to-end build_training_batch verification for v_srpo, v_srpo_nogrpo, oracle_value, anti_oracle
+        class _FakeTeacher:
+            def __init__(self, seed=99):
+                self._rng = np.random.default_rng(seed)
+            def to_gpu(self): pass
+            def to_cpu(self): pass
+            def encode_prompt_cpu(self, inst): return inst
+            def score_chunks_full(self, imgs, p_cpu, toks, temp, batch_size=16, return_logprobs_all=False):
+                N_q = len(imgs)
+                # Deterministic per-img entropy/logits keyed by img[0,0,0] so router can learn real signal
+                t_all = np.empty((N_q, NUM_CHUNKS, ACTION_DIM, 256), dtype=np.float16)
+                t_lp = np.empty((N_q, NUM_CHUNKS, ACTION_DIM), dtype=np.float32)
+                t_ent = np.empty((N_q,), dtype=np.float32)
+                for idx_q, im in enumerate(imgs):
+                    sig = float(im[0, 0, 0]) / 255.0  # 0..1 signal
+                    # Sharp teacher when sig < 0.5, high-entropy teacher when sig >= 0.5
+                    scale = 6.0 * (1.0 - sig) + 0.1
+                    base = np.linspace(-scale, scale, 256, dtype=np.float32)
+                    lse = float(np.log(np.exp(base - base.max()).sum()) + base.max())
+                    lp = base - lse
+                    p = np.exp(lp)
+                    t_all[idx_q] = lp[None, None, :].astype(np.float16)
+                    t_lp[idx_q] = lp[np.clip(toks[idx_q] - LO, 0, 255)]
+                    t_ent[idx_q] = float(-(p * lp).sum())
+                return t_lp, t_ent, (t_all if return_logprobs_all else None)
+
+        mock_trajs = []
+        rng_m = np.random.default_rng(321)
+        for ti_m in range(4):
+            is_s = ti_m < 2
+            M_m = 20 if is_s else 30
+            sigs = rng_m.integers(0, 256, size=M_m, dtype=np.uint8)
+            imgs_m = [np.full((4, 4, 3), int(sv), dtype=np.uint8) for sv in sigs]
+            toks_m = rng_m.integers(LO, HI, size=(M_m, 8, 7), dtype=np.int64)
+            s_all_m = np.full((M_m, 8, 7, 256), -math.log(256.0), dtype=np.float16)
+            # Encode sig strongly in hidden repr so Ridge predicts H_T & v_t cleanly
+            hid_m = np.zeros((M_m, 32), dtype=np.float16)
+            hid_m[:, 0] = (sigs.astype(np.float32) / 255.0).astype(np.float16)
+            hid_m[:, 1:] = rng_m.normal(0.0, 0.05, size=(M_m, 31)).astype(np.float16)
+            st14_m = np.zeros((M_m, 14), dtype=np.float32)
+            mock_trajs.append(Trajectory(
+                task_id=2, init_id=0, group_id=0, instruction='mock',
+                imgs=imgs_m, token_ids=toks_m, old_log_probs=np.full((M_m, 8, 7), -math.log(256.0), dtype=np.float32),
+                valid_mask=np.ones((M_m, 8, 7), dtype=bool),
+                student_ent=np.ones(M_m, dtype=np.float32), vis_diff=np.ones(M_m, dtype=np.float32),
+                act_disp=np.ones(M_m, dtype=np.float32), reward=1.0 if is_s else 0.0, env_steps=M_m * 8,
+                stu_hidden=hid_m, stu_stats14=st14_m, stu_lp_all=s_all_m,
+            ))
+        tot_m = sum(len(t.imgs) for t in mock_trajs)  # 100
+        exp_k30 = int(round(0.30 * tot_m))  # 30
+        ft = _FakeTeacher()
+
+        # Test Oracle vs Anti-Oracle: BOTH query 100%, train 30%, Top > All > Bottom
+        s_ora, st_ora = build_training_batch(
+            mock_trajs, mode='oracle_value', teacher=ft, teacher_temp=1.6, lam_opd=1.0, opd_clip=0.0,
+            opd_loss='exact_rkl', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4,
+            temporal_strategy='stall_entropy', fail_grpo_weight=0.0, rng=np.random.default_rng(1),
+            state_budget_frac=0.30,
+        )
+        s_ant, st_ant = build_training_batch(
+            mock_trajs, mode='anti_oracle', teacher=ft, teacher_temp=1.6, lam_opd=1.0, opd_clip=0.0,
+            opd_loss='exact_rkl', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4,
+            temporal_strategy='stall_entropy', fail_grpo_weight=0.0, rng=np.random.default_rng(1),
+            state_budget_frac=0.30,
+        )
+        assert st_ora['teacher_query_chunks'] == tot_m and st_ant['teacher_query_chunks'] == tot_m
+        assert st_ora['train_opd_chunks'] == exp_k30 and st_ant['train_opd_chunks'] == exp_k30
+        assert st_ora['n_opd_chunks'] == exp_k30 and st_ant['n_opd_chunks'] == exp_k30
+        assert st_ora['router_diag']['selected_mean_v'] > st_ora['router_diag']['round_all_mean_v'] > st_ant['router_diag']['selected_mean_v']
+
+        # Test V-SRPO warmup (r=1,2) + active routing (r=3) & V-SRPO No-GRPO
+        rtr_m = DualHeadRidgeRouter(ridge_alpha=5.0, eta_h=0.92, eta_d=0.75, buffer_max=500)
+        for r_m in (1, 2, 3):
+            s_vs, st_vs = build_training_batch(
+                mock_trajs, mode='v_srpo', teacher=ft, teacher_temp=1.6, lam_opd=1.0, opd_clip=0.0,
+                opd_loss='exact_rkl', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4,
+                temporal_strategy='stall_entropy', fail_grpo_weight=0.0, rng=np.random.default_rng(10 + r_m),
+                state_budget_frac=0.30, router=rtr_m, round_idx=r_m, router_warmup_rounds=2, router_explore_frac=0.15,
+            )
+            assert st_vs['teacher_query_chunks'] == exp_k30 and st_vs['train_opd_chunks'] == exp_k30
+            assert st_vs['n_grpo_chunks'] > 0 and st_vs['n_opd_chunks'] == exp_k30
+            if r_m <= 2:
+                assert st_vs['router_diag']['n_explore'] == exp_k30 and st_vs['router_diag']['n_exploit'] == 0
+                assert st_vs['router_diag']['probe_spearman_v'] is None
+            else:
+                assert st_vs['router_diag']['n_explore'] == int(round(0.15 * exp_k30))
+                assert st_vs['router_diag']['n_exploit'] == exp_k30 - st_vs['router_diag']['n_explore']
+                assert st_vs['router_diag']['probe_spearman_v'] is not None
+                assert st_vs['router_diag']['exploit_vs_explore_v_ratio'] > 1.2
+
+        rtr_ng = DualHeadRidgeRouter(ridge_alpha=5.0, eta_h=0.92, eta_d=0.75, buffer_max=500)
+        s_ng, st_ng = build_training_batch(
+            mock_trajs, mode='v_srpo_nogrpo', teacher=ft, teacher_temp=1.6, lam_opd=1.0, opd_clip=0.0,
+            opd_loss='exact_rkl', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4,
+            temporal_strategy='stall_entropy', fail_grpo_weight=0.0, rng=np.random.default_rng(11),
+            state_budget_frac=0.30, router=rtr_ng, round_idx=1, router_warmup_rounds=2, router_explore_frac=0.15,
+        )
+        assert st_ng['teacher_query_chunks'] == exp_k30 and st_ng['n_grpo_chunks'] == 0 and st_ng['n_opd_chunks'] == exp_k30
+
+        print(
+            f'DECOUPLED SRPO + STATE ROUTING + OVERLAP + EXACT RKL/JS + V-SRPO ROUTER + E2E ORACLE/ANTI/NOGRPO TESTS PASSED! '
+            f'max_diff={max_diff:.2e} bal_diff={bal_diff:.2e} rkl_rb_diff={rkl_grad_diff:.2e} '
+            f'js_diff={js_grad_diff:.2e} ov_diff={ov_diff:.2e} dual_primal_diff={dual_primal_diff:.2e} '
+            f'rtr_sp_v={sp_v:.3f} rtr_sp_h={sp_h:.3f} ora_v={st_ora["router_diag"]["selected_mean_v"]:.3f} '
+            f'ant_v={st_ant["router_diag"]["selected_mean_v"]:.3f} vsrpo_r3_ratio={st_vs["router_diag"]["exploit_vs_explore_v_ratio"]:.2f}x'
+        )
     except ImportError:
         print('torch not installed; skipped decoupled grad test.')
 
@@ -530,12 +986,22 @@ class OpenVLAOFTModelWrapper:
         crop = self.F.grid_sample(x, self.grid.expand(len(x), -1, -1, -1), align_corners=True).round() / 255.0
         return ((crop[:, None] - self.norm_mean) / self.norm_std).flatten(1, 2).bfloat16()
 
-    def forward_chunk_logits(self, imgs_u8: list[np.ndarray], prompt_ids_cpu, fixed_batch_size: int = 0):
+    def forward_chunk_logits(self, imgs_u8: list[np.ndarray], prompt_ids_cpu, fixed_batch_size: int = 0, return_hidden: bool = False):
         assert self._on_gpu
         torch = self.torch
         orig_B = len(imgs_u8)
         if fixed_batch_size > 0:
             if orig_B > fixed_batch_size:
+                if return_hidden:
+                    parts_l, parts_h = [], []
+                    for s in range(0, orig_B, fixed_batch_size):
+                        pl, ph = self.forward_chunk_logits(
+                            imgs_u8[s:s + fixed_batch_size], prompt_ids_cpu,
+                            fixed_batch_size=fixed_batch_size, return_hidden=True,
+                        )
+                        parts_l.append(pl)
+                        parts_h.append(ph)
+                    return torch.cat(parts_l, dim=0), torch.cat(parts_h, dim=0)
                 parts = [
                     self.forward_chunk_logits(imgs_u8[s:s + fixed_batch_size], prompt_ids_cpu, fixed_batch_size=fixed_batch_size)
                     for s in range(0, orig_B, fixed_batch_size)
@@ -564,19 +1030,39 @@ class OpenVLAOFTModelWrapper:
         start = n_patches + n_prompt_tokens
         act_hidden = out.last_hidden_state[:, start:start + N_ACT_TOKENS, :]
         act_logits = lm.lm_head(act_hidden).float()[:, :, LO:HI]
-        return act_logits.view(B, NUM_CHUNKS, ACTION_DIM, 256)[:orig_B]
+        logits_out = act_logits.view(B, NUM_CHUNKS, ACTION_DIM, 256)[:orig_B]
+        if return_hidden:
+            # Strictly detached mean-pooled action hidden state [orig_B, 4096]
+            h_mean = act_hidden[:orig_B].detach().float().mean(dim=1)
+            return logits_out, h_mean
+        return logits_out
 
-    def sample_chunk_batch(self, imgs_u8: list[np.ndarray], prompt_ids_cpu, temp: float, rng: Optional[np.random.Generator] = None, sub_batch: int = 0):
+    def sample_chunk_batch(
+        self,
+        imgs_u8: list[np.ndarray],
+        prompt_ids_cpu,
+        temp: float,
+        rng: Optional[np.random.Generator] = None,
+        sub_batch: int = 0,
+        return_router_data: bool = False,
+    ):
         torch = self.torch
         with torch.no_grad():
-            logits = self.forward_chunk_logits(imgs_u8, prompt_ids_cpu, fixed_batch_size=sub_batch)
+            if return_router_data:
+                logits, h_mean = self.forward_chunk_logits(
+                    imgs_u8, prompt_ids_cpu, fixed_batch_size=sub_batch, return_hidden=True,
+                )
+            else:
+                logits = self.forward_chunk_logits(imgs_u8, prompt_ids_cpu, fixed_batch_size=sub_batch)
+                h_mean = None
             B = logits.shape[0]
             t_val = float(temp)
             if t_val == 0.0:
                 lp_all = logits.log_softmax(dim=-1)
+                probs = lp_all.exp()
                 idx = logits.argmax(dim=-1)
                 taken_lp = lp_all.gather(-1, idx[..., None]).squeeze(-1)
-                ent = -(lp_all.exp() * lp_all).sum(dim=-1).mean(dim=(1, 2))
+                ent = -(probs * lp_all).sum(dim=-1).mean(dim=(1, 2))
             else:
                 lp_all = (logits / t_val).log_softmax(dim=-1)
                 probs = lp_all.exp()
@@ -591,7 +1077,17 @@ class OpenVLAOFTModelWrapper:
             toks = (idx + LO).cpu().numpy().astype(np.int64)
             raw_act = decode_action_tokens(toks.reshape(-1, ACTION_DIM), self.stats).reshape(B, NUM_CHUNKS, ACTION_DIM)
             env_act = libero_env_action(raw_act)
-            return env_act, toks, taken_lp.cpu().numpy().astype(np.float32), ent.cpu().numpy().astype(np.float32)
+            taken_lp_np = taken_lp.cpu().numpy().astype(np.float32)
+            ent_np = ent.cpu().numpy().astype(np.float32)
+            if return_router_data:
+                # 14-d free student stats: 7 per-dim mean entropy + 7 per-dim mean max-prob (strictly detached)
+                per_dim_ent = (-(probs * lp_all).sum(dim=-1)).mean(dim=1)  # [B, 7]
+                per_dim_maxp = probs.max(dim=-1).values.mean(dim=1)        # [B, 7]
+                stats14_np = torch.cat([per_dim_ent, per_dim_maxp], dim=-1).detach().cpu().numpy().astype(np.float32)
+                h_np = h_mean.detach().half().cpu().numpy()                # [B, 4096] fp16
+                lp_all_np = lp_all.detach().half().cpu().numpy()           # [B, 8, 7, 256] fp16
+                return env_act, toks, taken_lp_np, ent_np, h_np, stats14_np, lp_all_np
+            return env_act, toks, taken_lp_np, ent_np
 
     def score_chunks_full(self, imgs_u8: list[np.ndarray], prompt_ids_cpu, token_ids: np.ndarray, temp: float, batch_size: int = 16, return_logprobs_all: bool = False):
         torch = self.torch
@@ -622,6 +1118,7 @@ def rollout_group(
     temp: float,
     rng: np.random.Generator,
     rollout_sub_batch: int = 4,
+    cache_router_data: bool = False,
 ) -> list[Trajectory]:
     instruction, envs, obs_list = make_libero10_envs(task_id, [init_id] * group_size)
     prompt_ids_cpu = student.encode_prompt_cpu(instruction)
@@ -633,6 +1130,9 @@ def rollout_group(
     ents_acc = [[] for _ in range(group_size)]
     vdiff_acc = [[] for _ in range(group_size)]
     adisp_acc = [[] for _ in range(group_size)]
+    hid_acc = [[] for _ in range(group_size)] if cache_router_data else None
+    st14_acc = [[] for _ in range(group_size)] if cache_router_data else None
+    lpall_acc = [[] for _ in range(group_size)] if cache_router_data else None
     prev_img = [None] * group_size
     done = [False] * group_size
     succ = [False] * group_size
@@ -642,9 +1142,14 @@ def rollout_group(
         while any(not d for d in done):
             active = [i for i, d in enumerate(done) if not d]
             batch_imgs = [obs_to_rgb224(obs_list[i], jpeg_roundtrip=False) for i in active]
-            env_acts, toks, lps, ents = student.sample_chunk_batch(
-                batch_imgs, prompt_ids_cpu, temp=temp, rng=rng, sub_batch=rollout_sub_batch,
-            )
+            if cache_router_data:
+                env_acts, toks, lps, ents, h_np, s14_np, lpall_np = student.sample_chunk_batch(
+                    batch_imgs, prompt_ids_cpu, temp=temp, rng=rng, sub_batch=rollout_sub_batch, return_router_data=True,
+                )
+            else:
+                env_acts, toks, lps, ents = student.sample_chunk_batch(
+                    batch_imgs, prompt_ids_cpu, temp=temp, rng=rng, sub_batch=rollout_sub_batch,
+                )
             for bi, i in enumerate(active):
                 cur_img = batch_imgs[bi]
                 vd = 255.0 if prev_img[i] is None else float(np.abs(cur_img.astype(np.float32) - prev_img[i].astype(np.float32)).mean())
@@ -680,6 +1185,10 @@ def rollout_group(
                 ents_acc[i].append(float(ents[bi]))
                 vdiff_acc[i].append(vd)
                 adisp_acc[i].append(disp)
+                if cache_router_data:
+                    hid_acc[i].append(h_np[bi])
+                    st14_acc[i].append(s14_np[bi])
+                    lpall_acc[i].append(lpall_np[bi])
     finally:
         for env in envs:
             try:
@@ -699,6 +1208,9 @@ def rollout_group(
             act_disp=np.asarray(adisp_acc[i], dtype=np.float32),
             reward=1.0 if succ[i] else 0.0,
             env_steps=steps[i],
+            stu_hidden=np.stack(hid_acc[i], axis=0) if cache_router_data else None,
+            stu_stats14=np.stack(st14_acc[i], axis=0) if cache_router_data else None,
+            stu_lp_all=np.stack(lpall_acc[i], axis=0) if cache_router_data else None,
         )
         for i in range(group_size)
     ]
@@ -762,6 +1274,18 @@ def eval_student(student: OpenVLAOFTModelWrapper, tasks: list[int], eval_inits: 
     return {'temp': temp, 'ok': total_ok, 'n': total_n, 'sr': total_ok / max(total_n, 1), 'per_task': per_task, 'wall_sec': time.monotonic() - t0}
 
 
+def _count_strata(trajs: list[Trajectory], masks: list[np.ndarray]) -> dict[str, int]:
+    strata = {'succ_early': 0, 'succ_mid': 0, 'succ_late': 0, 'fail_early': 0, 'fail_mid': 0, 'fail_late': 0}
+    for tr, msk in zip(trajs, masks):
+        M = len(tr.imgs)
+        pref = 'succ' if tr.reward >= 0.5 else 'fail'
+        for m in np.flatnonzero(msk):
+            u = float(m) / float(max(M - 1, 1))
+            st = 'early' if u < (1.0 / 3.0) else ('mid' if u < (2.0 / 3.0) else 'late')
+            strata[f'{pref}_{st}'] += 1
+    return strata
+
+
 def build_training_batch(
     trajs: list[Trajectory],
     mode: str,
@@ -777,6 +1301,11 @@ def build_training_batch(
     fail_grpo_weight: float,
     rng: np.random.Generator,
     teacher_batch_size: int = 16,
+    state_budget_frac: float = 0.65,
+    router: Optional[DualHeadRidgeRouter] = None,
+    round_idx: int = 1,
+    router_warmup_rounds: int = 2,
+    router_explore_frac: float = 0.15,
 ) -> tuple[list[dict], dict]:
     # 1. Group-First GRPO advantage BEFORE routing
     by_group: dict[int, list[int]] = {}
@@ -798,17 +1327,65 @@ def build_training_batch(
             grpo_adv[i] = ((trajs[i].reward - mu) / (sd + 1e-6)) if sd > 1e-6 else 0.0
 
     # 2. Pre-Query Routing Masks
-    query_masks = compute_routing_masks(
-        trajs, mode=mode, frame_keep_frac=frame_keep_frac,
-        stall_vis_thresh=stall_vis_thresh, min_chunks_per_fail=min_chunks_per_fail,
-        temporal_strategy=temporal_strategy, rng=rng,
-    )
-    total_chunks = sum(len(tr.imgs) for tr in trajs)
+    flat_pairs = [(ti, m) for ti, tr in enumerate(trajs) for m in range(len(tr.imgs))]
+    total_chunks = len(flat_pairs)
+    k_budget = min(total_chunks, max(0, int(round(float(state_budget_frac) * total_chunks))))
+
+    router_predict_sec = 0.0
+    router_fit_sec = 0.0
+    X_round_all: Optional[np.ndarray] = None
+    v_hat_all: Optional[np.ndarray] = None
+    ht_hat_all: Optional[np.ndarray] = None
+    ld_hat_all: Optional[np.ndarray] = None
+    explore_flat_idxs = np.array([], dtype=int)
+    exploit_flat_idxs = np.array([], dtype=int)
+
+    if mode in ('v_srpo', 'v_srpo_nogrpo'):
+        assert router is not None
+        query_masks = [np.zeros(len(tr.imgs), dtype=bool) for tr in trajs]
+        if total_chunks > 0:
+            X_round_all = DualHeadRidgeRouter.build_features(
+                np.concatenate([tr.stu_hidden for tr in trajs], axis=0),
+                np.concatenate([tr.stu_stats14 for tr in trajs], axis=0),
+            )
+            if k_budget > 0:
+                if (round_idx <= router_warmup_rounds) or (not router.fitted):
+                    explore_flat_idxs = rng.choice(total_chunks, size=k_budget, replace=False)
+                    exploit_flat_idxs = np.array([], dtype=int)
+                else:
+                    v_hat_all, ht_hat_all, ld_hat_all, router_predict_sec = router.predict(X_round_all)
+                    # Explore-FIRST strictly uniformly over ALL round chunks (unbiased diagnostic probe!)
+                    k_explore = min(k_budget, max(1, int(round(float(router_explore_frac) * k_budget))))
+                    explore_flat_idxs = rng.choice(total_chunks, size=k_explore, replace=False)
+                    exp_mask = np.zeros(total_chunks, dtype=bool)
+                    exp_mask[explore_flat_idxs] = True
+                    # Exploit-SECOND by predicted value over remaining chunks
+                    k_exploit = k_budget - k_explore
+                    if k_exploit > 0:
+                        rem_idxs = np.flatnonzero(~exp_mask)
+                        exploit_flat_idxs = rem_idxs[np.argsort(v_hat_all[rem_idxs], kind='mergesort')[-k_exploit:]]
+                    else:
+                        exploit_flat_idxs = np.array([], dtype=int)
+                for idx in np.concatenate([explore_flat_idxs, exploit_flat_idxs]):
+                    ti, m = flat_pairs[int(idx)]
+                    query_masks[ti][m] = True
+    elif mode in ('oracle_value', 'anti_oracle'):
+        # Symmetric Oracle / Anti-Oracle: query 100% of round chunks from Teacher, then select Top-K / Bottom-K for OPD training
+        query_masks = [np.ones(len(tr.imgs), dtype=bool) for tr in trajs]
+    else:
+        query_masks = compute_routing_masks(
+            trajs, mode=mode, frame_keep_frac=frame_keep_frac,
+            stall_vis_thresh=stall_vis_thresh, min_chunks_per_fail=min_chunks_per_fail,
+            temporal_strategy=temporal_strategy, rng=rng, state_budget_frac=state_budget_frac,
+        )
+
+    q_strata = _count_strata(trajs, query_masks)
     total_fail_chunks = sum(len(tr.imgs) for tr in trajs if tr.reward < 0.5)
     total_succ_chunks = total_chunks - total_fail_chunks
     n_query_chunks = int(sum(int(m.sum()) for m in query_masks))
     n_query_trajs = int(sum(1 for m in query_masks if m.any()))
-    need_full_dist = opd_loss in ('exact_rkl', 'exact_fkl', 'exact_js')
+    is_value_mode = mode in ('v_srpo', 'v_srpo_nogrpo', 'oracle_value', 'anti_oracle')
+    need_full_dist = (opd_loss in ('exact_rkl', 'exact_fkl', 'exact_js')) or is_value_mode
 
     # 3. Phase 2 Offloaded Teacher Scoring ONLY on queried chunks
     opd_adv_list: list[Optional[np.ndarray]] = [None] * len(trajs)
@@ -850,13 +1427,140 @@ def build_training_batch(
         teacher_gpu_sec = time.monotonic() - t_tea_0
         teacher.to_cpu()
 
+    # 3.5 Post-Query Value Accounting, Unbiased Probe Evaluation, Router Update, and Oracle/Anti-Oracle Selection
+    train_opd_masks = query_masks
+    router_diag: dict = {}
+
+    if is_value_mode and total_chunks > 0:
+        pair_to_flat = {pair: idx for idx, pair in enumerate(flat_pairs)}
+        queried_flat_list = []
+        queried_rkl = []
+        queried_ht = []
+        queried_v = []
+        for ti, tr in enumerate(trajs):
+            for m in np.flatnonzero(query_masks[ti]):
+                rkl_i, ht_i, v_i = compute_exact_chunk_rkl_ht(
+                    tr.stu_lp_all[m], tea_lp_all_map[(ti, int(m))], tr.valid_mask[m],
+                )
+                queried_flat_list.append(pair_to_flat[(ti, int(m))])
+                queried_rkl.append(rkl_i)
+                queried_ht.append(ht_i)
+                queried_v.append(v_i)
+
+        q_flat_arr = np.asarray(queried_flat_list, dtype=int)
+        q_rkl_arr = np.asarray(queried_rkl, dtype=np.float64)
+        q_ht_arr = np.asarray(queried_ht, dtype=np.float64)
+        q_v_arr = np.asarray(queried_v, dtype=np.float64)
+        flat_to_val = {int(fi): (float(r), float(h), float(v)) for fi, r, h, v in zip(q_flat_arr, q_rkl_arr, q_ht_arr, q_v_arr)}
+
+        if mode in ('v_srpo', 'v_srpo_nogrpo'):
+            exp_vals = [flat_to_val[int(fi)] for fi in explore_flat_idxs]
+            ex_rkl = np.asarray([x[0] for x in exp_vals], dtype=np.float64)
+            ex_ht = np.asarray([x[1] for x in exp_vals], dtype=np.float64)
+            ex_v = np.asarray([x[2] for x in exp_vals], dtype=np.float64)
+
+            router_diag = {
+                'buffer_size_before': router.buffer_size,
+                'n_explore': int(len(explore_flat_idxs)),
+                'n_exploit': int(len(exploit_flat_idxs)),
+                'explore_mean_v': float(ex_v.mean()) if len(ex_v) > 0 else None,
+                'explore_mean_ht': float(ex_ht.mean()) if len(ex_ht) > 0 else None,
+                'explore_mean_rkl': float(ex_rkl.mean()) if len(ex_rkl) > 0 else None,
+                'exploit_mean_v': None,
+                'exploit_mean_ht': None,
+                'exploit_mean_rkl': None,
+                'exploit_vs_explore_v_ratio': None,
+                'probe_spearman_v': None,
+                'probe_pearson_v': None,
+                'probe_spearman_ht': None,
+                'probe_r2_ht': None,
+                'probe_spearman_log_rkl': None,
+                'probe_r2_log_rkl': None,
+                'probe_topB_capture_pct': None,
+                'probe_topB_lift_vs_rand': None,
+            }
+
+            # Evaluate pre-update predictions strictly on the unbiased Explore-First probe
+            if v_hat_all is not None and len(explore_flat_idxs) >= 3:
+                vh_ex = v_hat_all[explore_flat_idxs]
+                hth_ex = ht_hat_all[explore_flat_idxs]
+                ldh_ex = ld_hat_all[explore_flat_idxs]
+                ex_log_rkl = np.log1p(np.maximum(ex_rkl, 0.0))
+                router_diag['probe_spearman_v'] = _spearman_np(vh_ex, ex_v)
+                router_diag['probe_pearson_v'] = _pearson_np(vh_ex, ex_v)
+                router_diag['probe_spearman_ht'] = _spearman_np(hth_ex, ex_ht)
+                router_diag['probe_r2_ht'] = _r2_np(ex_ht, hth_ex)
+                router_diag['probe_spearman_log_rkl'] = _spearman_np(ldh_ex, ex_log_rkl)
+                router_diag['probe_r2_log_rkl'] = _r2_np(ex_log_rkl, ldh_ex)
+                k_sub = max(1, int(round(float(state_budget_frac) * len(explore_flat_idxs))))
+                top_pred_sub = np.argsort(vh_ex, kind='mergesort')[-k_sub:]
+                top_ora_sub = np.argsort(ex_v, kind='mergesort')[-k_sub:]
+                ora_sum = float(ex_v[top_ora_sub].sum())
+                router_diag['probe_topB_capture_pct'] = (
+                    100.0 * float(ex_v[top_pred_sub].sum()) / ora_sum if ora_sum > 1e-12 else None
+                )
+                ex_mean = float(ex_v.mean())
+                router_diag['probe_topB_lift_vs_rand'] = (
+                    float(ex_v[top_pred_sub].mean()) / ex_mean if ex_mean > 1e-12 else None
+                )
+
+            if len(exploit_flat_idxs) > 0:
+                xp_vals = [flat_to_val[int(fi)] for fi in exploit_flat_idxs]
+                xp_rkl = np.asarray([x[0] for x in xp_vals], dtype=np.float64)
+                xp_ht = np.asarray([x[1] for x in xp_vals], dtype=np.float64)
+                xp_v = np.asarray([x[2] for x in xp_vals], dtype=np.float64)
+                router_diag['exploit_mean_v'] = float(xp_v.mean())
+                router_diag['exploit_mean_ht'] = float(xp_ht.mean())
+                router_diag['exploit_mean_rkl'] = float(xp_rkl.mean())
+                if router_diag['explore_mean_v'] is not None and router_diag['explore_mean_v'] > 1e-12:
+                    router_diag['exploit_vs_explore_v_ratio'] = float(xp_v.mean() / router_diag['explore_mean_v'])
+
+            # Fit router strictly AFTER recording pre-update probe diagnostics, using ONLY within-budget queried training states
+            if len(q_flat_arr) > 0:
+                router_fit_sec = router.add_and_fit(
+                    X_round_all[q_flat_arr], q_rkl_arr, q_ht_arr, round_idx=round_idx,
+                )
+            router_diag['buffer_size_after'] = router.buffer_size
+            router_diag['router_predict_sec'] = router_predict_sec
+            router_diag['router_fit_sec'] = router_fit_sec
+
+        elif mode in ('oracle_value', 'anti_oracle'):
+            # Re-index values cleanly across 0..total_chunks-1 and select Top-K (oracle) or Bottom-K (anti_oracle)
+            v_all = np.array([flat_to_val[i][2] for i in range(total_chunks)], dtype=np.float64)
+            ht_all = np.array([flat_to_val[i][1] for i in range(total_chunks)], dtype=np.float64)
+            rkl_all = np.array([flat_to_val[i][0] for i in range(total_chunks)], dtype=np.float64)
+            train_opd_masks = [np.zeros(len(tr.imgs), dtype=bool) for tr in trajs]
+            if k_budget > 0:
+                order = np.argsort(v_all, kind='mergesort')
+                sel_flat = order[-k_budget:] if mode == 'oracle_value' else order[:k_budget]
+                sel_set = set(int(x) for x in sel_flat.tolist())
+                for idx in sel_flat:
+                    ti, m = flat_pairs[int(idx)]
+                    train_opd_masks[ti][m] = True
+                # Drop unselected tea_lp_all entries immediately to keep memory lean
+                for idx, pair in enumerate(flat_pairs):
+                    if idx not in sel_set and pair in tea_lp_all_map:
+                        del tea_lp_all_map[pair]
+                router_diag = {
+                    'round_all_mean_v': float(v_all.mean()),
+                    'round_all_mean_ht': float(ht_all.mean()),
+                    'round_all_mean_rkl': float(rkl_all.mean()),
+                    'selected_mean_v': float(v_all[sel_flat].mean()),
+                    'selected_mean_ht': float(ht_all[sel_flat].mean()),
+                    'selected_mean_rkl': float(rkl_all[sel_flat].mean()),
+                    'selected_vs_all_v_ratio': float(v_all[sel_flat].mean() / max(float(v_all.mean()), 1e-12)),
+                }
+
+    train_strata = _count_strata(trajs, train_opd_masks)
+    n_train_opd_chunks = int(sum(int(m.sum()) for m in train_opd_masks))
+
     # 4. Assemble active chunk samples with strict trajectory-level length normalization
     per_traj_chunks: list[list[dict]] = []
     n_grpo_chunks = n_opd_chunks = 0
 
     for ti, tr in enumerate(trajs):
         M = len(tr.imgs)
-        qm = query_masks[ti]
+        qm = train_opd_masks[ti]
         g_adv = float(grpo_adv[ti])
         t_items = []
         for m in range(M):
@@ -884,6 +1588,14 @@ def build_training_batch(
                     use_g = (abs(g_adv) > 1e-8) and (fail_grpo_weight > 0.0)
                     use_o = has_opd
                     gw = fail_grpo_weight
+            elif mode in ('state_random', 'state_temporal', 'v_srpo', 'oracle_value', 'anti_oracle'):
+                use_g = (tr.reward >= 0.5) and (abs(g_adv) > 1e-8)
+                use_o = has_opd
+                gw = 1.0 if use_g else 0.0
+            elif mode == 'v_srpo_nogrpo':
+                use_g = False
+                use_o = has_opd
+                gw = 0.0
             else:
                 raise ValueError(mode)
 
@@ -976,11 +1688,18 @@ def build_training_batch(
         'teacher_query_trajs': n_query_trajs,
         'teacher_query_frac': n_query_chunks / max(total_chunks, 1),
         'teacher_saving_pct': 100.0 * (1.0 - n_query_chunks / max(total_chunks, 1)),
+        'train_opd_chunks': n_train_opd_chunks,
+        'train_opd_frac': n_train_opd_chunks / max(total_chunks, 1),
         'teacher_gpu_sec': teacher_gpu_sec,
+        'router_predict_sec': router_predict_sec,
+        'router_fit_sec': router_fit_sec,
+        'router_diag': router_diag,
         'n_active_trajs': n_active_trajs,
         'n_active_chunks': len(samples),
         'n_grpo_chunks': n_grpo_chunks,
         'n_opd_chunks': n_opd_chunks,
+        'q_strata': q_strata,
+        'train_strata': train_strata,
         'student_ent_mean': float(np.mean([tr.student_ent.mean() for tr in trajs])),
         **opd_stats,
     }
@@ -1047,6 +1766,7 @@ def ppo_update_round(
     grad_bal_min_lam: float = 0.05,
     grad_bal_max_lam: float = 1.0,
     grad_bal_eps: float = 1e-8,
+    round_total_valid_toks: int = 0,
 ) -> dict:
     """Phase 3: Reload Student to GPU and run clipped PPO/GRPO + OPD updates.
 
@@ -1123,6 +1843,11 @@ def ppo_update_round(
             mb_valid_toks = sum(samples[i]['n_valid_toks'] for i in idxs)
             if mb_weight_sum <= 0 or mb_valid_toks <= 0:
                 continue
+            step_tok_denom = (
+                max(float(round_total_valid_toks) / float(steps_per_ep), 1.0)
+                if (agg_mode == 'round_token_mean' and round_total_valid_toks > 0)
+                else float(mb_valid_toks)
+            )
 
             mb_succ_toks = sum(samples[i]['n_valid_toks'] for i in idxs if samples[i]['reward'] >= 0.5)
             mb_grpo_toks = sum(samples[i]['n_valid_toks'] for i in idxs if samples[i]['has_grpo'])
@@ -1144,6 +1869,8 @@ def ppo_update_round(
             step_ema_updated = False
 
             if opd_loss in ('native_opd', 'exact_rkl', 'exact_js'):
+                kl_seen_idxs: set[int] = set()
+
                 def _run_native_branch(branch_idxs: list[int], branch_kind: str, opd_scale: float = 1.0) -> float:
                     nonlocal step0_ratio_max_err, mb_kl_num, mb_clip_num, mb_clip_denom, mb_tok_cnt
                     b_loss = 0.0
@@ -1203,8 +1930,8 @@ def ppo_update_round(
                                     err = float((ratio.detach()[vm_bool] - 1.0).abs().max().item())
                                     step0_ratio_max_err = err if step0_ratio_max_err is None else max(step0_ratio_max_err, err)
 
-                            if agg_mode == 'token_mean':
-                                micro_loss = tok_loss.sum() / mb_valid_toks
+                            if agg_mode in ('token_mean', 'round_token_mean'):
+                                micro_loss = tok_loss.sum() / step_tok_denom
                             else:
                                 w = torch.as_tensor([samples[i]['weight'] / mb_weight_sum for i in sub_i], device=student.device, dtype=torch.float32)
                                 vm_denom = vm.sum(dim=(1, 2)).clamp_min(1.0)
@@ -1217,32 +1944,34 @@ def ppo_update_round(
                                 r_det = ratio.detach()
                                 lr_det = log_ratio.detach()
                                 k3 = (r_det - 1.0 - lr_det) * vm
-                                mb_kl_num += float(k3.sum().item())
-                                n_tok = int(vm.sum().item())
-                                mb_tok_cnt += n_tok
+                                for loc_b, sample_idx in enumerate(sub_i):
+                                    if sample_idx not in kl_seen_idxs:
+                                        kl_seen_idxs.add(sample_idx)
+                                        mb_kl_num += float(k3[loc_b].sum().item())
+                                        mb_tok_cnt += int(vm[loc_b].sum().item())
                                 if branch_kind in ('grpo', 'both'):
                                     clipped = (((r_det < 1.0 - clip_low) | (r_det > 1.0 + clip_high)).float()) * vm
                                     mb_clip_num += float(clipped.sum().item())
-                                    mb_clip_denom += n_tok
+                                    mb_clip_denom += int(vm.sum().item())
                     return b_loss
 
-                opd_idxs = [int(i) for i in idxs if samples[i]['has_native_opd'] and not samples[i]['has_grpo']]
-                grpo_idxs = [int(i) for i in idxs if samples[i]['has_grpo'] and not samples[i]['has_native_opd']]
-                both_idxs = [int(i) for i in idxs if samples[i]['has_grpo'] and samples[i]['has_native_opd']]
+                # Include overlapping success chunks cleanly in BOTH branch passes so exact ||g_GRPO||, ||g_OPD||, cos are always computed!
+                all_opd_idxs = [int(i) for i in idxs if samples[i]['has_native_opd']]
+                all_grpo_idxs = [int(i) for i in idxs if samples[i]['has_grpo']]
 
                 use_ema_bal = (grad_balance == 'ema_ratio')
                 if use_ema_bal and grad_bal_state is None:
                     grad_bal_state = {'ema': None}
 
-                if opd_idxs and grpo_idxs and not both_idxs:
+                if all_opd_idxs and all_grpo_idxs:
                     # Compute RAW unweighted OPD gradient first (scale=1.0), stash on CPU (0 extra GPU VRAM)
-                    raw_opd_loss = _run_native_branch(opd_idxs, 'opd', opd_scale=1.0)
+                    raw_opd_loss = _run_native_branch(all_opd_idxs, 'opd', opd_scale=1.0)
                     raw_opd_gn = _grad_l2_norm(lora_params)
                     stashed_opd = [p.grad.detach().cpu().clone() if p.grad is not None else None for p in lora_params]
                     optimizer.zero_grad(set_to_none=True)
 
                     # Compute RAW GRPO gradient
-                    mb_grpo_loss_val = _run_native_branch(grpo_idxs, 'grpo')
+                    mb_grpo_loss_val = _run_native_branch(all_grpo_idxs, 'grpo')
                     raw_grpo_gn = _grad_l2_norm(lora_params)
 
                     if use_ema_bal:
@@ -1274,8 +2003,8 @@ def ppo_update_round(
                         step_grad_cos = dot_prod / (raw_grpo_gn * raw_opd_gn)
                     mb_loss_val = mb_grpo_loss_val + mb_opd_loss_val
                 else:
-                    if opd_idxs and not grpo_idxs and not both_idxs:
-                        raw_opd_loss = _run_native_branch(opd_idxs, 'opd', opd_scale=1.0)
+                    if all_opd_idxs and not all_grpo_idxs:
+                        raw_opd_loss = _run_native_branch(all_opd_idxs, 'opd', opd_scale=1.0)
                         raw_opd_gn = _grad_l2_norm(lora_params)
                         if use_ema_bal:
                             step_lam_eff, step_ema_updated, step_lam_raw = _update_ema_grad_balance(
@@ -1291,8 +2020,8 @@ def ppo_update_round(
                         step_opd_gn = step_lam_eff * raw_opd_gn
                         mb_opd_loss_val = step_lam_eff * raw_opd_loss
                         mb_loss_val = mb_opd_loss_val
-                    elif grpo_idxs and not opd_idxs and not both_idxs:
-                        mb_grpo_loss_val = _run_native_branch(grpo_idxs, 'grpo')
+                    elif all_grpo_idxs and not all_opd_idxs:
+                        mb_grpo_loss_val = _run_native_branch(all_grpo_idxs, 'grpo')
                         raw_grpo_gn = _grad_l2_norm(lora_params)
                         if use_ema_bal:
                             step_lam_eff, step_ema_updated, step_lam_raw = _update_ema_grad_balance(
@@ -1303,14 +2032,6 @@ def ppo_update_round(
                             step_lam_eff = lam_opd
                         step_grpo_gn = raw_grpo_gn
                         mb_loss_val = mb_grpo_loss_val
-                    else:
-                        if opd_idxs:
-                            mb_opd_loss_val = _run_native_branch(opd_idxs, 'opd', opd_scale=lam_opd)
-                        if grpo_idxs:
-                            mb_grpo_loss_val = _run_native_branch(grpo_idxs, 'grpo')
-                        if both_idxs:
-                            mb_loss_val += _run_native_branch(both_idxs, 'both', opd_scale=lam_opd)
-                        mb_loss_val += mb_grpo_loss_val + mb_opd_loss_val
             else:
                 by_inst: dict[str, list[int]] = {}
                 for i in idxs:
@@ -1468,12 +2189,14 @@ def compute_fixed_val_teacher_kl(student: OpenVLAOFTModelWrapper, diag_cache: di
     torch = student.torch
     student.to_gpu()
     student.model.eval()
-    rkl_vals, fkl_vals, am_vals, ent_vals = [], [], [], []
+    rkl_per_state, fkl_per_state, am_per_state, ent_per_state = [], [], [], []
+    strata_rkl: dict[str, list[float]] = {}
     with torch.no_grad():
         for inst, entry in diag_cache.items():
             p_cpu = student.encode_prompt_cpu(inst)
             imgs = entry['imgs']
-            tea_lp_all = entry['tea_lp_all']  # [N, 8, 7, 256] float32 on CPU
+            tea_lp_all = entry['tea_lp_all']  # [N, 8, 7, 256] float32/float16 on CPU
+            strata_tags = entry.get('strata_tags', None)
             for s in range(0, len(imgs), fixed_batch_size):
                 e = min(s + fixed_batch_size, len(imgs))
                 s_logits = student.forward_chunk_logits(imgs[s:e], p_cpu, fixed_batch_size=fixed_batch_size)
@@ -1481,23 +2204,35 @@ def compute_fixed_val_teacher_kl(student: OpenVLAOFTModelWrapper, diag_cache: di
                 s_p = s_lp.exp()
                 t_lp = torch.as_tensor(tea_lp_all[s:e], device=student.device, dtype=torch.float32)
                 t_p = t_lp.exp()
-                rkl_vals.append((s_p * (s_lp - t_lp)).sum(dim=-1).mean().item())
-                fkl_vals.append((t_p * (t_lp - s_lp)).sum(dim=-1).mean().item())
-                am_vals.append((s_lp.argmax(dim=-1) == t_lp.argmax(dim=-1)).float().mean().item())
-                ent_vals.append((-(s_p * s_lp).sum(dim=-1)).mean().item())
-    return {
-        'val_stu_tea_rkl': float(np.mean(rkl_vals)),
-        'val_stu_tea_fkl': float(np.mean(fkl_vals)),
-        'val_argmax_match': float(np.mean(am_vals)),
-        'val_stu_ent': float(np.mean(ent_vals)),
+                rkl_b = (s_p * (s_lp - t_lp)).sum(dim=-1).mean(dim=(1, 2)).cpu().numpy()
+                fkl_b = (t_p * (t_lp - s_lp)).sum(dim=-1).mean(dim=(1, 2)).cpu().numpy()
+                am_b = (s_lp.argmax(dim=-1) == t_lp.argmax(dim=-1)).float().mean(dim=(1, 2)).cpu().numpy()
+                ent_b = (-(s_p * s_lp).sum(dim=-1)).mean(dim=(1, 2)).cpu().numpy()
+                rkl_per_state.extend(rkl_b.tolist())
+                fkl_per_state.extend(fkl_b.tolist())
+                am_per_state.extend(am_b.tolist())
+                ent_per_state.extend(ent_b.tolist())
+                if strata_tags is not None:
+                    for loc_k, tag in enumerate(strata_tags[s:e]):
+                        strata_rkl.setdefault(tag, []).append(float(rkl_b[loc_k]))
+    out = {
+        'val_stu_tea_rkl': float(np.mean(rkl_per_state)),
+        'val_stu_tea_fkl': float(np.mean(fkl_per_state)),
+        'val_argmax_match': float(np.mean(am_per_state)),
+        'val_stu_ent': float(np.mean(ent_per_state)),
     }
+    if strata_rkl:
+        out['strata_rkl'] = {k: float(np.mean(v)) for k, v in sorted(strata_rkl.items())}
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--unit-test-routing', action='store_true')
     ap.add_argument('--mode', default='grpo', choices=[
-        'grpo', 'full_opd', 'grpo_full_opd', 'hard_routing', 'grpo_fail_opd', 'temporal_frame_routing',
+        'grpo', 'full_opd', 'grpo_full_opd', 'hard_routing', 'grpo_fail_opd',
+        'temporal_frame_routing', 'state_random', 'state_temporal',
+        'v_srpo', 'v_srpo_nogrpo', 'oracle_value', 'anti_oracle',
     ])
     ap.add_argument('--student-dir', default='')
     ap.add_argument('--teacher-dir', default='')
@@ -1524,7 +2259,16 @@ def main():
     ap.add_argument('--lam-opd', type=float, default=0.25)
     ap.add_argument('--opd-clip', type=float, default=5.0, help='Clip raw OPD reward to [-c, c]; set <=0 to disable clipping')
     ap.add_argument('--opd-loss', default='sampled_ppo', choices=['sampled_ppo', 'exact_rkl', 'exact_fkl', 'native_opd', 'exact_js'])
-    ap.add_argument('--agg-mode', default='traj_mean', choices=['traj_mean', 'token_mean'], help='Loss aggregation across minibatch')
+    ap.add_argument('--agg-mode', default='traj_mean', choices=['traj_mean', 'token_mean', 'round_token_mean'], help='Loss aggregation across minibatch')
+    ap.add_argument('--state-budget-frac', type=float, default=0.65, help='Exact round-level chunk OPD budget for state_random / state_temporal / v_srpo / oracle_value / anti_oracle')
+    ap.add_argument('--router-ridge-alpha', type=float, default=5000.0, help='L2 regularization for dual-head weighted Ridge router')
+    ap.add_argument('--router-eta-h', type=float, default=0.92, help='Round recency decay for H_T head')
+    ap.add_argument('--router-eta-d', type=float, default=0.75, help='Round recency decay for log1p(RKL) head')
+    ap.add_argument('--router-buffer-max', type=int, default=4096, help='FIFO replay cap for online router')
+    ap.add_argument('--router-warmup-rounds', type=int, default=2, help='Initial random warmup rounds (at exact budget B) before active routing')
+    ap.add_argument('--router-explore-frac', type=float, default=0.15, help='Explore-first uniform random fraction of round query budget K')
+    ap.add_argument('--fixed-diag-bank', default='', help='Optional pre-cached shared 640-state .npz diagnostic bank (0 teacher queries)')
+    ap.add_argument('--save-milestone-rounds', default='', help='Comma-separated milestone rounds to preserve ckpt_rXX (e.g. "15,30")')
     ap.add_argument('--grad-balance', default='none', choices=['none', 'ema_ratio'], help='Branch gradient balancing mode for native_opd')
     ap.add_argument('--grad-bal-ema-decay', type=float, default=0.9)
     ap.add_argument('--grad-bal-min-lam', type=float, default=0.05)
@@ -1578,7 +2322,24 @@ def main():
     # Optional fixed validation state bank for true 256-bin D_KL(p_S || p_T) tracking (counted ONLY in diag_teacher_chunks!)
     diag_cache = None
     diag_teacher_chunks = 0
-    if args.diag_val_kl and teacher is not None:
+    if args.fixed_diag_bank:
+        raw_b = np.load(args.fixed_diag_bank, allow_pickle=False)
+        inst_b = str(raw_b['instruction'])
+        tea_key = 'tea_lp_1p0' if abs(float(args.teacher_temp) - 1.0) < 1e-4 and 'tea_lp_1p0' in raw_b.files else 'tea_lp_1p6'
+        st_names = ['early', 'mid', 'late']
+        tags = [
+            f"{'succ' if int(sc) == 1 else 'fail'}_{st_names[int(sg)]}"
+            for sc, sg in zip(raw_b['traj_succs'], raw_b['stage_ids'])
+        ]
+        diag_cache = {
+            inst_b: {
+                'imgs': list(raw_b['imgs']),
+                'tea_lp_all': raw_b[tea_key].astype(np.float16),
+                'strata_tags': tags,
+            }
+        }
+        print(f'[DiagValKL] loaded shared pre-cached bank {args.fixed_diag_bank} ({len(raw_b["imgs"])} states, key={tea_key}, 0 teacher queries)', flush=True)
+    elif args.diag_val_kl and teacher is not None:
         student.to_gpu()
         diag_imgs_by_inst: dict[str, list[np.ndarray]] = {}
         for tid in tasks:
@@ -1603,8 +2364,9 @@ def main():
     eval_csv = out_dir / 'eval.csv'
     with eval_csv.open('w', newline='') as f:
         csv.writer(f).writerow([
-            'round', 'split', 'cum_env_steps', 'cum_teacher_chunks', 'cum_total_chunks', 'diag_teacher_chunks',
-            'cum_teacher_gpu_sec', 'temp', 'ok', 'n', 'sr', 'val_stu_tea_rkl', 'val_stu_tea_fkl', 'val_argmax_match', 'wall_sec',
+            'round', 'split', 'cum_env_steps', 'cum_teacher_chunks', 'cum_train_opd_chunks', 'cum_total_chunks',
+            'diag_teacher_chunks', 'cum_teacher_gpu_sec', 'cum_e2e_wall_sec', 'temp', 'ok', 'n', 'sr',
+            'val_stu_tea_rkl', 'val_stu_tea_fkl', 'val_argmax_match', 'wall_sec',
         ])
 
     eval_temps = [float(x.strip()) for x in args.eval_temps.split(',') if x.strip()] if args.eval_temps else [float(args.eval_temp)]
@@ -1616,21 +2378,39 @@ def main():
         order = sched_rng.permutation(len(pair_pool))
         schedule.extend([pair_pool[k] for k in order])
 
-    cum_env_steps = cum_teacher_chunks = cum_total_chunks = 0
-    cum_teacher_gpu_sec = 0.0
+    cum_env_steps = cum_teacher_chunks = cum_train_opd_chunks = cum_total_chunks = 0
+    cum_teacher_gpu_sec = cum_e2e_wall_sec = cum_router_sec = 0.0
     val_sr_hist: dict[float, list[float]] = {t: [] for t in eval_temps}
     grad_bal_state = {'ema': None}
+    need_router_cache = args.mode in ('v_srpo', 'v_srpo_nogrpo', 'oracle_value', 'anti_oracle')
+    router = (
+        DualHeadRidgeRouter(
+            ridge_alpha=args.router_ridge_alpha,
+            eta_h=args.router_eta_h,
+            eta_d=args.router_eta_d,
+            buffer_max=args.router_buffer_max,
+        )
+        if args.mode in ('v_srpo', 'v_srpo_nogrpo')
+        else None
+    )
+
+    milestone_rounds = set(parse_int_list(args.save_milestone_rounds)) if args.save_milestone_rounds else set()
+    strata_log_path = out_dir / 'eval_diag_strata.jsonl'
 
     def log_eval(r: int, split: str, init_list: list[int]):
         dkl = compute_fixed_val_teacher_kl(student, diag_cache, args.train_temp, fixed_batch_size=args.micro_batch_size) if (diag_cache is not None and split == 'val') else {}
+        if dkl and 'strata_rkl' in dkl:
+            with strata_log_path.open('a') as sf:
+                sf.write(json.dumps({'round': r, 'overall_rkl': dkl['val_stu_tea_rkl'], 'argmax_match': dkl['val_argmax_match'], 'stu_ent': dkl['val_stu_ent'], 'strata_rkl': dkl['strata_rkl']}) + '\n')
         evs = {}
         for et in eval_temps:
             ev = eval_student(student, tasks, init_list, temp=et, batch_size=args.eval_batch_size, seed=args.seed + 10000, fixed_sub_batch=args.micro_batch_size)
             evs[et] = ev
             with eval_csv.open('a', newline='') as f:
                 csv.writer(f).writerow([
-                    r, split, cum_env_steps, cum_teacher_chunks, cum_total_chunks, diag_teacher_chunks,
-                    f'{cum_teacher_gpu_sec:.1f}', et, ev['ok'], ev['n'], f'{ev["sr"]:.4f}',
+                    r, split, cum_env_steps, cum_teacher_chunks, cum_train_opd_chunks, cum_total_chunks,
+                    diag_teacher_chunks, f'{cum_teacher_gpu_sec:.1f}', f'{cum_e2e_wall_sec:.1f}',
+                    et, ev['ok'], ev['n'], f'{ev["sr"]:.4f}',
                     f'{dkl.get("val_stu_tea_rkl", float("nan")):.4f}',
                     f'{dkl.get("val_stu_tea_fkl", float("nan")):.4f}',
                     f'{dkl.get("val_argmax_match", float("nan")):.4f}',
@@ -1651,7 +2431,8 @@ def main():
         trajs = []
         for g_idx, (tid, iid) in enumerate(round_pairs):
             trajs.extend(rollout_group(
-                student, tid, iid, g_idx, args.group_size, args.train_temp, rng, rollout_sub_batch=args.rollout_sub_batch,
+                student, tid, iid, g_idx, args.group_size, args.train_temp, rng,
+                rollout_sub_batch=args.rollout_sub_batch, cache_router_data=need_router_cache,
             ))
         rollout_sec = time.monotonic() - t_roll0
 
@@ -1664,7 +2445,17 @@ def main():
             frame_keep_frac=args.frame_keep_frac, stall_vis_thresh=args.stall_vis_thresh,
             min_chunks_per_fail=args.min_chunks_per_fail, temporal_strategy=args.temporal_strategy,
             fail_grpo_weight=args.fail_grpo_weight, rng=rng, teacher_batch_size=args.teacher_batch_size,
+            state_budget_frac=args.state_budget_frac,
+            router=router, round_idx=r,
+            router_warmup_rounds=args.router_warmup_rounds,
+            router_explore_frac=args.router_explore_frac,
         )
+        # Drop heavy per-round cached student distributions/hidden states right after Phase 2
+        if need_router_cache:
+            for tr in trajs:
+                tr.stu_hidden = None
+                tr.stu_stats14 = None
+                tr.stu_lp_all = None
 
         ustats = ppo_update_round(
             student, optimizer, samples, train_temp=args.train_temp, opd_loss=args.opd_loss,
@@ -1676,21 +2467,28 @@ def main():
             grad_bal_ema_decay=args.grad_bal_ema_decay,
             grad_bal_min_lam=args.grad_bal_min_lam, grad_bal_max_lam=args.grad_bal_max_lam,
             grad_bal_eps=args.grad_bal_eps,
+            round_total_valid_toks=bstats['total_valid_toks'],
         )
 
         cum_env_steps += bstats['env_steps']
         cum_teacher_chunks += bstats['teacher_query_chunks']
+        cum_train_opd_chunks += bstats['train_opd_chunks']
         cum_total_chunks += bstats['total_chunks']
         cum_teacher_gpu_sec += bstats['teacher_gpu_sec']
+        cum_router_sec += (bstats['router_predict_sec'] + bstats['router_fit_sec'])
         round_wall = time.monotonic() - t_r0
+        cum_e2e_wall_sec += round_wall
 
         rec = {
             'round': r, 'mode': args.mode, 'temporal_strategy': args.temporal_strategy, 'opd_loss': args.opd_loss,
             'agg_mode': args.agg_mode, 'grad_balance': args.grad_balance,
             'pairs': round_pairs, 'rollout_sec': rollout_sec, 'round_wall_sec': round_wall,
+            'cum_e2e_wall_sec': cum_e2e_wall_sec, 'cum_router_sec': cum_router_sec,
             'cum_env_steps': cum_env_steps, 'cum_teacher_chunks': cum_teacher_chunks,
+            'cum_train_opd_chunks': cum_train_opd_chunks,
             'cum_total_chunks': cum_total_chunks, 'diag_teacher_chunks': diag_teacher_chunks,
             'cum_teacher_saving_pct': 100.0 * (1.0 - cum_teacher_chunks / max(cum_total_chunks, 1)),
+            'cum_train_opd_frac': cum_train_opd_chunks / max(cum_total_chunks, 1),
             'cum_teacher_gpu_sec': cum_teacher_gpu_sec,
             **bstats, **ustats,
         }
@@ -1715,12 +2513,34 @@ def main():
                     f' tok_s={100*bstats["succ_token_frac"]:.1f}% tok_g={100*bstats["nonzero_grpo_token_frac"]:.1f}%'
                     f' allS={100*bstats["all_succ_group_frac"]:.0f}% opd_rkl={bstats["opd_reverse_kl_est"]:.3f}'
                 )
+        rtr_extra = ''
+        rd = bstats.get('router_diag') or {}
+        if args.mode in ('v_srpo', 'v_srpo_nogrpo') and rd:
+            sp_v = rd.get('probe_spearman_v')
+            sp_h = rd.get('probe_spearman_ht')
+            cap = rd.get('probe_topB_capture_pct')
+            vr = rd.get('exploit_vs_explore_v_ratio')
+            rtr_extra = (
+                f' rtr[buf={rd.get("buffer_size_after", 0)}'
+                f' spV={"null" if sp_v is None else f"{sp_v:.3f}"}'
+                f' spH={"null" if sp_h is None else f"{sp_h:.3f}"}'
+                f' cap={"null" if cap is None else f"{cap:.1f}%"}'
+                f' x/e={"null" if vr is None else f"{vr:.2f}x"}'
+                f' t={(bstats["router_predict_sec"]+bstats["router_fit_sec"])*1000:.0f}ms]'
+            )
+        elif args.mode in ('oracle_value', 'anti_oracle') and rd:
+            rtr_extra = (
+                f' val[sel={rd.get("selected_mean_v", 0):.3f}/all={rd.get("round_all_mean_v", 0):.3f}'
+                f' ({rd.get("selected_vs_all_v_ratio", 0):.2f}x)'
+                f' ht={rd.get("selected_mean_ht", 0):.2f}/{rd.get("round_all_mean_ht", 0):.2f}]'
+            )
         print(
             f'[R{r:02d}/{args.rounds} {args.mode}/{args.opd_loss}] roll={bstats["n_succ"]}/{bstats["n_trajs"]} '
             f'grp={bstats["n_all_succ_groups"]}/{bstats["n_mixed_groups"]}/{bstats["n_all_fail_groups"]} '
-            f'tea={bstats["teacher_query_chunks"]}/{bstats["total_chunks"]}({bstats["teacher_saving_pct"]:.1f}%) '
+            f'teaQ={bstats["teacher_query_chunks"]}/{bstats["total_chunks"]}({bstats["teacher_saving_pct"]:.1f}%save) '
+            f'trnO={bstats["train_opd_chunks"]}/{bstats["total_chunks"]}({100*bstats["train_opd_frac"]:.1f}%) '
             f'st={ustats["opt_steps"]} kl={ustats["approx_kl"]:.4f} stop={int(ustats["kl_stopped"])} '
-            f'st0={st0_s} gn={ustats["grad_norm"]:.3f}{gn_extra} wall={round_wall:.1f}s',
+            f'st0={st0_s} gn={ustats["grad_norm"]:.3f}{gn_extra}{rtr_extra} wall={round_wall:.1f}s',
             flush=True,
         )
 
@@ -1729,6 +2549,8 @@ def main():
             for et, ev in evs.items():
                 val_sr_hist[et].append(ev['sr'])
             student.model.save_pretrained(out_dir / 'ckpt_latest')
+        if r in milestone_rounds:
+            student.model.save_pretrained(out_dir / f'ckpt_r{r:02d}')
 
     if test_inits:
         log_eval(args.rounds, 'test_final', test_inits)

@@ -1,9 +1,9 @@
 {
   "unit_test_routing": false,
   "mode": "full_opd",
-  "student_dir": "models/Openvla-oft-SFT-libero10-traj1",
-  "teacher_dir": "models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
-  "out_dir": "results/phase2_diag3_exact_rkl/seed42_4090_full_exact_rkl",
+  "student_dir": "v2/ext/models/Openvla-oft-SFT-libero10-traj1",
+  "teacher_dir": "v2/ext/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+  "out_dir": "v2/runs/phase2_diag3_exact_rkl/T2_s42_full_exact_rkl",
   "tasks": "2",
   "train_inits": "0-29",
   "eval_inits": "30-39",
