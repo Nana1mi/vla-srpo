@@ -669,7 +669,7 @@ def compute_routing_masks(
         M = len(tr.imgs)
         if mode == 'grpo':
             qm = np.zeros(M, dtype=bool)
-        elif mode in ('full_opd', 'grpo_full_opd'):
+        elif mode in ('full_opd', 'grpo_full_opd', 'repop', 'random_matched', 'clock_rollback'):
             qm = np.ones(M, dtype=bool)
         elif mode in ('hard_routing', 'grpo_fail_opd'):
             qm = np.ones(M, dtype=bool) if tr.reward < 0.5 else np.zeros(M, dtype=bool)
@@ -1127,6 +1127,31 @@ def unit_test_routing():
                 assert st_fl['router_diag']['exploit_ht_gt2_frac'] is not None
                 assert st_fl['router_diag']['pred_val_capture_pct'] is not None
                 assert st_fl['router_diag']['est_true_val_capture_ratio'] is not None
+
+        # End-to-end RePop-OPD build_training_batch + unit_test_repop
+        from repop_engine import RePopEntropyPredictor, unit_test_repop
+        unit_test_repop()
+        rp_pred_u = RePopEntropyPredictor(eta_h=0.92, buffer_max=500, n_cv_folds=4, device='cpu')
+        for mt_i, mt in enumerate(mock_trajs):
+            mt.init_id = mt_i
+            mt.repop_pred_ht = np.full(len(mt.imgs), np.nan, dtype=np.float32)
+        s_rp1, st_rp1 = build_training_batch(
+            mock_trajs, mode='repop', teacher=ft, teacher_temp=1.6, lam_opd=1.0, opd_clip=0.0,
+            opd_loss='exact_rkl', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4,
+            temporal_strategy='stall_entropy', fail_grpo_weight=0.0, rng=np.random.default_rng(77),
+            round_idx=1, repop_predictor=rp_pred_u,
+        )
+        assert st_rp1['teacher_query_chunks'] == tot_m and st_rp1['train_opd_chunks'] == tot_m
+        assert st_rp1['n_grpo_chunks'] == 0 and st_rp1['n_opd_chunks'] == tot_m
+        assert rp_pred_u.fitted and st_rp1['repop_predictor_diag']['buffer_size'] == tot_m
+        # Verify clock_rollback & random_matched also produce exact 100% No-GRPO Exact RKL batches
+        for cmode in ('clock_rollback', 'random_matched'):
+            _, st_cm = build_training_batch(
+                mock_trajs, mode=cmode, teacher=ft, teacher_temp=1.6, lam_opd=1.0, opd_clip=0.0,
+                opd_loss='exact_rkl', frame_keep_frac=0.4, stall_vis_thresh=1.5, min_chunks_per_fail=4,
+                temporal_strategy='stall_entropy', fail_grpo_weight=0.0, rng=np.random.default_rng(78),
+            )
+            assert st_cm['teacher_query_chunks'] == tot_m and st_cm['n_grpo_chunks'] == 0 and st_cm['n_opd_chunks'] == tot_m
 
         # GPU vs CPU fp64 Ridge parity & Top-K overlap benchmark (full production size 4096 x 4110 when CUDA available)
         gpu_ridge_msg = 'gpu_ridge=no_cuda'
@@ -1772,6 +1797,7 @@ def build_training_batch(
     round_idx: int = 1,
     router_warmup_rounds: int = 2,
     router_explore_frac: float = 0.15,
+    repop_predictor=None,
 ) -> tuple[list[dict], dict]:
     # 1. Group-First GRPO advantage BEFORE routing
     by_group: dict[int, list[int]] = {}
@@ -1881,7 +1907,7 @@ def build_training_batch(
     n_query_chunks = int(sum(int(m.sum()) for m in query_masks))
     n_query_trajs = int(sum(1 for m in query_masks if m.any()))
     is_value_mode = is_router_mode or mode in ('oracle_value', 'anti_oracle')
-    need_full_dist = (opd_loss in ('exact_rkl', 'exact_fkl', 'exact_js')) or is_value_mode
+    need_full_dist = (opd_loss in ('exact_rkl', 'exact_fkl', 'exact_js')) or is_value_mode or (mode == 'repop')
 
     # 3. Phase 2 Offloaded Teacher Scoring ONLY on queried chunks
     opd_adv_list: list[Optional[np.ndarray]] = [None] * len(trajs)
@@ -1926,6 +1952,50 @@ def build_training_batch(
     # 3.5 Post-Query Value Accounting, Unbiased Probe Evaluation, Router Update, and Oracle/Anti-Oracle Selection
     train_opd_masks = query_masks
     router_diag: dict = {}
+    repop_pred_diag: dict = {}
+
+    if mode == 'repop' and repop_predictor is not None and total_chunks > 0:
+        from repop_engine import RePopEntropyPredictor
+        rp_X_list = []
+        rp_ht_list = []
+        rp_init_list = []
+        rp_pred_list = []
+        for ti, tr in enumerate(trajs):
+            M_t = len(tr.imgs)
+            if M_t == 0:
+                continue
+            rp_X_list.append(RePopEntropyPredictor.build_features(tr.stu_hidden, tr.stu_stats14))
+            rp_init_list.append(np.full(M_t, int(tr.init_id), dtype=np.int32))
+            t_hts = []
+            for m in range(M_t):
+                _, ht_i, _ = compute_exact_chunk_rkl_ht(
+                    tr.stu_lp_all[m], tea_lp_all_map[(ti, int(m))], tr.valid_mask[m],
+                )
+                t_hts.append(ht_i)
+            rp_ht_list.append(np.asarray(t_hts, dtype=np.float32))
+            if getattr(tr, 'repop_pred_ht', None) is not None:
+                rp_pred_list.append(np.asarray(tr.repop_pred_ht, dtype=np.float64))
+            else:
+                rp_pred_list.append(np.full(M_t, np.nan, dtype=np.float64))
+
+        X_rp = np.concatenate(rp_X_list, axis=0)
+        ht_rp = np.concatenate(rp_ht_list, axis=0)
+        ini_rp = np.concatenate(rp_init_list, axis=0)
+        pred_rp = np.concatenate(rp_pred_list, axis=0)
+        valid_pred = np.isfinite(pred_rp)
+        online_sp = _spearman_np(pred_rp[valid_pred], ht_rp[valid_pred]) if valid_pred.sum() >= 3 else None
+        online_mae = float(np.abs(pred_rp[valid_pred] - ht_rp[valid_pred]).mean()) if valid_pred.sum() >= 1 else None
+        fit_info = repop_predictor.add_and_fit(X_rp, ht_rp, ini_rp, round_idx=round_idx)
+        router_fit_sec = float(fit_info['fit_sec'])
+        repop_pred_diag = {
+            **fit_info,
+            'online_ht_spearman': online_sp,
+            'online_ht_mae': online_mae,
+            'online_n_eval': int(valid_pred.sum()),
+            'round_true_ht_mean': float(ht_rp.mean()),
+            'round_true_ht_gt2_frac': float((ht_rp > 2.0).mean()),
+            'round_true_ht_lt1p5_frac': float((ht_rp < 1.5).mean()),
+        }
 
     if is_value_mode and total_chunks > 0:
         pair_to_flat = {pair: idx for idx, pair in enumerate(flat_pairs)}
@@ -2130,7 +2200,7 @@ def build_training_batch(
                 use_g = (tr.reward >= 0.5) and (abs(g_adv) > 1e-8)
                 use_o = has_opd
                 gw = 1.0 if use_g else 0.0
-            elif mode in ('v_srpo_nogrpo', 'v_fl_nogrpo', 'state_random_nogrpo'):
+            elif mode in ('v_srpo_nogrpo', 'v_fl_nogrpo', 'state_random_nogrpo', 'repop', 'random_matched', 'clock_rollback'):
                 use_g = False
                 use_o = has_opd
                 gw = 0.0
@@ -2233,6 +2303,7 @@ def build_training_batch(
         'selector_sec': selector_sec,
         'router_fit_sec': router_fit_sec,
         'router_diag': router_diag,
+        'repop_predictor_diag': repop_pred_diag,
         'grad_rank_stats': grad_rank_stats,
         'n_active_trajs': n_active_trajs,
         'n_active_chunks': len(samples),
@@ -2775,6 +2846,7 @@ def main():
         'grpo', 'full_opd', 'grpo_full_opd', 'hard_routing', 'grpo_fail_opd',
         'temporal_frame_routing', 'state_random', 'state_random_nogrpo', 'state_temporal',
         'v_srpo', 'v_srpo_nogrpo', 'v_fl_nogrpo', 'oracle_value', 'anti_oracle',
+        'repop', 'random_matched', 'clock_rollback',
     ])
     ap.add_argument('--student-dir', default='')
     ap.add_argument('--teacher-dir', default='')
@@ -2810,6 +2882,11 @@ def main():
     ap.add_argument('--router-warmup-rounds', type=int, default=2, help='Initial random warmup rounds (at exact budget B) before active routing')
     ap.add_argument('--router-explore-frac', type=float, default=0.15, help='Explore-first uniform random fraction of round query budget K')
     ap.add_argument('--router-device', default='auto', choices=['auto', 'cuda', 'cpu'], help='Solve backend for DualHeadRidgeRouter (auto=CUDA fp64 with CPU fallback)')
+    ap.add_argument('--target-env-steps', type=int, default=0, help='Optional cumulative executed env-step budget (stops after finishing the round reaching this budget; --rounds acts as cap)')
+    ap.add_argument('--repop-warmup-rounds', type=int, default=2, help='RePop initial data-collection rounds with 0 triggers')
+    ap.add_argument('--repop-eta-h', type=float, default=0.92, help='RePop entropy predictor round recency decay')
+    ap.add_argument('--repop-buffer-max', type=int, default=4096, help='RePop entropy predictor FIFO buffer cap')
+    ap.add_argument('--matched-schedule', default='', help='Path to RePop repop_trigger_schedule.json for random_matched control')
     ap.add_argument('--fixed-diag-bank', default='', help='Optional pre-cached shared 640-state .npz diagnostic bank (0 teacher queries)')
     ap.add_argument('--save-milestone-rounds', default='', help='Comma-separated milestone rounds to preserve ckpt_rXX (e.g. "15,30")')
     ap.add_argument('--grad-balance', default='none', choices=['none', 'ema_ratio'], help='Branch gradient balancing mode for native_opd')
@@ -2923,9 +3000,11 @@ def main():
 
     cum_env_steps = cum_teacher_chunks = cum_train_opd_chunks = cum_total_chunks = 0
     cum_teacher_gpu_sec = cum_e2e_wall_sec = cum_router_sec = cum_selector_sec = 0.0
+    cum_repop_triggers = cum_repop_donor_copies = cum_repop_rollbacks = 0
     val_sr_hist: dict[float, list[float]] = {t: [] for t in eval_temps}
     grad_bal_state = {'ema': None}
-    need_router_cache = args.mode in ('v_srpo', 'v_srpo_nogrpo', 'v_fl_nogrpo', 'oracle_value', 'anti_oracle')
+    need_router_cache = args.mode in ('v_srpo', 'v_srpo_nogrpo', 'v_fl_nogrpo', 'oracle_value', 'anti_oracle', 'repop')
+    is_repop_family = args.mode in ('repop', 'random_matched', 'clock_rollback')
     router = (
         DualHeadRidgeRouter(
             ridge_alpha=args.router_ridge_alpha,
@@ -2937,6 +3016,20 @@ def main():
         if args.mode in ('v_srpo', 'v_srpo_nogrpo', 'v_fl_nogrpo')
         else None
     )
+    repop_predictor = None
+    repop_schedule_out: dict = {}
+    matched_schedule_in: dict = {}
+    if args.mode == 'repop':
+        from repop_engine import RePopEntropyPredictor
+        repop_predictor = RePopEntropyPredictor(
+            eta_h=args.repop_eta_h,
+            buffer_max=args.repop_buffer_max,
+            device=args.router_device,
+        )
+    elif args.mode == 'random_matched':
+        assert args.matched_schedule and Path(args.matched_schedule).exists(), f'random_matched requires valid --matched-schedule JSON: {args.matched_schedule}'
+        matched_schedule_in = json.loads(Path(args.matched_schedule).read_text(encoding='utf-8'))
+        print(f'[RandomMatched] loaded matched trigger schedule from {args.matched_schedule} ({len(matched_schedule_in)} rounds)', flush=True)
 
     milestone_rounds = set(parse_int_list(args.save_milestone_rounds)) if args.save_milestone_rounds else set()
     strata_log_path = out_dir / 'eval_diag_strata.jsonl'
@@ -2977,6 +3070,7 @@ def main():
 
     log_eval(0, 'val', eval_inits)
 
+    last_eval_round = 0
     for r in range(1, args.rounds + 1):
         t_r0 = time.monotonic()
         student.to_gpu()
@@ -2984,11 +3078,37 @@ def main():
         t_roll0 = time.monotonic()
         round_pairs = schedule[(r - 1) * args.groups_per_round : r * args.groups_per_round]
         trajs = []
-        for g_idx, (tid, iid) in enumerate(round_pairs):
-            trajs.extend(rollout_group(
-                student, tid, iid, g_idx, args.group_size, args.train_temp, rng,
-                rollout_sub_batch=args.rollout_sub_batch, cache_router_data=need_router_cache,
-            ))
+        repop_group_metas = []
+        if is_repop_family:
+            from repop_engine import rollout_group_repop
+            rd_matched = matched_schedule_in.get(str(r), {}) if args.mode == 'random_matched' else {}
+            rd_sched_save = {}
+            for g_idx, (tid, iid) in enumerate(round_pairs):
+                g_matched = rd_matched.get(str(g_idx), {}) if rd_matched else None
+                g_trajs, g_meta = rollout_group_repop(
+                    student, tid, iid, g_idx, args.group_size, args.train_temp, rng,
+                    repop_mode=args.mode, round_idx=r, rollout_sub_batch=args.rollout_sub_batch,
+                    predictor=repop_predictor, warmup_rounds=args.repop_warmup_rounds,
+                    matched_group_events=g_matched,
+                    make_envs_fn=make_libero10_envs,
+                    obs_to_img_fn=lambda o: obs_to_rgb224(o, jpeg_roundtrip=False),
+                    trajectory_cls=Trajectory,
+                )
+                trajs.extend(g_trajs)
+                repop_group_metas.append(g_meta)
+                if args.mode == 'repop' and g_meta['schedule_events']:
+                    rd_sched_save[str(g_idx)] = {str(k): v for k, v in g_meta['schedule_events'].items()}
+            if args.mode == 'repop':
+                repop_schedule_out[str(r)] = rd_sched_save
+                (out_dir / 'repop_trigger_schedule.json').write_text(
+                    json.dumps(repop_schedule_out, indent=2, allow_nan=False) + '\n', encoding='utf-8',
+                )
+        else:
+            for g_idx, (tid, iid) in enumerate(round_pairs):
+                trajs.extend(rollout_group(
+                    student, tid, iid, g_idx, args.group_size, args.train_temp, rng,
+                    rollout_sub_batch=args.rollout_sub_batch, cache_router_data=need_router_cache,
+                ))
         rollout_sec = time.monotonic() - t_roll0
 
         if args.mode != 'grpo':
@@ -3004,6 +3124,7 @@ def main():
             router=router, round_idx=r,
             router_warmup_rounds=args.router_warmup_rounds,
             router_explore_frac=args.router_explore_frac,
+            repop_predictor=repop_predictor,
         )
         # Drop heavy per-round cached student distributions/hidden states right after Phase 2
         if need_router_cache:
@@ -3035,6 +3156,30 @@ def main():
         round_wall = time.monotonic() - t_r0
         cum_e2e_wall_sec += round_wall
 
+        repop_round_summary = {}
+        if is_repop_family and repop_group_metas:
+            rd_dc = int(sum(m['n_donor_copies'] for m in repop_group_metas))
+            rd_rb = int(sum(m['n_rollbacks'] for m in repop_group_metas))
+            rd_tr = rd_dc + rd_rb
+            cum_repop_donor_copies += rd_dc
+            cum_repop_rollbacks += rd_rb
+            cum_repop_triggers += rd_tr
+            obs_diffs = [m['post_clone_obs_mean_diff_px'] for m in repop_group_metas if m['post_clone_obs_mean_diff_px'] is not None]
+            repop_round_summary = {
+                'repop_n_triggers': rd_tr,
+                'repop_n_donor_copies': rd_dc,
+                'repop_n_rollbacks': rd_rb,
+                'cum_repop_triggers': cum_repop_triggers,
+                'cum_repop_donor_copies': cum_repop_donor_copies,
+                'cum_repop_rollbacks': cum_repop_rollbacks,
+                'repop_unique_lineages_mean': float(np.mean([m['unique_lineages'] for m in repop_group_metas])),
+                'repop_unique_lineages_per_group': [int(m['unique_lineages']) for m in repop_group_metas],
+                'repop_distinct_donors_mean': float(np.mean([m['n_distinct_donors_used'] for m in repop_group_metas])),
+                'repop_post_clone_obs_verified': int(sum(m['post_clone_obs_verified'] for m in repop_group_metas)),
+                'repop_post_clone_obs_mean_diff_px': float(np.mean(obs_diffs)) if obs_diffs else None,
+                'repop_group_events': [m['event_log'] for m in repop_group_metas],
+            }
+
         rec = {
             'round': r, 'mode': args.mode, 'temporal_strategy': args.temporal_strategy, 'opd_loss': args.opd_loss,
             'agg_mode': args.agg_mode, 'grad_balance': args.grad_balance,
@@ -3046,6 +3191,7 @@ def main():
             'cum_teacher_saving_pct': 100.0 * (1.0 - cum_teacher_chunks / max(cum_total_chunks, 1)),
             'cum_train_opd_frac': cum_train_opd_chunks / max(cum_total_chunks, 1),
             'cum_teacher_gpu_sec': cum_teacher_gpu_sec,
+            **repop_round_summary,
             **bstats, **ustats,
         }
         with metrics_path.open('a') as f:
@@ -3071,8 +3217,22 @@ def main():
                 )
         rtr_extra = ''
         rd = bstats.get('router_diag') or {}
+        rp_pd = bstats.get('repop_predictor_diag') or {}
         grs = bstats.get('grad_rank_stats') or {}
-        if args.mode in ('v_srpo', 'v_srpo_nogrpo', 'v_fl_nogrpo') and rd:
+        if is_repop_family and repop_round_summary:
+            on_sp = rp_pd.get('online_ht_spearman')
+            oof_sp = rp_pd.get('oof_spearman')
+            rtr_extra = (
+                f' repop[steps={cum_env_steps} trig={repop_round_summary["repop_n_triggers"]}'
+                f'(dc={repop_round_summary["repop_n_donor_copies"]},rb={repop_round_summary["repop_n_rollbacks"]})'
+                f' lin={repop_round_summary["repop_unique_lineages_mean"]:.2f}'
+                f' spH={"null" if on_sp is None else f"{on_sp:.3f}"}'
+                f' oof={"null" if oof_sp is None else f"{oof_sp:.3f}"}'
+                f' a={rp_pd.get("best_alpha", "-")}'
+                f' cal=({rp_pd.get("cal_a", 1.0):.2f},{rp_pd.get("cal_b", 0.0):.2f})'
+                f' fit={bstats.get("router_fit_sec", 0.0):.2f}s]'
+            )
+        elif args.mode in ('v_srpo', 'v_srpo_nogrpo', 'v_fl_nogrpo') and rd:
             sp_v = rd.get('probe_spearman_v')
             sp_h = rd.get('probe_spearman_ht')
             cap = rd.get('probe_topB_capture_pct')
@@ -3106,17 +3266,26 @@ def main():
             flush=True,
         )
 
-        if (r % args.eval_every == 0) or (r == args.rounds):
+        hit_step_budget = (args.target_env_steps > 0) and (cum_env_steps >= args.target_env_steps)
+        if (r % args.eval_every == 0) or (r == args.rounds) or hit_step_budget:
             evs = log_eval(r, 'val', eval_inits)
+            last_eval_round = r
             for et, ev in evs.items():
                 val_sr_hist[et].append(ev['sr'])
             student.model.save_pretrained(out_dir / 'ckpt_latest')
             if router is not None:
                 router.save(out_dir / 'router_latest.npz')
+            if repop_predictor is not None:
+                repop_predictor.save(out_dir / 'repop_predictor_latest.npz')
         if r in milestone_rounds:
             student.model.save_pretrained(out_dir / f'ckpt_r{r:02d}')
             if router is not None:
                 router.save(out_dir / f'router_r{r:02d}.npz')
+            if repop_predictor is not None:
+                repop_predictor.save(out_dir / f'repop_predictor_r{r:02d}.npz')
+        if hit_step_budget:
+            print(f'[STOP_TARGET_ENV_STEPS] Reached cum_env_steps={cum_env_steps} >= target={args.target_env_steps} at R{r:02d}', flush=True)
+            break
 
     if test_inits:
         log_eval(args.rounds, 'test_final', test_inits)
