@@ -102,7 +102,7 @@ def extract_student_features_from_imgs(
         for s in range(0, N, batch_size):
             e = min(s + batch_size, N)
             logits, h_mean = student.forward_chunk_logits(
-                imgs[s:e], p_cpu, fixed_batch_size=batch_size, return_action_hidden=True
+                imgs[s:e], p_cpu, fixed_batch_size=batch_size, return_hidden=True
             )
             lp = (logits.float() / float(temp)).log_softmax(dim=-1)
             p = lp.exp()

@@ -1384,6 +1384,74 @@ def _count_strata(trajs: list[Trajectory], masks: list[np.ndarray]) -> dict[str,
     return strata
 
 
+def _gini_np(x: np.ndarray) -> float:
+    x = np.asarray(x, dtype=np.float64)
+    if x.size == 0:
+        return 0.0
+    s = float(x.sum())
+    if s <= 1e-12:
+        return 0.0
+    xs = np.sort(x)
+    n = xs.size
+    idx = np.arange(1, n + 1, dtype=np.float64)
+    return float((2.0 * np.sum(idx * xs) / (n * s)) - (n + 1.0) / n)
+
+
+def _compute_coverage_stats(trajs: list[Trajectory], masks: list[np.ndarray]) -> dict:
+    """Read-only coverage, temporal redundancy, and hidden-space coverage telemetry (zero RNG/model side effects)."""
+    q_counts = [int(m.sum()) for m in masks]
+    t_lens = [len(tr.imgs) for tr in trajs]
+    t_rews = [int(tr.reward >= 0.5) for tr in trajs]
+    q_rates = [q / max(l, 1) for q, l in zip(q_counts, t_lens)]
+    gaps, norm_gaps, run_lens = [], [], []
+    for tr, msk in zip(trajs, masks):
+        idxs = np.flatnonzero(msk)
+        M = len(tr.imgs)
+        if idxs.size >= 2:
+            d = np.diff(idxs)
+            gaps.extend(d.tolist())
+            norm_gaps.extend((d / float(max(M - 1, 1))).tolist())
+        if idxs.size >= 1:
+            run = 1
+            for a, b in zip(idxs[:-1], idxs[1:]):
+                if b == a + 1:
+                    run += 1
+                else:
+                    run_lens.append(run)
+                    run = 1
+            run_lens.append(run)
+
+    out = {
+        'per_traj_q_counts': q_counts,
+        'per_traj_len': t_lens,
+        'per_traj_reward': t_rews,
+        'traj_any_query_frac': float(np.mean([c > 0 for c in q_counts])) if q_counts else 0.0,
+        'traj_q_gini': _gini_np(np.asarray(q_counts, dtype=np.float64)),
+        'traj_q_rate_gini': _gini_np(np.asarray(q_rates, dtype=np.float64)),
+        'mean_temporal_gap': float(np.mean(gaps)) if gaps else None,
+        'mean_norm_temporal_gap': float(np.mean(norm_gaps)) if norm_gaps else None,
+        'mean_contiguous_run_len': float(np.mean(run_lens)) if run_lens else None,
+        'max_contiguous_run_len': int(max(run_lens)) if run_lens else 0,
+        'n_contiguous_runs': int(len(run_lens)),
+        'hidden_fl_cov_cos': None,
+        'hidden_sel_nn_cos': None,
+    }
+    # Optional hidden-space facility-location coverage & nearest-neighbor redundancy (when stu_hidden is collected)
+    if trajs and trajs[0].stu_hidden is not None:
+        H_all = np.concatenate([tr.stu_hidden for tr in trajs], axis=0).astype(np.float32, copy=False)
+        flat_msk = np.concatenate([msk.astype(bool) for msk in masks], axis=0)
+        if flat_msk.sum() >= 2 and H_all.shape[0] == flat_msk.shape[0]:
+            norms = np.linalg.norm(H_all, axis=1, keepdims=True)
+            Hn = H_all / np.maximum(norms, 1e-8)
+            Hs = Hn[flat_msk]
+            sim = Hn @ Hs.T  # (N_all, N_sel)
+            out['hidden_fl_cov_cos'] = float(sim.max(axis=1).mean())
+            sim_ss = sim[flat_msk]
+            np.fill_diagonal(sim_ss, -2.0)
+            out['hidden_sel_nn_cos'] = float(sim_ss.max(axis=1).mean())
+    return out
+
+
 def build_training_batch(
     trajs: list[Trajectory],
     mode: str,
@@ -1799,6 +1867,7 @@ def build_training_batch(
         'all_strata': _count_strata(trajs, [np.ones(len(tr.imgs), dtype=bool) for tr in trajs]),
         'q_strata': q_strata,
         'train_strata': train_strata,
+        'coverage_stats': _compute_coverage_stats(trajs, train_opd_masks),
         'student_ent_mean': float(np.mean([tr.student_ent.mean() for tr in trajs])),
         **opd_stats,
     }
