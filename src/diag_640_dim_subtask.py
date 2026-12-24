@@ -339,6 +339,14 @@ def eval_subtasks_closed_loop(
             prev_grip_cmd = [-1.0] * B
             grip_switches = [[] for _ in range(B)]
             final_goal_preds = [{} for _ in range(B)]
+            first_goal_step = [{} for _ in range(B)]
+            goal_order = [[] for _ in range(B)]
+            goal_specs = []
+            try:
+                e0 = envs[0].env
+                goal_specs = [(pred, "_".join(str(x) for x in pred)) for pred in getattr(e0, "parsed_problem", {}).get("goal_state", [])]
+            except Exception:
+                goal_specs = []
             try:
                 while any(not d for d in done):
                     active = [i for i, d in enumerate(done) if not d]
@@ -362,6 +370,15 @@ def eval_subtasks_closed_loop(
                             if (grip_cmd > 0.0) != (prev_grip_cmd[i] > 0.0):
                                 grip_switches[i].append([s_now, 1 if grip_cmd > 0.0 else -1])
                                 prev_grip_cmd[i] = grip_cmd
+                            if goal_specs:
+                                try:
+                                    ei = envs[i].env
+                                    for pred, pname in goal_specs:
+                                        if pname not in first_goal_step[i] and bool(ei._eval_predicate(pred)):
+                                            first_goal_step[i][pname] = s_now
+                                            goal_order[i].append(pname)
+                                except Exception:
+                                    pass
                             if envs[i].check_success():
                                 succ_step[i] = s_now
                                 done[i] = True
@@ -373,9 +390,7 @@ def eval_subtasks_closed_loop(
                 for i in range(B):
                     try:
                         e = envs[i].env
-                        gs = getattr(e, "parsed_problem", {}).get("goal_state", [])
-                        for pred in gs:
-                            pname = "_".join(str(x) for x in pred)
+                        for pred, pname in goal_specs:
                             final_goal_preds[i][pname] = bool(e._eval_predicate(pred))
                     except Exception:
                         pass
@@ -388,13 +403,20 @@ def eval_subtasks_closed_loop(
                 n_gp_true = sum(1 for v in final_goal_preds[i].values() if v)
                 n_gp_tot = len(final_goal_preds[i])
                 fmode = "SUCCESS" if ok else (f"PARTIAL_{n_gp_true}of{n_gp_tot}" if n_gp_true > 0 else "FAIL_0_GOALS")
+                ever_gp = {pname: (pname in first_goal_step[i]) for _, pname in goal_specs}
+                broke_gp = {pname: (ever_gp[pname] and (not final_goal_preds[i].get(pname, False))) for _, pname in goal_specs}
                 episodes.append({
                     "task_id": int(task_id), "rep": int(rep), "init_id": int(iid),
                     "eval_seed": int(seed), "temperature": float(temp),
                     "steps": int(steps[i]), "full_success": bool(ok),
                     "succ_step": succ_step[i], "first_close_cmd_step": first_close_cmd_step[i],
                     "n_grip_switches": len(grip_switches[i]), "grip_switches": grip_switches[i][:12],
-                    "final_goal_preds": final_goal_preds[i], "failure_mode": fmode,
+                    "final_goal_preds": final_goal_preds[i],
+                    "ever_goal_preds": ever_gp,
+                    "first_goal_step": first_goal_step[i],
+                    "broke_goal_preds": broke_gp,
+                    "goal_order": goal_order[i],
+                    "failure_mode": fmode,
                 })
 
         n = len(episodes)
