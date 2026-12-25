@@ -1,0 +1,1465 @@
+{
+  "protocol": "RePop-OPD unified val [30..39] x 20 shared seeds = 200 episodes at T=1.6 on Task 6; test [40..49] strictly untouched",
+  "task_id": 6,
+  "temp": 1.6,
+  "reps": 20,
+  "base_seed": 77777,
+  "models": {
+    "T6_s42_repop": {
+      "kind": "lora",
+      "path": "v2/runs/repop_main_s42/T6_s42_repop/ckpt_latest",
+      "summary": {
+        "task_id": 6,
+        "n_episodes": 200,
+        "n_success": 24,
+        "full_success_pct": 12.0,
+        "mean_steps": 505.3,
+        "per_init_sr_pct": {
+          "30": 5.0,
+          "31": 5.0,
+          "32": 0.0,
+          "33": 0.0,
+          "34": 10.0,
+          "35": 0.0,
+          "36": 55.0,
+          "37": 45.0,
+          "38": 0.0,
+          "39": 0.0
+        },
+        "greedy": {
+          "ok": 0,
+          "n": 10,
+          "sr_pct": 0.0,
+          "per_init": {
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0
+          },
+          "per_init_steps": {
+            "30": 520,
+            "31": 520,
+            "32": 520,
+            "33": 520,
+            "34": 520,
+            "35": 520,
+            "36": 520,
+            "37": 520,
+            "38": 520,
+            "39": 520
+          },
+          "wall_sec": 115.8
+        },
+        "wall_sec": 2312.2
+      },
+      "episodes": [
+        {
+          "rep": 0,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 36,
+          "steps": 438,
+          "full_success": true,
+          "succ_step": 438
+        },
+        {
+          "rep": 0,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 0,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 37,
+          "steps": 496,
+          "full_success": true,
+          "succ_step": 496
+        },
+        {
+          "rep": 1,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 1,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 37,
+          "steps": 494,
+          "full_success": true,
+          "succ_step": 494
+        },
+        {
+          "rep": 2,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 2,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 3,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 37,
+          "steps": 433,
+          "full_success": true,
+          "succ_step": 433
+        },
+        {
+          "rep": 4,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 4,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 31,
+          "steps": 510,
+          "full_success": true,
+          "succ_step": 510
+        },
+        {
+          "rep": 5,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 36,
+          "steps": 303,
+          "full_success": true,
+          "succ_step": 303
+        },
+        {
+          "rep": 5,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 5,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 6,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 34,
+          "steps": 391,
+          "full_success": true,
+          "succ_step": 391
+        },
+        {
+          "rep": 7,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 36,
+          "steps": 340,
+          "full_success": true,
+          "succ_step": 340
+        },
+        {
+          "rep": 7,
+          "init_id": 37,
+          "steps": 394,
+          "full_success": true,
+          "succ_step": 394
+        },
+        {
+          "rep": 7,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 7,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 36,
+          "steps": 351,
+          "full_success": true,
+          "succ_step": 351
+        },
+        {
+          "rep": 8,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 8,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 36,
+          "steps": 346,
+          "full_success": true,
+          "succ_step": 346
+        },
+        {
+          "rep": 9,
+          "init_id": 37,
+          "steps": 300,
+          "full_success": true,
+          "succ_step": 300
+        },
+        {
+          "rep": 9,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 9,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 36,
+          "steps": 474,
+          "full_success": true,
+          "succ_step": 474
+        },
+        {
+          "rep": 10,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 10,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 36,
+          "steps": 395,
+          "full_success": true,
+          "succ_step": 395
+        },
+        {
+          "rep": 11,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 11,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 37,
+          "steps": 406,
+          "full_success": true,
+          "succ_step": 406
+        },
+        {
+          "rep": 12,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 12,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 30,
+          "steps": 514,
+          "full_success": true,
+          "succ_step": 514
+        },
+        {
+          "rep": 13,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 13,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 36,
+          "steps": 319,
+          "full_success": true,
+          "succ_step": 319
+        },
+        {
+          "rep": 14,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 14,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 15,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 34,
+          "steps": 290,
+          "full_success": true,
+          "succ_step": 290
+        },
+        {
+          "rep": 16,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 36,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 37,
+          "steps": 452,
+          "full_success": true,
+          "succ_step": 452
+        },
+        {
+          "rep": 16,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 16,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 36,
+          "steps": 303,
+          "full_success": true,
+          "succ_step": 303
+        },
+        {
+          "rep": 17,
+          "init_id": 37,
+          "steps": 381,
+          "full_success": true,
+          "succ_step": 381
+        },
+        {
+          "rep": 17,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 17,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 36,
+          "steps": 389,
+          "full_success": true,
+          "succ_step": 389
+        },
+        {
+          "rep": 18,
+          "init_id": 37,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 18,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 30,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 31,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 32,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 33,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 34,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 35,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 36,
+          "steps": 385,
+          "full_success": true,
+          "succ_step": 385
+        },
+        {
+          "rep": 19,
+          "init_id": 37,
+          "steps": 440,
+          "full_success": true,
+          "succ_step": 440
+        },
+        {
+          "rep": 19,
+          "init_id": 38,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        },
+        {
+          "rep": 19,
+          "init_id": 39,
+          "steps": 520,
+          "full_success": false,
+          "succ_step": null
+        }
+      ]
+    }
+  }
+}
