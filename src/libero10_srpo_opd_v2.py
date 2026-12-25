@@ -1540,6 +1540,7 @@ def rollout_group(
     rng: np.random.Generator,
     rollout_sub_batch: int = 4,
     cache_router_data: bool = False,
+    max_steps: int = MAX_STEPS,
 ) -> list[Trajectory]:
     instruction, envs, obs_list = make_libero10_envs(task_id, [init_id] * group_size)
     prompt_ids_cpu = student.encode_prompt_cpu(instruction)
@@ -1580,7 +1581,7 @@ def rollout_group(
 
                 executed_k = 0
                 for k in range(NUM_CHUNKS):
-                    if done[i] or steps[i] >= MAX_STEPS:
+                    if done[i] or steps[i] >= max_steps:
                         done[i] = True
                         break
                     obs_list[i], _, env_done, _ = envs[i].step(act_seq[k].tolist())
@@ -1590,10 +1591,10 @@ def rollout_group(
                         succ[i] = True
                         done[i] = True
                         break
-                    elif env_done or steps[i] >= MAX_STEPS:
+                    elif env_done or steps[i] >= max_steps:
                         done[i] = True
                         break
-                if steps[i] >= MAX_STEPS:
+                if steps[i] >= max_steps:
                     done[i] = True
 
                 vm = np.zeros((NUM_CHUNKS, ACTION_DIM), dtype=bool)
@@ -2278,6 +2279,7 @@ def build_training_batch(
         'n_fail': int(sum(tr.reward < 0.5 for tr in trajs)),
         'rollout_sr': float(np.mean([tr.reward for tr in trajs])),
         'env_steps': int(sum(tr.env_steps for tr in trajs)),
+        'max_traj_env_steps': int(max(tr.env_steps for tr in trajs)) if trajs else 0,
         'total_chunks': total_chunks,
         'succ_chunks': total_succ_chunks,
         'fail_chunks': total_fail_chunks,
@@ -2882,6 +2884,7 @@ def main():
     ap.add_argument('--router-warmup-rounds', type=int, default=2, help='Initial random warmup rounds (at exact budget B) before active routing')
     ap.add_argument('--router-explore-frac', type=float, default=0.15, help='Explore-first uniform random fraction of round query budget K')
     ap.add_argument('--router-device', default='auto', choices=['auto', 'cuda', 'cpu'], help='Solve backend for DualHeadRidgeRouter (auto=CUDA fp64 with CPU fallback)')
+    ap.add_argument('--train-max-steps', type=int, default=MAX_STEPS, help='Per-trajectory step horizon during training rollout ONLY (e.g. 256 for Prefix-256); eval always uses full 520 steps')
     ap.add_argument('--target-env-steps', type=int, default=0, help='Optional cumulative executed env-step budget (stops after finishing the round reaching this budget; --rounds acts as cap)')
     ap.add_argument('--repop-warmup-rounds', type=int, default=2, help='RePop initial data-collection rounds with 0 triggers')
     ap.add_argument('--repop-eta-h', type=float, default=0.92, help='RePop entropy predictor round recency decay')
@@ -3108,6 +3111,7 @@ def main():
                 trajs.extend(rollout_group(
                     student, tid, iid, g_idx, args.group_size, args.train_temp, rng,
                     rollout_sub_batch=args.rollout_sub_batch, cache_router_data=need_router_cache,
+                    max_steps=args.train_max_steps,
                 ))
         rollout_sec = time.monotonic() - t_roll0
 
