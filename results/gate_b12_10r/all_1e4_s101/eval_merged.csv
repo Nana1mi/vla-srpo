@@ -1,0 +1,5 @@
+round,split,cum_trajs,cum_env_steps,cum_opt_steps,cum_teacher_chunks,cum_total_chunks,cum_teacher_gpu_sec,cum_e2e_wall_sec,temp,ok,n,sr,val_stu_tea_rkl,val_stu_tea_fkl,val_argmax_match,val_stu_ent,wall_sec
+0,val,0,0,0,0,0,0.0,0.0,0.0,15,100,0.1500,3.4874,8.0650,0.4876,0.6085,1122.5
+0,val,0,0,0,0,0,0.0,0.0,1.6,14,100,0.1400,3.4874,8.0650,0.4876,0.6085,1116.0
+10,val,800,379643,40,47515,47515,1956.1,19404.8,0.0,28,100,0.2800,0.8939,1.0305,0.5957,2.5734,1081.6
+10,val,800,379643,40,47515,47515,1956.1,19404.8,1.6,27,100,0.2700,0.8939,1.0305,0.5957,2.5734,1078.4

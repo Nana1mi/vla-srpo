@@ -1,0 +1,7 @@
+{
+  "sr_gate_5e5_s42": 0.29,
+  "sr_gate_1e4_s42": null,
+  "selected_lr": "5e-5",
+  "selected_tag": "5e5",
+  "reason": "gate_1e4_incomplete_fallback"
+}
