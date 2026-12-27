@@ -1,0 +1,120 @@
+{
+  "gate_vs_all": {
+    "0.0": {
+      "a": 29,
+      "b": 23,
+      "delta_pp": 6,
+      "a_only": 14,
+      "b_only": 8,
+      "mcnemar_p": 0.2863
+    },
+    "1.6": {
+      "a": 29,
+      "b": 20,
+      "delta_pp": 9,
+      "a_only": 14,
+      "b_only": 5,
+      "mcnemar_p": 0.0636
+    },
+    "combined_n200": {
+      "a": 58,
+      "b": 43,
+      "delta_pp": 7.5,
+      "a_only": 28,
+      "b_only": 13,
+      "mcnemar_p": 0.0275
+    }
+  },
+  "gate_vs_r0": {
+    "0.0": {
+      "a": 29,
+      "b": 15,
+      "delta_pp": 14,
+      "a_only": 19,
+      "b_only": 5,
+      "mcnemar_p": 0.0066
+    },
+    "1.6": {
+      "a": 29,
+      "b": 14,
+      "delta_pp": 15,
+      "a_only": 19,
+      "b_only": 4,
+      "mcnemar_p": 0.0026
+    },
+    "combined_n200": {
+      "a": 58,
+      "b": 29,
+      "delta_pp": 14.5,
+      "a_only": 38,
+      "b_only": 9,
+      "mcnemar_p": 0.0
+    }
+  },
+  "all_vs_r0": {
+    "0.0": {
+      "a": 23,
+      "b": 15,
+      "delta_pp": 8,
+      "a_only": 14,
+      "b_only": 6,
+      "mcnemar_p": 0.1153
+    },
+    "1.6": {
+      "a": 20,
+      "b": 14,
+      "delta_pp": 6,
+      "a_only": 12,
+      "b_only": 6,
+      "mcnemar_p": 0.2379
+    },
+    "combined_n200": {
+      "a": 43,
+      "b": 29,
+      "delta_pp": 7.0,
+      "a_only": 26,
+      "b_only": 12,
+      "mcnemar_p": 0.0336
+    }
+  },
+  "gate_vs_step2_1e4": {
+    "0.0": {
+      "a": 29,
+      "b": 27,
+      "delta_pp": 2,
+      "a_only": 14,
+      "b_only": 12,
+      "mcnemar_p": 0.845
+    },
+    "1.6": {
+      "a": 29,
+      "b": 31,
+      "delta_pp": -2,
+      "a_only": 9,
+      "b_only": 11,
+      "mcnemar_p": 0.8238
+    },
+    "combined_n200": {
+      "a": 58,
+      "b": 58,
+      "delta_pp": 0.0,
+      "a_only": 23,
+      "b_only": 23,
+      "mcnemar_p": 1.0
+    }
+  },
+  "all_5e5_s42_roll": {
+    "r1_5": 70,
+    "r6_10": 55,
+    "r8_10": 48,
+    "sel_pct_mean": 100.0,
+    "train_wall_h": 5.29
+  },
+  "gate_5e5_s42_roll": {
+    "r1_5": 76,
+    "r6_10": 98,
+    "r8_10": 77,
+    "sel_pct_mean": 47.41,
+    "train_wall_h": 3.99
+  }
+}
