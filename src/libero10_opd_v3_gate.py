@@ -1416,6 +1416,13 @@ def main():
     ap.add_argument("--eval-temps", default="0.0,1.6")
     ap.add_argument("--eval-every", type=int, default=10)
     ap.add_argument("--save-milestone-rounds", default="10,20,30,40,50,60")
+    ap.add_argument("--save-optimizer", action="store_true", help="Save optimizer.pt alongside LoRA checkpoints")
+    ap.add_argument("--start-round", type=int, default=1, help="1-indexed start round for resuming (schedule stays aligned to --seed)")
+    ap.add_argument("--init-cum-trajs", type=int, default=0)
+    ap.add_argument("--init-cum-env-steps", type=int, default=0)
+    ap.add_argument("--init-cum-opt-steps", type=int, default=0)
+    ap.add_argument("--init-cum-teacher-chunks", type=int, default=0)
+    ap.add_argument("--init-cum-total-chunks", type=int, default=0)
     ap.add_argument("--diag-val-kl", action="store_true")
     ap.add_argument("--diag-val-inits", default="30,31,32", help="Multi-init val states for fixed-state RKL curve")
     ap.add_argument("--lora-rank", type=int, default=32)
@@ -1463,8 +1470,14 @@ def main():
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    cfg_dump = {**vars(args), "pipeline_preset": PIPELINE_PRESETS[args.pipeline]}
+    cfg_dump = {
+        **vars(args),
+        "optimizer_reset": bool(args.start_round > 1),
+        "pipeline_preset": PIPELINE_PRESETS[args.pipeline],
+    }
     (out_dir / "config.json").write_text(json.dumps(cfg_dump, indent=2))
+    if args.start_round > 1:
+        print(f"[RESUME] start_round={args.start_round} total_rounds={args.rounds} lora_init={args.lora_init} optimizer_reset=True", flush=True)
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -1543,7 +1556,11 @@ def main():
             "val_stu_tea_rkl", "val_stu_tea_fkl", "val_argmax_match", "val_stu_ent", "wall_sec",
         ])
 
-    cum_trajs = cum_env_steps = cum_opt_steps = cum_teacher_chunks = cum_total_chunks = 0
+    cum_trajs = int(args.init_cum_trajs)
+    cum_env_steps = int(args.init_cum_env_steps)
+    cum_opt_steps = int(args.init_cum_opt_steps)
+    cum_teacher_chunks = int(args.init_cum_teacher_chunks)
+    cum_total_chunks = int(args.init_cum_total_chunks)
     cum_teacher_gpu_sec = cum_e2e_wall_sec = 0.0
     consec_zero_roll = 0
 
@@ -1611,7 +1628,7 @@ def main():
     if not args.skip_r0_eval:
         run_and_log_eval(0, "val", eval_inits)
 
-    for r in range(1, args.rounds + 1):
+    for r in range(args.start_round, args.rounds + 1):
         t_r0 = time.monotonic()
         student.to_gpu()
         student.model.eval()
@@ -1724,8 +1741,13 @@ def main():
             evs = run_and_log_eval(r, "val", eval_inits)
             if not args.no_save_latest:
                 student.model.save_pretrained(out_dir / "ckpt_latest")
+                if args.save_optimizer:
+                    torch.save(optimizer.state_dict(), out_dir / "ckpt_latest" / "optimizer.pt")
         if r in milestone_rounds:
-            student.model.save_pretrained(out_dir / f"ckpt_r{r:02d}")
+            ck_dir = out_dir / f"ckpt_r{r:02d}"
+            student.model.save_pretrained(ck_dir)
+            if args.save_optimizer:
+                torch.save(optimizer.state_dict(), ck_dir / "optimizer.pt")
 
     (out_dir / "done_budget.json").write_text(
         json.dumps({
