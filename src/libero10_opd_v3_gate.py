@@ -943,7 +943,7 @@ def build_training_batch(
                     if opd_clip > 0.0
                     else raw_diff.astype(np.float32)
                 )
-                tea_ent_chunk_map[(ti, m)] = float(t_ents[k_idx][vm].mean()) if vm.any() else float(t_ents[k_idx].mean())
+                tea_ent_chunk_map[(ti, m)] = float(t_ents[k_idx])
                 if need_full_dist:
                     tea_lp_all_map[(ti, m)] = t_all[k_idx]
                     # Also exact chunk RKL estimate using student old logits? Wait: use sampled -raw_diff fallback here
