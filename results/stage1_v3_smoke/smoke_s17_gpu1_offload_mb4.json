@@ -1,0 +1,73 @@
+{
+  "torch": "2.10.0+cu128",
+  "transformers": "4.40.1",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_total_gb": 47.37,
+  "pipeline": "simplevla_native",
+  "allow_offload": true,
+  "checks": {
+    "test_guard_40_49": {
+      "passed": true
+    },
+    "teacher_vs_eval_parity": {
+      "passed": true,
+      "max_pix_ae": 0.0,
+      "max_logit_ae": 0.0,
+      "max_action_ae": 0.0
+    },
+    "mixed_10task_padding_parity": {
+      "passed": true,
+      "prompt_lens": [
+        29,
+        30,
+        28,
+        31,
+        36,
+        31,
+        38,
+        30,
+        25,
+        30
+      ],
+      "T1p6_kl": 0.000844,
+      "argmax_match": 1.0,
+      "logit_mae": 0.1764,
+      "ent_ref": 0.0955,
+      "ent_mixed": 0.0962
+    },
+    "offload_roundtrip_drift": {
+      "passed": true,
+      "max_logit_ae": 0.0,
+      "T1p6_kl": 0.0
+    },
+    "student_mixed_10task_padding": {
+      "passed": true,
+      "T1p6_kl": 0.002063,
+      "argmax_match": 0.9839
+    },
+    "e2e_10task_smoke": {
+      "passed": true,
+      "rollout_sec": 53.3,
+      "n_trajs": 20,
+      "n_tasks_covered": 10,
+      "opd_reverse_kl_est": 3.7395,
+      "teacher_ent_mean": 0.1179,
+      "student_ent_mean": 0.3217,
+      "sampled_rkl": {
+        "st0": 0.0,
+        "grad_norm": 47.75,
+        "approx_kl": 0.001578,
+        "peak_vram_gb": 36.66
+      },
+      "exact_rkl": {
+        "st0": 0.0,
+        "grad_norm": 18.3438,
+        "approx_kl": 0.001377,
+        "peak_vram_gb": 36.66
+      },
+      "sampled_vs_exact_update_cosine": 0.3373
+    }
+  },
+  "student_lora_modules": 439,
+  "student_trainable_params": 110828288
+}

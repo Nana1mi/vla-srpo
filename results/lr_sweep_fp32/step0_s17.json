@@ -1,0 +1,69 @@
+{
+  "gates": {
+    "formula_parity": {
+      "exact_loss_err": 0.0,
+      "exact_grad_err": 4.3655745685100555e-11,
+      "samp_loss_err": 0.0,
+      "samp_grad_err": 0.0,
+      "PASS": true
+    },
+    "r0_val240_parity": {
+      "actual": {
+        "val_stu_tea_rkl": 3.487371060748895,
+        "val_stu_tea_fkl": 8.064976735164722,
+        "val_argmax_match": 0.48764883348097404,
+        "val_stu_ent": 0.6085084876511246
+      },
+      "expected": {
+        "val_stu_tea_rkl": 3.4874,
+        "val_stu_tea_fkl": 8.065,
+        "val_argmax_match": 0.4876,
+        "val_stu_ent": 0.6085
+      },
+      "diffs": {
+        "rkl": 2.8939251105253305e-05,
+        "fkl": 2.32648352778142e-05,
+        "am": 4.883348097406426e-05,
+        "ent": 8.487651124600148e-06
+      },
+      "PASS": true
+    },
+    "fp32_dtypes_and_loraA_update": {
+      "trainable_dtypes": [
+        "torch.float32"
+      ],
+      "frozen_base_dtypes": [
+        "torch.bfloat16"
+      ],
+      "grad_dtypes": [
+        "torch.float32"
+      ],
+      "adamw_state_dtypes": [
+        "torch.float32"
+      ],
+      "step1_loss": 4.14608097076416,
+      "step2_loss": 4.1107683181762695,
+      "step1_raw_gn": 21.178037643432617,
+      "step2_raw_gn": 21.638385772705078,
+      "step1_loraB_active_mods": 426,
+      "step1_loraB_nz_pct": 95.69,
+      "step2_loraA_nz_grad_mods": 426,
+      "step2_loraA_nz_grad_elems": 47888633,
+      "step2_loraA_changed_when_nz_grad_elems": 47848794,
+      "step2_loraA_changed_pct": 99.9168,
+      "peak_vram_gb": 18.99,
+      "PASS": true
+    },
+    "v3_bf16_vs_fp32_parity": {
+      "loss_fp32": 4.14608097076416,
+      "loss_bf16": 4.14608097076416,
+      "loss_abs_diff": 0.0,
+      "step1_loraB_grad_cosine": 0.9999964134829723,
+      "step1_loraB_grad_norm_fp32": 0.9999999971212219,
+      "step1_loraB_grad_norm_bf16": 21.179179860008638,
+      "PASS": true
+    }
+  },
+  "ALL_PASS": true,
+  "wall_sec": 729.7
+}

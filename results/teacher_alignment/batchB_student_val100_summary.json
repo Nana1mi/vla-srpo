@@ -1,0 +1,3836 @@
+[
+  {
+    "run_name": "VAL_student_simplevla_T0p0",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "VAL_student_simplevla_T0p0",
+      "preproc": "simplevla_jpeg_crop09",
+      "attn": "bidi",
+      "padding": "none",
+      "stop_token": "keep",
+      "prompt_space": "nospace",
+      "wait_steps": 10,
+      "dummy_gripper": -1.0,
+      "max_steps": 512,
+      "temp": 0.0,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "total_ok": 11,
+    "total_n": 100,
+    "overall_sr": 0.11,
+    "macro_sr": 0.10999999999999999,
+    "wall_sec": 1448.6,
+    "per_task": {
+      "T0": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 458.7,
+        "mean_succ_steps": 245.5,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 251,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 240,
+            "reason": "success"
+          }
+        }
+      },
+      "T2": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 431.6,
+        "mean_succ_steps": 244.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 189,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 357,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 186,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T3": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 463.0,
+        "mean_succ_steps": 267.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 285,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 249,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 486.3,
+        "mean_succ_steps": 255.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 255,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 495.7,
+        "mean_succ_steps": 349.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 349,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 485.6,
+        "mean_succ_steps": 380.0,
+        "by_init": {
+          "30": {
+            "ok": 1,
+            "steps": 402,
+            "reason": "success"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 358,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "VAL_student_simplevla_T1p0",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "VAL_student_simplevla_T1p0",
+      "preproc": "simplevla_jpeg_crop09",
+      "attn": "bidi",
+      "padding": "none",
+      "stop_token": "keep",
+      "prompt_space": "nospace",
+      "wait_steps": 10,
+      "dummy_gripper": -1.0,
+      "max_steps": 512,
+      "temp": 1.0,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "total_ok": 17,
+    "total_n": 100,
+    "overall_sr": 0.17,
+    "macro_sr": 0.16999999999999998,
+    "wall_sec": 1412.9,
+    "per_task": {
+      "T0": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 493.0,
+        "mean_succ_steps": 322.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 322,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 488.4,
+        "mean_succ_steps": 276.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 276,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 4,
+        "n": 10,
+        "sr": 0.4,
+        "mean_steps": 399.1,
+        "mean_succ_steps": 229.75,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 233,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 218,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 1,
+            "steps": 273,
+            "reason": "success"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 195,
+            "reason": "success"
+          }
+        }
+      },
+      "T3": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 470.8,
+        "mean_succ_steps": 374.6666666666667,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 1,
+            "steps": 427,
+            "reason": "success"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 435,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 262,
+            "reason": "success"
+          }
+        }
+      },
+      "T4": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 492.6,
+        "mean_succ_steps": 318.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 318,
+            "reason": "success"
+          }
+        }
+      },
+      "T5": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 454.8,
+        "mean_succ_steps": 226.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 241,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 1,
+            "steps": 211,
+            "reason": "success"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 507.8,
+        "mean_succ_steps": 470.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 470,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 502.4,
+        "mean_succ_steps": 416.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 416,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 489.1,
+        "mean_succ_steps": 397.5,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 389,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 406,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 497.6,
+        "mean_succ_steps": 368.0,
+        "by_init": {
+          "30": {
+            "ok": 1,
+            "steps": 368,
+            "reason": "success"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "VAL_student_simplevla_T1p6",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "VAL_student_simplevla_T1p6",
+      "preproc": "simplevla_jpeg_crop09",
+      "attn": "bidi",
+      "padding": "none",
+      "stop_token": "keep",
+      "prompt_space": "nospace",
+      "wait_steps": 10,
+      "dummy_gripper": -1.0,
+      "max_steps": 512,
+      "temp": 1.6,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "total_ok": 13,
+    "total_n": 100,
+    "overall_sr": 0.13,
+    "macro_sr": 0.13,
+    "wall_sec": 1422.3,
+    "per_task": {
+      "T0": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 493.4,
+        "mean_succ_steps": 326.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 326,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 458.6,
+        "mean_succ_steps": 245.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 250,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 240,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 429.8,
+        "mean_succ_steps": 238.0,
+        "by_init": {
+          "30": {
+            "ok": 1,
+            "steps": 280,
+            "reason": "success"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 250,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 184,
+            "reason": "success"
+          }
+        }
+      },
+      "T3": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 447.1,
+        "mean_succ_steps": 295.6666666666667,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 216,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 371,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 300,
+            "reason": "success"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 494.0,
+        "mean_succ_steps": 332.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 332,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 499.8,
+        "mean_succ_steps": 390.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 390,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 468.0,
+        "mean_succ_steps": 292.0,
+        "by_init": {
+          "30": {
+            "ok": 1,
+            "steps": 307,
+            "reason": "success"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 277,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "VAL_student_rlinf_T0p0",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "VAL_student_rlinf_T0p0",
+      "preproc": "rlinf_nocrop_bicubic",
+      "attn": "bidi",
+      "padding": "rlinf_left128",
+      "stop_token": "strip",
+      "prompt_space": "space",
+      "wait_steps": 15,
+      "dummy_gripper": 0.0,
+      "max_steps": 512,
+      "temp": 0.0,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "total_ok": 13,
+    "total_n": 100,
+    "overall_sr": 0.13,
+    "macro_sr": 0.13,
+    "wall_sec": 1468.6,
+    "per_task": {
+      "T0": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 4,
+        "n": 10,
+        "sr": 0.4,
+        "mean_steps": 387.6,
+        "mean_succ_steps": 201.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 191,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 239,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 191,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 183,
+            "reason": "success"
+          }
+        }
+      },
+      "T3": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 437.6,
+        "mean_succ_steps": 264.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 322,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 245,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 225,
+            "reason": "success"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 483.7,
+        "mean_succ_steps": 229.0,
+        "by_init": {
+          "30": {
+            "ok": 1,
+            "steps": 229,
+            "reason": "success"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 496.7,
+        "mean_succ_steps": 359.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 359,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 493.8,
+        "mean_succ_steps": 330.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 330,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 485.0,
+        "mean_succ_steps": 377.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 384,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 370,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 488.7,
+        "mean_succ_steps": 279.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 1,
+            "steps": 279,
+            "reason": "success"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "VAL_student_rlinf_T1p0",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "VAL_student_rlinf_T1p0",
+      "preproc": "rlinf_nocrop_bicubic",
+      "attn": "bidi",
+      "padding": "rlinf_left128",
+      "stop_token": "strip",
+      "prompt_space": "space",
+      "wait_steps": 15,
+      "dummy_gripper": 0.0,
+      "max_steps": 512,
+      "temp": 1.0,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "total_ok": 15,
+    "total_n": 100,
+    "overall_sr": 0.15,
+    "macro_sr": 0.15,
+    "wall_sec": 1460.4,
+    "per_task": {
+      "T0": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 488.5,
+        "mean_succ_steps": 394.5,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 277,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 1,
+            "steps": 512,
+            "reason": "success"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 437.2,
+        "mean_succ_steps": 262.6666666666667,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 261,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 237,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 1,
+            "steps": 290,
+            "reason": "success"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 4,
+        "n": 10,
+        "sr": 0.4,
+        "mean_steps": 388.8,
+        "mean_succ_steps": 204.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 184,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 170,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 202,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 1,
+            "steps": 260,
+            "reason": "success"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T3": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 452.1,
+        "mean_succ_steps": 312.3333333333333,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 303,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 409,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 225,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 2,
+        "n": 10,
+        "sr": 0.2,
+        "mean_steps": 467.5,
+        "mean_succ_steps": 289.5,
+        "by_init": {
+          "30": {
+            "ok": 1,
+            "steps": 335,
+            "reason": "success"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 1,
+            "steps": 244,
+            "reason": "success"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 504.7,
+        "mean_succ_steps": 439.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 1,
+            "steps": 439,
+            "reason": "success"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "VAL_student_rlinf_T1p6",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "VAL_student_rlinf_T1p6",
+      "preproc": "rlinf_nocrop_bicubic",
+      "attn": "bidi",
+      "padding": "rlinf_left128",
+      "stop_token": "strip",
+      "prompt_space": "space",
+      "wait_steps": 15,
+      "dummy_gripper": 0.0,
+      "max_steps": 512,
+      "temp": 1.6,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "total_ok": 11,
+    "total_n": 100,
+    "overall_sr": 0.11,
+    "macro_sr": 0.11000000000000001,
+    "wall_sec": 1484.4,
+    "per_task": {
+      "T0": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 4,
+        "n": 10,
+        "sr": 0.4,
+        "mean_steps": 396.1,
+        "mean_succ_steps": 222.25,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 196,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 1,
+            "steps": 208,
+            "reason": "success"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 247,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 1,
+            "steps": 238,
+            "reason": "success"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T3": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 498.6,
+        "mean_succ_steps": 378.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 1,
+            "steps": 378,
+            "reason": "success"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 480.8,
+        "mean_succ_steps": 200.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 200,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 500.8,
+        "mean_succ_steps": 400.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 1,
+            "steps": 400,
+            "reason": "success"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 0,
+        "n": 10,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 3,
+        "n": 10,
+        "sr": 0.3,
+        "mean_steps": 479.2,
+        "mean_succ_steps": 402.6666666666667,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 1,
+            "steps": 379,
+            "reason": "success"
+          },
+          "32": {
+            "ok": 1,
+            "steps": 389,
+            "reason": "success"
+          },
+          "33": {
+            "ok": 1,
+            "steps": 440,
+            "reason": "success"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 1,
+        "n": 10,
+        "sr": 0.1,
+        "mean_steps": 490.6,
+        "mean_succ_steps": 298.0,
+        "by_init": {
+          "30": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "31": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "32": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "33": {
+            "ok": 1,
+            "steps": 298,
+            "reason": "success"
+          },
+          "34": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "35": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "36": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "37": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "38": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "39": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,200 @@
+{
+  "cpu_count": 128,
+  "models": {
+    "Openvla-oft-SFT-libero10-traj1": {
+      "_name_or_path": "/mnt/petrelfs/lihaozhan/Models/openvla-7b-base",
+      "architectures": [
+        "OpenVLAForActionPrediction"
+      ],
+      "model_type": "openvla",
+      "n_action_bins": 256,
+      "image_sizes": [
+        224,
+        224
+      ],
+      "use_fused_vision_backbone": true,
+      "torch_dtype_cfg": "bfloat16",
+      "shard0_dtype": "BF16",
+      "n_shards": 4,
+      "total_size_bytes": 15082474368,
+      "n_weight_keys": 982,
+      "has_value_head": false,
+      "has_action_head": false,
+      "has_proprio_proj": false,
+      "tvf_resize_params": [
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "tvf_crop_params": [
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        },
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "file_sha256_prefix16": {
+        "config.json": "903d317c0b6c66c2",
+        "dataset_statistics.json": "dbe516987e812441",
+        "preprocessor_config.json": "bd024783fb785cbd",
+        "tokenizer_config.json": "f5f1d3ed015ebb71",
+        "model.safetensors.index.json": "ca8b53fed8133ee2",
+        "modeling_prismatic.py": "538c9ab87b470aa0",
+        "processing_prismatic.py": "06563586bbc73d36"
+      },
+      "readme_preview": "---\nlicense: mit\n---\n"
+    },
+    "RLinf-OpenVLAOFT-GRPO-LIBERO-long": {
+      "_name_or_path": "Haozhan72/Openvla-oft-SFT-libero10-traj1",
+      "architectures": [
+        "OpenVLAOFTForRLActionPrediction"
+      ],
+      "model_type": "openvla",
+      "n_action_bins": 256,
+      "image_sizes": [
+        224,
+        224
+      ],
+      "use_fused_vision_backbone": true,
+      "torch_dtype_cfg": "bfloat16",
+      "shard0_dtype": "BF16",
+      "n_shards": 4,
+      "total_size_bytes": 15086803072,
+      "n_weight_keys": 987,
+      "has_value_head": true,
+      "has_action_head": false,
+      "has_proprio_proj": false,
+      "tvf_resize_params": [
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "tvf_crop_params": [
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        },
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "file_sha256_prefix16": {
+        "config.json": "aca070030cd93965",
+        "dataset_statistics.json": "dbe516987e812441",
+        "preprocessor_config.json": "bd024783fb785cbd",
+        "tokenizer_config.json": "f5f1d3ed015ebb71",
+        "model.safetensors.index.json": "e1bc247c5dd5a1c9",
+        "modeling_prismatic.py": "5e51315b439fe769",
+        "processing_prismatic.py": "06563586bbc73d36"
+      },
+      "readme_preview": "---\nlicense: mit\ntags:\n- RLinf\nlanguage:\n- en\nmetrics:\n- accuracy\nbase_model:\n- Haozhan72/Openvla-oft-SFT-libero10-traj1\npipeline_tag: reinforcement-learning\nmodel-index:\n- name: RLinf-OpenVLAOFT-GRPO-LIBERO-10\n  results:\n  - task:\n      type: VLA             # Required. Example: automatic-speech-recognition\n    dataset:\n      type: libero_10          # Required. Example: common_voice. Use dataset"
+    },
+    "openvla-oft-libero10-traj1-rl": {
+      "_name_or_path": "/tos-bjml-prime/lihaozhan/Ckpts/openvla-oft/openvla-7b-base+libero_10_no_noops+b8+lr-0.0005+lora-r32+dropout-0.0--image_aug--parallel_dec--8_acts_chunk--dis_acts--org_mlp--3rd_person_img--now--nos--traj10--30000_chkpt",
+      "architectures": [
+        "OpenVLAForActionPrediction"
+      ],
+      "model_type": "openvla",
+      "n_action_bins": 256,
+      "image_sizes": [
+        224,
+        224
+      ],
+      "use_fused_vision_backbone": true,
+      "torch_dtype_cfg": "float32",
+      "shard0_dtype": "F32",
+      "n_shards": 7,
+      "total_size_bytes": 30164948736,
+      "n_weight_keys": 982,
+      "has_value_head": false,
+      "has_action_head": false,
+      "has_proprio_proj": false,
+      "tvf_resize_params": [
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "tvf_crop_params": [
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        },
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "file_sha256_prefix16": {
+        "config.json": "2c6629bbe62cb655",
+        "dataset_statistics.json": "dbe516987e812441",
+        "preprocessor_config.json": "bd024783fb785cbd",
+        "tokenizer_config.json": "f5f1d3ed015ebb71",
+        "model.safetensors.index.json": "a3c19af597d708e2",
+        "modeling_prismatic.py": "538c9ab87b470aa0",
+        "processing_prismatic.py": "06563586bbc73d36"
+      },
+      "readme_preview": "---\nlicense: mit\n---\n\nThis is the post-RL model. \n\nWe first fine-tuned OpenVLA-OFT on Libero10 using one trajectory per task and then applied SimpleVLA-RL for online reinforcement learning, resulting in the final model."
+    }
+  }
+}

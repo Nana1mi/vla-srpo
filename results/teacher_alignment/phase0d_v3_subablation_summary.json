@@ -1,0 +1,770 @@
+[
+  {
+    "run_name": "V3a_only_wait15_dummy_m1_T1p6",
+    "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+    "config": {
+      "name": "V3a_only_wait15_dummy_m1_T1p6",
+      "preproc": "ours_crop09",
+      "attn": "bidi",
+      "padding": "none",
+      "stop_token": "strip",
+      "prompt_space": "space",
+      "wait_steps": 15,
+      "dummy_gripper": -1.0,
+      "max_steps": 512,
+      "temp": 1.6,
+      "decode_mode": "ours",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_ok": 36,
+    "total_n": 50,
+    "overall_sr": 0.72,
+    "macro_sr": 0.72,
+    "wall_sec": 0.0,
+    "per_task": {
+      "T0": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 327.0,
+        "mean_succ_steps": 280.75,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 274,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 266,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 287,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 296,
+            "reason": "success"
+          }
+        }
+      },
+      "T1": {
+        "ok": 2,
+        "n": 5,
+        "sr": 0.4,
+        "mean_steps": 405.2,
+        "mean_succ_steps": 245.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 240,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 250,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 237.8,
+        "mean_succ_steps": 237.8,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 204,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 365,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 204,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 234,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 182,
+            "reason": "success"
+          }
+        }
+      },
+      "T3": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 309.2,
+        "mean_succ_steps": 258.5,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 259,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 257,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 278,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 240,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T4": {
+        "ok": 2,
+        "n": 5,
+        "sr": 0.4,
+        "mean_steps": 401.6,
+        "mean_succ_steps": 236.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 246,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 226,
+            "reason": "success"
+          }
+        }
+      },
+      "T5": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 216.6,
+        "mean_succ_steps": 216.6,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 271,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 216,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 187,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 227,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 182,
+            "reason": "success"
+          }
+        }
+      },
+      "T6": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 355.2,
+        "mean_succ_steps": 316.0,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 360,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 311,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 326,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 267,
+            "reason": "success"
+          }
+        }
+      },
+      "T7": {
+        "ok": 2,
+        "n": 5,
+        "sr": 0.4,
+        "mean_steps": 444.8,
+        "mean_succ_steps": 344.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 364,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 324,
+            "reason": "success"
+          }
+        }
+      },
+      "T8": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 414.4,
+        "mean_succ_steps": 390.0,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 355,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 357,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 354,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 494,
+            "reason": "success"
+          }
+        }
+      },
+      "T9": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 327.8,
+        "mean_succ_steps": 281.75,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 305,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 273,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 293,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 256,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "V3b_only_dummy0_wait10_T1p6",
+    "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+    "config": {
+      "name": "V3b_only_dummy0_wait10_T1p6",
+      "preproc": "ours_crop09",
+      "attn": "bidi",
+      "padding": "none",
+      "stop_token": "strip",
+      "prompt_space": "space",
+      "wait_steps": 10,
+      "dummy_gripper": 0.0,
+      "max_steps": 512,
+      "temp": 1.6,
+      "decode_mode": "ours",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_ok": 40,
+    "total_n": 50,
+    "overall_sr": 0.8,
+    "macro_sr": 0.8,
+    "wall_sec": 378.1,
+    "per_task": {
+      "T0": {
+        "ok": 2,
+        "n": 5,
+        "sr": 0.4,
+        "mean_steps": 432.8,
+        "mean_succ_steps": 314.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 340,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 288,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 239.4,
+        "mean_succ_steps": 239.4,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 231,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 240,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 232,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 243,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 251,
+            "reason": "success"
+          }
+        }
+      },
+      "T2": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 194.6,
+        "mean_succ_steps": 194.6,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 193,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 200,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 203,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 197,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 180,
+            "reason": "success"
+          }
+        }
+      },
+      "T3": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 275.8,
+        "mean_succ_steps": 275.8,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 245,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 284,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 235,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 222,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 393,
+            "reason": "success"
+          }
+        }
+      },
+      "T4": {
+        "ok": 2,
+        "n": 5,
+        "sr": 0.4,
+        "mean_steps": 399.4,
+        "mean_succ_steps": 230.5,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 231,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 230,
+            "reason": "success"
+          }
+        }
+      },
+      "T5": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 203.4,
+        "mean_succ_steps": 203.4,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 255,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 198,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 178,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 212,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 174,
+            "reason": "success"
+          }
+        }
+      },
+      "T6": {
+        "ok": 5,
+        "n": 5,
+        "sr": 1.0,
+        "mean_steps": 315.8,
+        "mean_succ_steps": 315.8,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 326,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 364,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 304,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 331,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 254,
+            "reason": "success"
+          }
+        }
+      },
+      "T7": {
+        "ok": 3,
+        "n": 5,
+        "sr": 0.6,
+        "mean_steps": 428.0,
+        "mean_succ_steps": 372.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 394,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 376,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 346,
+            "reason": "success"
+          }
+        }
+      },
+      "T8": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 417.2,
+        "mean_succ_steps": 393.5,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 330,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 399,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 390,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 455,
+            "reason": "success"
+          }
+        }
+      },
+      "T9": {
+        "ok": 4,
+        "n": 5,
+        "sr": 0.8,
+        "mean_steps": 326.2,
+        "mean_succ_steps": 279.75,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 284,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 269,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 278,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 288,
+            "reason": "success"
+          }
+        }
+      }
+    }
+  }
+]

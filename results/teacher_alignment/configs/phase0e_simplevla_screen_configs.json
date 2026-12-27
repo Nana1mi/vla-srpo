@@ -1,0 +1,58 @@
+[
+  {
+    "name": "SV_native_jpeg_crop09_keepstop_T0p0",
+    "preproc": "simplevla_jpeg_crop09",
+    "attn": "bidi",
+    "padding": "none",
+    "stop_token": "keep",
+    "prompt_space": "nospace",
+    "wait_steps": 10,
+    "dummy_gripper": -1.0,
+    "max_steps": 512,
+    "temp": 0.0,
+    "decode_mode": "rlinf",
+    "seed": 0
+  },
+  {
+    "name": "SV_native_jpeg_crop09_keepstop_T1p6",
+    "preproc": "simplevla_jpeg_crop09",
+    "attn": "bidi",
+    "padding": "none",
+    "stop_token": "keep",
+    "prompt_space": "nospace",
+    "wait_steps": 10,
+    "dummy_gripper": -1.0,
+    "max_steps": 512,
+    "temp": 1.6,
+    "decode_mode": "rlinf",
+    "seed": 0
+  },
+  {
+    "name": "SV_ours_crop09_stripstop_T0p0",
+    "preproc": "ours_crop09",
+    "attn": "bidi",
+    "padding": "none",
+    "stop_token": "strip",
+    "prompt_space": "space",
+    "wait_steps": 10,
+    "dummy_gripper": -1.0,
+    "max_steps": 520,
+    "temp": 0.0,
+    "decode_mode": "ours",
+    "seed": 0
+  },
+  {
+    "name": "SV_rlinf_nocrop_wait15_T0p0",
+    "preproc": "rlinf_nocrop_bicubic",
+    "attn": "bidi",
+    "padding": "rlinf_left128",
+    "stop_token": "strip",
+    "prompt_space": "space",
+    "wait_steps": 15,
+    "dummy_gripper": 0.0,
+    "max_steps": 512,
+    "temp": 0.0,
+    "decode_mode": "rlinf",
+    "seed": 0
+  }
+]

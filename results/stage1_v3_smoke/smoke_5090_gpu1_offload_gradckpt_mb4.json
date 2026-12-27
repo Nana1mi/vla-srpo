@@ -1,0 +1,73 @@
+{
+  "torch": "2.16.0+cu132",
+  "transformers": "5.27.1",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "gpu_total_gb": 31.36,
+  "pipeline": "simplevla_native",
+  "allow_offload": true,
+  "checks": {
+    "test_guard_40_49": {
+      "passed": true
+    },
+    "teacher_vs_eval_parity": {
+      "passed": true,
+      "max_pix_ae": 0.0,
+      "max_logit_ae": 0.0,
+      "max_action_ae": 0.0
+    },
+    "mixed_10task_padding_parity": {
+      "passed": true,
+      "prompt_lens": [
+        29,
+        30,
+        28,
+        31,
+        36,
+        31,
+        38,
+        30,
+        25,
+        30
+      ],
+      "T1p6_kl": 0.000815,
+      "argmax_match": 0.9982,
+      "logit_mae": 0.1838,
+      "ent_ref": 0.0968,
+      "ent_mixed": 0.0958
+    },
+    "offload_roundtrip_drift": {
+      "passed": true,
+      "max_logit_ae": 0.0,
+      "T1p6_kl": 0.0
+    },
+    "student_mixed_10task_padding": {
+      "passed": true,
+      "T1p6_kl": 0.002342,
+      "argmax_match": 0.9875
+    },
+    "e2e_10task_smoke": {
+      "passed": true,
+      "rollout_sec": 86.6,
+      "n_trajs": 20,
+      "n_tasks_covered": 10,
+      "opd_reverse_kl_est": 3.7269,
+      "teacher_ent_mean": 0.1181,
+      "student_ent_mean": 0.3201,
+      "sampled_rkl": {
+        "st0": 0.0,
+        "grad_norm": 48.25,
+        "approx_kl": 0.00166,
+        "peak_vram_gb": 29.8
+      },
+      "exact_rkl": {
+        "st0": 0.0,
+        "grad_norm": 19.7812,
+        "approx_kl": 0.001592,
+        "peak_vram_gb": 29.8
+      },
+      "sampled_vs_exact_update_cosine": 0.331
+    }
+  },
+  "student_lora_modules": 439,
+  "student_trainable_params": 110828288
+}

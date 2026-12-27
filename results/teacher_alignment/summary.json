@@ -1,0 +1,5516 @@
+{
+  "generated_at": "2026-12-26T10:19:42.086902",
+  "audit_scope": "Phase 0 Student/Teacher Model & Evaluation Pipeline Audit (LIBERO-Long / libero_10)",
+  "protected_test_inits_40_49_contact": "ZERO_NEW_CONTACT (strictly enforced by eval_teacher_alignment.py; historical T5 contact disclosed separately)",
+  "hardware_and_env": {
+    "gpu": "LB18 NVIDIA H20 96GB (GPU 5, --no-offload, bfloat16)",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.40.1",
+      "mujoco": "3.3.7",
+      "robosuite": "1.4.0",
+      "timm": "0.9.10",
+      "peft": "0.11.1"
+    }
+  },
+  "models_metadata": {
+    "Openvla-oft-SFT-libero10-traj1": {
+      "_name_or_path": "/mnt/petrelfs/lihaozhan/Models/openvla-7b-base",
+      "architectures": [
+        "OpenVLAForActionPrediction"
+      ],
+      "model_type": "openvla",
+      "n_action_bins": 256,
+      "image_sizes": [
+        224,
+        224
+      ],
+      "use_fused_vision_backbone": true,
+      "torch_dtype_cfg": "bfloat16",
+      "shard0_dtype": "BF16",
+      "n_shards": 4,
+      "total_size_bytes": 15082474368,
+      "n_weight_keys": 982,
+      "has_value_head": false,
+      "has_action_head": false,
+      "has_proprio_proj": false,
+      "tvf_resize_params": [
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "tvf_crop_params": [
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        },
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "file_sha256_prefix16": {
+        "config.json": "903d317c0b6c66c2",
+        "dataset_statistics.json": "dbe516987e812441",
+        "preprocessor_config.json": "bd024783fb785cbd",
+        "tokenizer_config.json": "f5f1d3ed015ebb71",
+        "model.safetensors.index.json": "ca8b53fed8133ee2",
+        "modeling_prismatic.py": "538c9ab87b470aa0",
+        "processing_prismatic.py": "06563586bbc73d36"
+      },
+      "readme_preview": "---\nlicense: mit\n---\n"
+    },
+    "RLinf-OpenVLAOFT-GRPO-LIBERO-long": {
+      "_name_or_path": "Haozhan72/Openvla-oft-SFT-libero10-traj1",
+      "architectures": [
+        "OpenVLAOFTForRLActionPrediction"
+      ],
+      "model_type": "openvla",
+      "n_action_bins": 256,
+      "image_sizes": [
+        224,
+        224
+      ],
+      "use_fused_vision_backbone": true,
+      "torch_dtype_cfg": "bfloat16",
+      "shard0_dtype": "BF16",
+      "n_shards": 4,
+      "total_size_bytes": 15086803072,
+      "n_weight_keys": 987,
+      "has_value_head": true,
+      "has_action_head": false,
+      "has_proprio_proj": false,
+      "tvf_resize_params": [
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "tvf_crop_params": [
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        },
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "file_sha256_prefix16": {
+        "config.json": "aca070030cd93965",
+        "dataset_statistics.json": "dbe516987e812441",
+        "preprocessor_config.json": "bd024783fb785cbd",
+        "tokenizer_config.json": "f5f1d3ed015ebb71",
+        "model.safetensors.index.json": "e1bc247c5dd5a1c9",
+        "modeling_prismatic.py": "5e51315b439fe769",
+        "processing_prismatic.py": "06563586bbc73d36"
+      },
+      "readme_preview": "---\nlicense: mit\ntags:\n- RLinf\nlanguage:\n- en\nmetrics:\n- accuracy\nbase_model:\n- Haozhan72/Openvla-oft-SFT-libero10-traj1\npipeline_tag: reinforcement-learning\nmodel-index:\n- name: RLinf-OpenVLAOFT-GRPO-LIBERO-10\n  results:\n  - task:\n      type: VLA             # Required. Example: automatic-speech-recognition\n    dataset:\n      type: libero_10          # Required. Example: common_voice. Use dataset"
+    },
+    "openvla-oft-libero10-traj1-rl": {
+      "_name_or_path": "/tos-bjml-prime/lihaozhan/Ckpts/openvla-oft/openvla-7b-base+libero_10_no_noops+b8+lr-0.0005+lora-r32+dropout-0.0--image_aug--parallel_dec--8_acts_chunk--dis_acts--org_mlp--3rd_person_img--now--nos--traj10--30000_chkpt",
+      "architectures": [
+        "OpenVLAForActionPrediction"
+      ],
+      "model_type": "openvla",
+      "n_action_bins": 256,
+      "image_sizes": [
+        224,
+        224
+      ],
+      "use_fused_vision_backbone": true,
+      "torch_dtype_cfg": "float32",
+      "shard0_dtype": "F32",
+      "n_shards": 7,
+      "total_size_bytes": 30164948736,
+      "n_weight_keys": 982,
+      "has_value_head": false,
+      "has_action_head": false,
+      "has_proprio_proj": false,
+      "tvf_resize_params": [
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "antialias": true,
+          "interpolation": 3,
+          "max_size": null,
+          "size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "tvf_crop_params": [
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        },
+        {
+          "output_size": [
+            224,
+            224
+          ]
+        }
+      ],
+      "file_sha256_prefix16": {
+        "config.json": "2c6629bbe62cb655",
+        "dataset_statistics.json": "dbe516987e812441",
+        "preprocessor_config.json": "bd024783fb785cbd",
+        "tokenizer_config.json": "f5f1d3ed015ebb71",
+        "model.safetensors.index.json": "a3c19af597d708e2",
+        "modeling_prismatic.py": "538c9ab87b470aa0",
+        "processing_prismatic.py": "06563586bbc73d36"
+      },
+      "readme_preview": "---\nlicense: mit\n---\n\nThis is the post-RL model. \n\nWe first fine-tuned OpenVLA-OFT on Libero10 using one trajectory per task and then applied SimpleVLA-RL for online reinforcement learning, resulting in the final model."
+    }
+  },
+  "phase0a_historical_provenance": {
+    "oft_stu_T5_T1p0.csv": {
+      "n": 20,
+      "ok": 2,
+      "sr": 0.1,
+      "modes": [
+        "teacher8"
+      ],
+      "temps": [
+        "1.0"
+      ],
+      "per_task": {
+        "T5": {
+          "ok": 2,
+          "n": 20,
+          "sr": 0.1,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 495.95,
+          "fail_steps_lt_520": []
+        }
+      }
+    },
+    "oft_stu_T5_T1p6.csv": {
+      "n": 20,
+      "ok": 0,
+      "sr": 0.0,
+      "modes": [
+        "teacher8"
+      ],
+      "temps": [
+        "1.6"
+      ],
+      "per_task": {
+        "T5": {
+          "ok": 0,
+          "n": 20,
+          "sr": 0.0,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 520.0,
+          "fail_steps_lt_520": []
+        }
+      }
+    },
+    "oft_student_1traj_T0p0_all10.csv": {
+      "n": 200,
+      "ok": 36,
+      "sr": 0.18,
+      "modes": [
+        "teacher8"
+      ],
+      "temps": [
+        "0.0"
+      ],
+      "per_task": {
+        "T0": {
+          "ok": 3,
+          "n": 20,
+          "sr": 0.15,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 491.35,
+          "fail_steps_lt_520": []
+        },
+        "T1": {
+          "ok": 5,
+          "n": 20,
+          "sr": 0.25,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 451.15,
+          "fail_steps_lt_520": []
+        },
+        "T2": {
+          "ok": 13,
+          "n": 20,
+          "sr": 0.65,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 329.0,
+          "fail_steps_lt_520": []
+        },
+        "T3": {
+          "ok": 6,
+          "n": 20,
+          "sr": 0.3,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 457.8,
+          "fail_steps_lt_520": []
+        },
+        "T4": {
+          "ok": 0,
+          "n": 20,
+          "sr": 0.0,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 520.0,
+          "fail_steps_lt_520": []
+        },
+        "T5": {
+          "ok": 5,
+          "n": 20,
+          "sr": 0.25,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 456.05,
+          "fail_steps_lt_520": []
+        },
+        "T6": {
+          "ok": 3,
+          "n": 20,
+          "sr": 0.15,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 490.8,
+          "fail_steps_lt_520": []
+        },
+        "T7": {
+          "ok": 1,
+          "n": 20,
+          "sr": 0.05,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 514.9,
+          "fail_steps_lt_520": []
+        },
+        "T8": {
+          "ok": 0,
+          "n": 20,
+          "sr": 0.0,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 520.0,
+          "fail_steps_lt_520": []
+        },
+        "T9": {
+          "ok": 0,
+          "n": 20,
+          "sr": 0.0,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 520.0,
+          "fail_steps_lt_520": []
+        }
+      }
+    },
+    "oft_student_1traj_T1p6_all10.csv": {
+      "n": 60,
+      "ok": 17,
+      "sr": 0.2833333333333333,
+      "modes": [
+        "teacher8"
+      ],
+      "temps": [
+        "1.6"
+      ],
+      "per_task": {
+        "T0": {
+          "ok": 3,
+          "n": 20,
+          "sr": 0.15,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 490.75,
+          "fail_steps_lt_520": []
+        },
+        "T1": {
+          "ok": 5,
+          "n": 20,
+          "sr": 0.25,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 449.5,
+          "fail_steps_lt_520": []
+        },
+        "T2": {
+          "ok": 9,
+          "n": 20,
+          "sr": 0.45,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 393.25,
+          "fail_steps_lt_520": []
+        }
+      }
+    },
+    "student_T0p0_gpu0.csv": {
+      "n": 100,
+      "ok": 60,
+      "sr": 0.6,
+      "modes": [
+        "student"
+      ],
+      "temps": [
+        "0.0"
+      ],
+      "per_task": {
+        "T0": {
+          "ok": 12,
+          "n": 20,
+          "sr": 0.6,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 427.25,
+          "fail_steps_lt_520": []
+        },
+        "T1": {
+          "ok": 16,
+          "n": 20,
+          "sr": 0.8,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 327.65,
+          "fail_steps_lt_520": []
+        },
+        "T2": {
+          "ok": 13,
+          "n": 20,
+          "sr": 0.65,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 367.45,
+          "fail_steps_lt_520": []
+        },
+        "T3": {
+          "ok": 11,
+          "n": 20,
+          "sr": 0.55,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 377.7,
+          "fail_steps_lt_520": []
+        },
+        "T4": {
+          "ok": 8,
+          "n": 20,
+          "sr": 0.4,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 407.0,
+          "fail_steps_lt_520": []
+        }
+      }
+    },
+    "student_T0p0_gpu1.csv": {
+      "n": 100,
+      "ok": 52,
+      "sr": 0.52,
+      "modes": [
+        "student"
+      ],
+      "temps": [
+        "0.0"
+      ],
+      "per_task": {
+        "T5": {
+          "ok": 18,
+          "n": 20,
+          "sr": 0.9,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 223.0,
+          "fail_steps_lt_520": []
+        },
+        "T6": {
+          "ok": 9,
+          "n": 20,
+          "sr": 0.45,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 398.05,
+          "fail_steps_lt_520": []
+        },
+        "T7": {
+          "ok": 13,
+          "n": 20,
+          "sr": 0.65,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 380.55,
+          "fail_steps_lt_520": []
+        },
+        "T8": {
+          "ok": 3,
+          "n": 20,
+          "sr": 0.15,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 506.25,
+          "fail_steps_lt_520": []
+        },
+        "T9": {
+          "ok": 9,
+          "n": 20,
+          "sr": 0.45,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 425.95,
+          "fail_steps_lt_520": []
+        }
+      }
+    },
+    "teacher8_T1p6_all10.csv": {
+      "n": 200,
+      "ok": 156,
+      "sr": 0.78,
+      "modes": [
+        "teacher8"
+      ],
+      "temps": [
+        "1.6"
+      ],
+      "per_task": {
+        "T0": {
+          "ok": 11,
+          "n": 20,
+          "sr": 0.55,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 389.3,
+          "fail_steps_lt_520": []
+        },
+        "T1": {
+          "ok": 12,
+          "n": 20,
+          "sr": 0.6,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 352.5,
+          "fail_steps_lt_520": []
+        },
+        "T2": {
+          "ok": 19,
+          "n": 20,
+          "sr": 0.95,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 223.5,
+          "fail_steps_lt_520": []
+        },
+        "T3": {
+          "ok": 17,
+          "n": 20,
+          "sr": 0.85,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 304.05,
+          "fail_steps_lt_520": []
+        },
+        "T4": {
+          "ok": 15,
+          "n": 20,
+          "sr": 0.75,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 310.3,
+          "fail_steps_lt_520": []
+        },
+        "T5": {
+          "ok": 19,
+          "n": 20,
+          "sr": 0.95,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 236.35,
+          "fail_steps_lt_520": []
+        },
+        "T6": {
+          "ok": 16,
+          "n": 20,
+          "sr": 0.8,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 374.15,
+          "fail_steps_lt_520": []
+        },
+        "T7": {
+          "ok": 13,
+          "n": 20,
+          "sr": 0.65,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 406.65,
+          "fail_steps_lt_520": []
+        },
+        "T8": {
+          "ok": 16,
+          "n": 20,
+          "sr": 0.8,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 389.65,
+          "fail_steps_lt_520": []
+        },
+        "T9": {
+          "ok": 18,
+          "n": 20,
+          "sr": 0.9,
+          "inits": [
+            0,
+            19
+          ],
+          "max_step": 520,
+          "mean_step": 308.75,
+          "fail_steps_lt_520": []
+        }
+      }
+    }
+  },
+  "phase0c_numerical_parity": {
+    "action_pipeline_256x7": {
+      "n_action_tokens": 256,
+      "n_bin_centers": 255,
+      "token_31744_bin_idx": 254,
+      "token_31745_bin_idx": 254,
+      "token_31999_bin_idx": 0,
+      "duplicate_max_bin_tokens": [
+        31744,
+        31745
+      ],
+      "any_bin_center_eq_0p5": false,
+      "closest_bin_center_to_0p5": 0.5019607843137255,
+      "models": {
+        "RLinf-OpenVLAOFT-GRPO-LIBERO-long": {
+          "path": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+          "unnorm_key": "libero_10_no_noops",
+          "dataset_statistics_sha256": "dbe516987e8124416af39c32d3f39ce2137ccb4e282adc590bb4bcede09fb5e1",
+          "q01": [
+            -0.6348214149475098,
+            -0.7741071581840515,
+            -0.7633928656578064,
+            -0.09749999642372131,
+            -0.14819999992847435,
+            -0.2742857038974762,
+            0.0
+          ],
+          "q99": [
+            0.7714285850524902,
+            0.8464285731315613,
+            0.9375,
+            0.13928571343421936,
+            0.15964286029338837,
+            0.3246428668498993,
+            1.0
+          ],
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "ours_vs_rlinf": {
+            "norm_max_ae": 0.0,
+            "unnorm_max_ae": 9.980392179365083e-09,
+            "unnorm_mean_ae": 4.302389696508497e-09,
+            "env_action_dim0_5_max_ae": 9.980392179365083e-09,
+            "gripper_exact_match_rate": 1.0,
+            "gripper_diff_tokens": []
+          },
+          "simplevla_vs_rlinf": {
+            "norm_max_ae": 0.0,
+            "unnorm_max_ae": 0.0,
+            "env_action_max_ae": 0.0,
+            "gripper_exact_match_rate": 1.0
+          }
+        },
+        "Openvla-oft-SFT-libero10-traj1": {
+          "path": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+          "unnorm_key": "libero_10_no_noops",
+          "dataset_statistics_sha256": "dbe516987e8124416af39c32d3f39ce2137ccb4e282adc590bb4bcede09fb5e1",
+          "q01": [
+            -0.6348214149475098,
+            -0.7741071581840515,
+            -0.7633928656578064,
+            -0.09749999642372131,
+            -0.14819999992847435,
+            -0.2742857038974762,
+            0.0
+          ],
+          "q99": [
+            0.7714285850524902,
+            0.8464285731315613,
+            0.9375,
+            0.13928571343421936,
+            0.15964286029338837,
+            0.3246428668498993,
+            1.0
+          ],
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "ours_vs_rlinf": {
+            "norm_max_ae": 0.0,
+            "unnorm_max_ae": 9.980392179365083e-09,
+            "unnorm_mean_ae": 4.302389696508497e-09,
+            "env_action_dim0_5_max_ae": 9.980392179365083e-09,
+            "gripper_exact_match_rate": 1.0,
+            "gripper_diff_tokens": []
+          },
+          "simplevla_vs_rlinf": {
+            "norm_max_ae": 0.0,
+            "unnorm_max_ae": 0.0,
+            "env_action_max_ae": 0.0,
+            "gripper_exact_match_rate": 1.0
+          },
+          "stats_match_vs_RLinf-OpenVLAOFT-GRPO-LIBERO-long": {
+            "q01": true,
+            "q99": true,
+            "mask": true
+          }
+        },
+        "openvla-oft-libero10-traj1-rl": {
+          "path": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+          "unnorm_key": "libero_10_no_noops",
+          "dataset_statistics_sha256": "dbe516987e8124416af39c32d3f39ce2137ccb4e282adc590bb4bcede09fb5e1",
+          "q01": [
+            -0.6348214149475098,
+            -0.7741071581840515,
+            -0.7633928656578064,
+            -0.09749999642372131,
+            -0.14819999992847435,
+            -0.2742857038974762,
+            0.0
+          ],
+          "q99": [
+            0.7714285850524902,
+            0.8464285731315613,
+            0.9375,
+            0.13928571343421936,
+            0.15964286029338837,
+            0.3246428668498993,
+            1.0
+          ],
+          "mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "ours_vs_rlinf": {
+            "norm_max_ae": 0.0,
+            "unnorm_max_ae": 9.980392179365083e-09,
+            "unnorm_mean_ae": 4.302389696508497e-09,
+            "env_action_dim0_5_max_ae": 9.980392179365083e-09,
+            "gripper_exact_match_rate": 1.0,
+            "gripper_diff_tokens": []
+          },
+          "simplevla_vs_rlinf": {
+            "norm_max_ae": 0.0,
+            "unnorm_max_ae": 0.0,
+            "env_action_max_ae": 0.0,
+            "gripper_exact_match_rate": 1.0
+          },
+          "stats_match_vs_RLinf-OpenVLAOFT-GRPO-LIBERO-long": {
+            "q01": true,
+            "q99": true,
+            "mask": true
+          }
+        }
+      }
+    },
+    "rlinf_teacher_30obs": {
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "n_observations": 30,
+      "tasks_covered": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "stages_covered": [
+        "early",
+        "late",
+        "mid"
+      ],
+      "loading_info": {
+        "missing_keys": [],
+        "unexpected_keys": [
+          "value_head.head_l1.bias",
+          "value_head.head_l1.weight",
+          "value_head.head_l2.bias",
+          "value_head.head_l2.weight",
+          "value_head.head_l3.weight"
+        ],
+        "mismatched_keys": [],
+        "error_msgs": []
+      },
+      "reference_variant": "rlinf_official_bidi",
+      "variants_summary": {
+        "rlinf_official_causal": {
+          "pixel_values_max_ae": 0.0,
+          "pixel_values_mean_ae": 0.0,
+          "input_ids_exact_match_rate": 1.0,
+          "attention_mask_exact_match_rate": 1.0,
+          "position_ids_exact_match_rate": 1.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 0.0,
+          "vision_out_mean_ae": 0.0,
+          "projector_out_max_ae": 0.0,
+          "projector_out_mean_ae": 0.0,
+          "llm_hidden_max_ae": 16.4375,
+          "llm_hidden_mean_ae": 1.3976384003957112,
+          "logits_max_ae": 67.1875,
+          "logits_mean_ae": 5.721981938680013,
+          "T1p0_kl_ref_to_cand": 8.585324064890544,
+          "T1p0_kl_cand_to_ref": 22.2563583056132,
+          "T1p0_tv": 0.7815689245859782,
+          "T1p0_ent_ref": 0.3970464035868645,
+          "T1p0_ent_cand": 0.8874170988798141,
+          "T1p6_kl_ref_to_cand": 5.551765290896098,
+          "T1p6_kl_cand_to_ref": 13.618342224756876,
+          "T1p6_tv": 0.7851593871911366,
+          "T1p6_ent_ref": 0.6682864431291818,
+          "T1p6_ent_cand": 1.6073373893896739,
+          "argmax_match_rate": 0.22619047619047622,
+          "argmax_step0_match_rate": 0.2142857142857143,
+          "argmax_gripper_match_rate": 0.6125,
+          "norm_action_max_ae": 1.8745098039215686,
+          "norm_action_mean_ae": 0.29864612511671346,
+          "unnorm_action_max_ae": 1.5541491765814466,
+          "unnorm_action_mean_ae": 0.17496471309970424,
+          "gripper_env_match_rate": 0.7541666666666667,
+          "chunk_8x7_exact_match_rate": 0.0,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.2053615384965296
+        },
+        "rlinf_no_pad_bidi": {
+          "pixel_values_max_ae": 0.0,
+          "pixel_values_mean_ae": 0.0,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 0.0,
+          "vision_out_mean_ae": 0.0,
+          "projector_out_max_ae": 0.0,
+          "projector_out_mean_ae": 0.0,
+          "llm_hidden_max_ae": 0.40625,
+          "llm_hidden_mean_ae": 0.0355257017382731,
+          "logits_max_ae": 1.875,
+          "logits_mean_ae": 0.13068883642554283,
+          "T1p0_kl_ref_to_cand": 0.0016956361131936623,
+          "T1p0_kl_cand_to_ref": 0.001681820542095617,
+          "T1p0_tv": 0.008815704379230738,
+          "T1p0_ent_ref": 0.3970464035868645,
+          "T1p0_ent_cand": 0.3985165869196256,
+          "T1p6_kl_ref_to_cand": 0.0010936690521096656,
+          "T1p6_kl_cand_to_ref": 0.0010912373809939405,
+          "T1p6_tv": 0.00860095436219126,
+          "T1p6_ent_ref": 0.6682864431291818,
+          "T1p6_ent_cand": 0.6712137292449672,
+          "argmax_match_rate": 0.9910714285714286,
+          "argmax_step0_match_rate": 0.9857142857142858,
+          "argmax_gripper_match_rate": 0.9958333333333333,
+          "norm_action_max_ae": 0.996078431372549,
+          "norm_action_mean_ae": 0.0021475256769374414,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.001292777086092885,
+          "gripper_env_match_rate": 0.9958333333333333,
+          "chunk_8x7_exact_match_rate": 0.6666666666666666,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.0018903494483711294
+        },
+        "ours_no_crop_lanczos_bidi": {
+          "pixel_values_max_ae": 0.4375,
+          "pixel_values_mean_ae": 0.0057255243106434746,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 26.75,
+          "vision_out_mean_ae": 0.1332525650660197,
+          "projector_out_max_ae": 2.625,
+          "projector_out_mean_ae": 0.02354673407971859,
+          "llm_hidden_max_ae": 2.875,
+          "llm_hidden_mean_ae": 0.1507657919699947,
+          "logits_max_ae": 8.0,
+          "logits_mean_ae": 0.5538659925262134,
+          "T1p0_kl_ref_to_cand": 0.03048433498479426,
+          "T1p0_kl_cand_to_ref": 0.0319743320113048,
+          "T1p0_tv": 0.03671905058436096,
+          "T1p0_ent_ref": 0.3970464035868645,
+          "T1p0_ent_cand": 0.4071693996588389,
+          "T1p6_kl_ref_to_cand": 0.01948832516791299,
+          "T1p6_kl_cand_to_ref": 0.020554483437445016,
+          "T1p6_tv": 0.03575405213050544,
+          "T1p6_ent_ref": 0.6682864431291818,
+          "T1p6_ent_cand": 0.6813370760530233,
+          "argmax_match_rate": 0.9607142857142859,
+          "argmax_step0_match_rate": 0.9523809523809524,
+          "argmax_gripper_match_rate": 1.0,
+          "norm_action_max_ae": 0.6901960784313725,
+          "norm_action_mean_ae": 0.0061998132586367875,
+          "unnorm_action_max_ae": 0.48529412109803916,
+          "unnorm_action_mean_ae": 0.00299628970951947,
+          "gripper_env_match_rate": 1.0,
+          "chunk_8x7_exact_match_rate": 0.23333333333333334,
+          "chunk_8x7_max_ae": 0.48529412109803916,
+          "chunk_8x7_mean_ae": 0.00299628970951947
+        },
+        "ours_current": {
+          "pixel_values_max_ae": 4.46875,
+          "pixel_values_mean_ae": 0.14831220507621765,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 92.375,
+          "vision_out_mean_ae": 0.8767789145310719,
+          "projector_out_max_ae": 10.46875,
+          "projector_out_mean_ae": 0.1387757420539856,
+          "llm_hidden_max_ae": 8.53125,
+          "llm_hidden_mean_ae": 0.7007953613996506,
+          "logits_max_ae": 37.375,
+          "logits_mean_ae": 2.625019592046738,
+          "T1p0_kl_ref_to_cand": 0.8802453798552354,
+          "T1p0_kl_cand_to_ref": 1.0213382989168167,
+          "T1p0_tv": 0.19137901291251183,
+          "T1p0_ent_ref": 0.3970464035868645,
+          "T1p0_ent_cand": 0.48889610475550094,
+          "T1p6_kl_ref_to_cand": 0.5715770424654086,
+          "T1p6_kl_cand_to_ref": 0.670583735158046,
+          "T1p6_tv": 0.18961361149946848,
+          "T1p6_ent_ref": 0.6682864431291818,
+          "T1p6_ent_cand": 0.7778277793278296,
+          "argmax_match_rate": 0.8047619047619049,
+          "argmax_step0_match_rate": 0.8190476190476192,
+          "argmax_gripper_match_rate": 0.9666666666666667,
+          "norm_action_max_ae": 1.0980392156862746,
+          "norm_action_mean_ae": 0.036461251167133515,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.023174580848591735,
+          "gripper_env_match_rate": 0.9666666666666667,
+          "chunk_8x7_exact_match_rate": 0.0,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.02795515974681769
+        },
+        "rlinf_keep_stop_bidi": {
+          "pixel_values_max_ae": 0.0,
+          "pixel_values_mean_ae": 0.0,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 0.0,
+          "active_position_ids_exact_match_rate": 0.0,
+          "vision_out_max_ae": 0.0,
+          "vision_out_mean_ae": 0.0,
+          "projector_out_max_ae": 0.0,
+          "projector_out_mean_ae": 0.0,
+          "llm_hidden_max_ae": 4.0,
+          "llm_hidden_mean_ae": 0.15827967834969361,
+          "logits_max_ae": 10.671875,
+          "logits_mean_ae": 0.6140874167283376,
+          "T1p0_kl_ref_to_cand": 0.03425005412306443,
+          "T1p0_kl_cand_to_ref": 0.035300789303437344,
+          "T1p0_tv": 0.038700121268630025,
+          "T1p0_ent_ref": 0.3970464035868645,
+          "T1p0_ent_cand": 0.38930645287036897,
+          "T1p6_kl_ref_to_cand": 0.022993353193548196,
+          "T1p6_kl_cand_to_ref": 0.023677728524974857,
+          "T1p6_tv": 0.03835924391169101,
+          "T1p6_ent_ref": 0.6682864431291818,
+          "T1p6_ent_cand": 0.6601766247302294,
+          "argmax_match_rate": 0.9583333333333335,
+          "argmax_step0_match_rate": 0.9714285714285714,
+          "argmax_gripper_match_rate": 0.9916666666666667,
+          "norm_action_max_ae": 1.0980392156862746,
+          "norm_action_mean_ae": 0.008244631185807656,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.005324564661675741,
+          "gripper_env_match_rate": 0.9916666666666667,
+          "chunk_8x7_exact_match_rate": 0.23333333333333334,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.00651970938623223
+        },
+        "simplevla_keep_stop_bidi": {
+          "pixel_values_max_ae": 4.46875,
+          "pixel_values_mean_ae": 0.1493922119339307,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 0.0,
+          "active_position_ids_exact_match_rate": 0.0,
+          "vision_out_max_ae": 91.78125,
+          "vision_out_mean_ae": 0.8841765324274699,
+          "projector_out_max_ae": 10.65625,
+          "projector_out_mean_ae": 0.13961667666832606,
+          "llm_hidden_max_ae": 9.78125,
+          "llm_hidden_mean_ae": 0.7196453526616097,
+          "logits_max_ae": 37.5,
+          "logits_mean_ae": 2.7098248740037283,
+          "T1p0_kl_ref_to_cand": 0.9022635451207558,
+          "T1p0_kl_cand_to_ref": 1.0769369115432104,
+          "T1p0_tv": 0.19532549437135457,
+          "T1p0_ent_ref": 0.3970464035868645,
+          "T1p0_ent_cand": 0.48528716020906965,
+          "T1p6_kl_ref_to_cand": 0.5899285583446423,
+          "T1p6_kl_cand_to_ref": 0.7120356904963653,
+          "T1p6_tv": 0.19545368750890096,
+          "T1p6_ent_ref": 0.6682864431291818,
+          "T1p6_ent_cand": 0.7773149521400531,
+          "argmax_match_rate": 0.8011904761904762,
+          "argmax_step0_match_rate": 0.8047619047619049,
+          "argmax_gripper_match_rate": 0.9583333333333334,
+          "norm_action_max_ae": 1.0980392156862746,
+          "norm_action_mean_ae": 0.03867413632119514,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.024909237172518972,
+          "gripper_env_match_rate": 0.9625,
+          "chunk_8x7_exact_match_rate": 0.0,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.030231366024059587
+        }
+      }
+    },
+    "simplevla_teacher_30obs": {
+      "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+      "n_observations": 30,
+      "tasks_covered": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "stages_covered": [
+        "early",
+        "late",
+        "mid"
+      ],
+      "loading_info": {
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "mismatched_keys": [],
+        "error_msgs": []
+      },
+      "reference_variant": "rlinf_official_bidi",
+      "variants_summary": {
+        "rlinf_official_causal": {
+          "pixel_values_max_ae": 0.0,
+          "pixel_values_mean_ae": 0.0,
+          "input_ids_exact_match_rate": 1.0,
+          "attention_mask_exact_match_rate": 1.0,
+          "position_ids_exact_match_rate": 1.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 0.0,
+          "vision_out_mean_ae": 0.0,
+          "projector_out_max_ae": 0.0,
+          "projector_out_mean_ae": 0.0,
+          "llm_hidden_max_ae": 18.158203125,
+          "llm_hidden_mean_ae": 1.3385911713043848,
+          "logits_max_ae": 85.75,
+          "logits_mean_ae": 5.304469013214112,
+          "T1p0_kl_ref_to_cand": 8.677096883455912,
+          "T1p0_kl_cand_to_ref": 18.072238953908286,
+          "T1p0_tv": 0.7765578250090281,
+          "T1p0_ent_ref": 0.7027583420276642,
+          "T1p0_ent_cand": 0.870841841896375,
+          "T1p6_kl_ref_to_cand": 5.524498391151428,
+          "T1p6_kl_cand_to_ref": 11.044803861776987,
+          "T1p6_tv": 0.7738650639851888,
+          "T1p6_ent_ref": 1.0569238640367984,
+          "T1p6_ent_cand": 1.5861833055814107,
+          "argmax_match_rate": 0.23511904761904764,
+          "argmax_step0_match_rate": 0.24761904761904763,
+          "argmax_gripper_match_rate": 0.6125,
+          "norm_action_max_ae": 1.8666666666666667,
+          "norm_action_mean_ae": 0.2759337068160598,
+          "unnorm_action_max_ae": 1.615686274509804,
+          "unnorm_action_mean_ae": 0.16025864366841416,
+          "gripper_env_match_rate": 0.7791666666666667,
+          "chunk_8x7_exact_match_rate": 0.0,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.1856834802697213
+        },
+        "rlinf_no_pad_bidi": {
+          "pixel_values_max_ae": 0.0,
+          "pixel_values_mean_ae": 0.0,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 0.0,
+          "vision_out_mean_ae": 0.0,
+          "projector_out_max_ae": 0.0,
+          "projector_out_mean_ae": 0.0,
+          "llm_hidden_max_ae": 0.453125,
+          "llm_hidden_mean_ae": 0.03246966900769621,
+          "logits_max_ae": 1.875,
+          "logits_mean_ae": 0.11754236221313477,
+          "T1p0_kl_ref_to_cand": 0.002073860469196613,
+          "T1p0_kl_cand_to_ref": 0.0020778557916249457,
+          "T1p0_tv": 0.010908474361834427,
+          "T1p0_ent_ref": 0.7027583420276642,
+          "T1p0_ent_cand": 0.7028816300133864,
+          "T1p6_kl_ref_to_cand": 0.0012714721335214563,
+          "T1p6_kl_cand_to_ref": 0.0012740971399277138,
+          "T1p6_tv": 0.010315863656190534,
+          "T1p6_ent_ref": 1.0569238640367984,
+          "T1p6_ent_cand": 1.0559236002465089,
+          "argmax_match_rate": 0.980952380952381,
+          "argmax_step0_match_rate": 0.9857142857142858,
+          "argmax_gripper_match_rate": 1.0,
+          "norm_action_max_ae": 0.6980392156862745,
+          "norm_action_mean_ae": 0.002595704948646125,
+          "unnorm_action_max_ae": 0.5936449644452736,
+          "unnorm_action_mean_ae": 0.0016342110048713529,
+          "gripper_env_match_rate": 1.0,
+          "chunk_8x7_exact_match_rate": 0.4,
+          "chunk_8x7_max_ae": 0.5936449644452736,
+          "chunk_8x7_mean_ae": 0.0016342110048713529
+        },
+        "ours_no_crop_lanczos_bidi": {
+          "pixel_values_max_ae": 0.3359375,
+          "pixel_values_mean_ae": 0.005754030557970206,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 27.875,
+          "vision_out_mean_ae": 0.14214799851179122,
+          "projector_out_max_ae": 1.375,
+          "projector_out_mean_ae": 0.02529878169298172,
+          "llm_hidden_max_ae": 3.75,
+          "llm_hidden_mean_ae": 0.15479209081580242,
+          "logits_max_ae": 18.625,
+          "logits_mean_ae": 0.5712395908931891,
+          "T1p0_kl_ref_to_cand": 0.0507855284648637,
+          "T1p0_kl_cand_to_ref": 0.05611025517185529,
+          "T1p0_tv": 0.055114817122618356,
+          "T1p0_ent_ref": 0.7027583420276642,
+          "T1p0_ent_cand": 0.7253715105354785,
+          "T1p6_kl_ref_to_cand": 0.03871912028019627,
+          "T1p6_kl_cand_to_ref": 0.04270238548051566,
+          "T1p6_tv": 0.0581388333812356,
+          "T1p6_ent_ref": 1.0569238640367984,
+          "T1p6_ent_cand": 1.1042489146192869,
+          "argmax_match_rate": 0.9488095238095239,
+          "argmax_step0_match_rate": 0.961904761904762,
+          "argmax_gripper_match_rate": 0.9875,
+          "norm_action_max_ae": 1.176470588235294,
+          "norm_action_mean_ae": 0.010140056022408963,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.00617866648132838,
+          "gripper_env_match_rate": 0.9875,
+          "chunk_8x7_exact_match_rate": 0.03333333333333333,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.007971383568163116
+        },
+        "ours_current": {
+          "pixel_values_max_ae": 4.46875,
+          "pixel_values_mean_ae": 0.1476087190210819,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 1.0,
+          "active_position_ids_exact_match_rate": 1.0,
+          "vision_out_max_ae": 89.7109375,
+          "vision_out_mean_ae": 0.8905346969763438,
+          "projector_out_max_ae": 9.5625,
+          "projector_out_mean_ae": 0.1403515304128329,
+          "llm_hidden_max_ae": 9.5,
+          "llm_hidden_mean_ae": 0.6682030096650123,
+          "logits_max_ae": 43.5,
+          "logits_mean_ae": 2.4850268175204593,
+          "T1p0_kl_ref_to_cand": 0.9803035537401835,
+          "T1p0_kl_cand_to_ref": 1.0183845271666845,
+          "T1p0_tv": 0.21599738523364068,
+          "T1p0_ent_ref": 0.7027583420276642,
+          "T1p0_ent_cand": 0.858894900411057,
+          "T1p6_kl_ref_to_cand": 0.7109333689014117,
+          "T1p6_kl_cand_to_ref": 0.7415977027267218,
+          "T1p6_tv": 0.22470787664254507,
+          "T1p6_ent_ref": 1.0569238640367984,
+          "T1p6_ent_cand": 1.238078953543057,
+          "argmax_match_rate": 0.7928571428571427,
+          "argmax_step0_match_rate": 0.7857142857142858,
+          "argmax_gripper_match_rate": 0.9416666666666667,
+          "norm_action_max_ae": 1.176470588235294,
+          "norm_action_mean_ae": 0.044971988795518204,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.03031465464954135,
+          "gripper_env_match_rate": 0.9458333333333333,
+          "chunk_8x7_exact_match_rate": 0.0,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.03797571907531167
+        },
+        "rlinf_keep_stop_bidi": {
+          "pixel_values_max_ae": 0.0,
+          "pixel_values_mean_ae": 0.0,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 0.0,
+          "active_position_ids_exact_match_rate": 0.0,
+          "vision_out_max_ae": 0.0,
+          "vision_out_mean_ae": 0.0,
+          "projector_out_max_ae": 0.0,
+          "projector_out_mean_ae": 0.0,
+          "llm_hidden_max_ae": 5.0234375,
+          "llm_hidden_mean_ae": 0.15626688959697882,
+          "logits_max_ae": 11.703125,
+          "logits_mean_ae": 0.5836794597407182,
+          "T1p0_kl_ref_to_cand": 0.05070542017929256,
+          "T1p0_kl_cand_to_ref": 0.04521483516631027,
+          "T1p0_tv": 0.04940701570982734,
+          "T1p0_ent_ref": 0.7027583420276642,
+          "T1p0_ent_cand": 0.7048603882392247,
+          "T1p6_kl_ref_to_cand": 0.03188058238010853,
+          "T1p6_kl_cand_to_ref": 0.0305256418340529,
+          "T1p6_tv": 0.04855843310554822,
+          "T1p6_ent_ref": 1.0569238640367984,
+          "T1p6_ent_cand": 1.0753802798688412,
+          "argmax_match_rate": 0.9505952380952382,
+          "argmax_step0_match_rate": 0.9761904761904763,
+          "argmax_gripper_match_rate": 1.0,
+          "norm_action_max_ae": 0.8078431372549019,
+          "norm_action_mean_ae": 0.007343604108309991,
+          "unnorm_action_max_ae": 0.6269958051444462,
+          "unnorm_action_mean_ae": 0.004210625758628775,
+          "gripper_env_match_rate": 1.0,
+          "chunk_8x7_exact_match_rate": 0.03333333333333333,
+          "chunk_8x7_max_ae": 0.6269958051444462,
+          "chunk_8x7_mean_ae": 0.004210625758628775
+        },
+        "simplevla_keep_stop_bidi": {
+          "pixel_values_max_ae": 4.46875,
+          "pixel_values_mean_ae": 0.14869103680054346,
+          "input_ids_exact_match_rate": 0.0,
+          "attention_mask_exact_match_rate": 0.0,
+          "position_ids_exact_match_rate": 0.0,
+          "active_input_ids_exact_match_rate": 0.0,
+          "active_position_ids_exact_match_rate": 0.0,
+          "vision_out_max_ae": 94.4921875,
+          "vision_out_mean_ae": 0.896925151348114,
+          "projector_out_max_ae": 9.5,
+          "projector_out_mean_ae": 0.14100455989440283,
+          "llm_hidden_max_ae": 9.515625,
+          "llm_hidden_mean_ae": 0.6767465109626453,
+          "logits_max_ae": 44.0625,
+          "logits_mean_ae": 2.5180261840422946,
+          "T1p0_kl_ref_to_cand": 0.9805249303579331,
+          "T1p0_kl_cand_to_ref": 1.1100551063815753,
+          "T1p0_tv": 0.22458369334538777,
+          "T1p0_ent_ref": 0.7027583420276642,
+          "T1p0_ent_cand": 0.9081040912307798,
+          "T1p6_kl_ref_to_cand": 0.7289258552094301,
+          "T1p6_kl_cand_to_ref": 0.8174381074806054,
+          "T1p6_tv": 0.23480894540747008,
+          "T1p6_ent_ref": 1.0569238640367984,
+          "T1p6_ent_cand": 1.2993563203761975,
+          "argmax_match_rate": 0.798809523809524,
+          "argmax_step0_match_rate": 0.7857142857142858,
+          "argmax_gripper_match_rate": 0.95,
+          "norm_action_max_ae": 1.176470588235294,
+          "norm_action_mean_ae": 0.04275910364145658,
+          "unnorm_action_max_ae": 0.996078431372549,
+          "unnorm_action_mean_ae": 0.02860309383646958,
+          "gripper_env_match_rate": 0.9541666666666667,
+          "chunk_8x7_exact_match_rate": 0.0,
+          "chunk_8x7_max_ae": 2.0,
+          "chunk_8x7_mean_ae": 0.0350690135376834
+        }
+      }
+    }
+  },
+  "phase0d_rlinf_ablations_inits_0_4": [
+    {
+      "run_name": "V0_ours_orig_T1p6",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V0_ours_orig_T1p6",
+        "preproc": "ours_crop09",
+        "attn": "bidi",
+        "padding": "none",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 10,
+        "dummy_gripper": -1.0,
+        "max_steps": 520,
+        "temp": 1.6,
+        "decode_mode": "ours",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 38,
+      "total_n": 50,
+      "overall_sr": 0.76,
+      "wall_sec": 501.7,
+      "per_task": {
+        "T0": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 328.8
+        },
+        "T1": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 295.4
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 199.0
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 271.2
+        },
+        "T4": {
+          "ok": 1,
+          "n": 5,
+          "sr": 0.2,
+          "mean_steps": 461.4
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 214.4
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 308.8
+        },
+        "T7": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 428.6
+        },
+        "T8": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 454.0
+        },
+        "T9": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 330.6
+        }
+      }
+    },
+    {
+      "run_name": "V1_only_greedy_T0p0",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V1_only_greedy_T0p0",
+        "preproc": "ours_crop09",
+        "attn": "bidi",
+        "padding": "none",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 10,
+        "dummy_gripper": -1.0,
+        "max_steps": 520,
+        "temp": 0.0,
+        "decode_mode": "ours",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 33,
+      "total_n": 50,
+      "overall_sr": 0.66,
+      "wall_sec": 526.4,
+      "per_task": {
+        "T0": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 334.0
+        },
+        "T1": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 404.8
+        },
+        "T2": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 255.6
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 274.2
+        },
+        "T4": {
+          "ok": 1,
+          "n": 5,
+          "sr": 0.2,
+          "mean_steps": 462.8
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 206.8
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 306.6
+        },
+        "T7": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 441.6
+        },
+        "T8": {
+          "ok": 1,
+          "n": 5,
+          "sr": 0.2,
+          "mean_steps": 505.2
+        },
+        "T9": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 331.0
+        }
+      }
+    },
+    {
+      "run_name": "V2_only_nocrop_bicubic_T1p6",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V2_only_nocrop_bicubic_T1p6",
+        "preproc": "rlinf_nocrop_bicubic",
+        "attn": "bidi",
+        "padding": "none",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 10,
+        "dummy_gripper": -1.0,
+        "max_steps": 520,
+        "temp": 1.6,
+        "decode_mode": "ours",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 43,
+      "total_n": 50,
+      "overall_sr": 0.86,
+      "wall_sec": 469.2,
+      "per_task": {
+        "T0": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 328.4
+        },
+        "T1": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 353.4
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 185.0
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 275.0
+        },
+        "T4": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 348.8
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 193.6
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 304.4
+        },
+        "T7": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 356.8
+        },
+        "T8": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 416.0
+        },
+        "T9": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 283.2
+        }
+      }
+    },
+    {
+      "run_name": "V3_only_env_wait15_dummy0_T1p6",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V3_only_env_wait15_dummy0_T1p6",
+        "preproc": "ours_crop09",
+        "attn": "bidi",
+        "padding": "none",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 15,
+        "dummy_gripper": 0.0,
+        "max_steps": 512,
+        "temp": 1.6,
+        "decode_mode": "ours",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 45,
+      "total_n": 50,
+      "overall_sr": 0.9,
+      "wall_sec": 478.4,
+      "per_task": {
+        "T0": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 282.4
+        },
+        "T1": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 292.6
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 244.8
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 282.4
+        },
+        "T4": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 343.4
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 215.8
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 337.2
+        },
+        "T7": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 338.2
+        },
+        "T8": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 438.6
+        },
+        "T9": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 287.2
+        }
+      }
+    },
+    {
+      "run_name": "V4_rlinf_official_aligned_T1p6",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V4_rlinf_official_aligned_T1p6",
+        "preproc": "rlinf_nocrop_bicubic",
+        "attn": "bidi",
+        "padding": "rlinf_left128",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 15,
+        "dummy_gripper": 0.0,
+        "max_steps": 512,
+        "temp": 1.6,
+        "decode_mode": "rlinf",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 48,
+      "total_n": 50,
+      "overall_sr": 0.96,
+      "wall_sec": 467.0,
+      "per_task": {
+        "T0": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 274.8
+        },
+        "T1": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 237.0
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 195.4
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 277.2
+        },
+        "T4": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 348.4
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 194.4
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 310.0
+        },
+        "T7": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 337.4
+        },
+        "T8": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 374.8
+        },
+        "T9": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 282.0
+        }
+      }
+    },
+    {
+      "run_name": "V5_rlinf_official_aligned_T0p0",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V5_rlinf_official_aligned_T0p0",
+        "preproc": "rlinf_nocrop_bicubic",
+        "attn": "bidi",
+        "padding": "rlinf_left128",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 15,
+        "dummy_gripper": 0.0,
+        "max_steps": 512,
+        "temp": 0.0,
+        "decode_mode": "rlinf",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 48,
+      "total_n": 50,
+      "overall_sr": 0.96,
+      "wall_sec": 466.6,
+      "per_task": {
+        "T0": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 334.0
+        },
+        "T1": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 237.2
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 181.8
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 286.0
+        },
+        "T4": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 237.4
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 205.6
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 338.2
+        },
+        "T7": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 317.0
+        },
+        "T8": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 366.8
+        },
+        "T9": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 327.6
+        }
+      }
+    },
+    {
+      "run_name": "V3a_only_wait15_dummy_m1_T1p6",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V3a_only_wait15_dummy_m1_T1p6",
+        "preproc": "ours_crop09",
+        "attn": "bidi",
+        "padding": "none",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 15,
+        "dummy_gripper": -1.0,
+        "max_steps": 512,
+        "temp": 1.6,
+        "decode_mode": "ours",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 36,
+      "total_n": 50,
+      "overall_sr": 0.72,
+      "wall_sec": 0.0,
+      "per_task": {
+        "T0": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 327.0
+        },
+        "T1": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 405.2
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 237.8
+        },
+        "T3": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 309.2
+        },
+        "T4": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 401.6
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 216.6
+        },
+        "T6": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 355.2
+        },
+        "T7": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 444.8
+        },
+        "T8": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 414.4
+        },
+        "T9": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 327.8
+        }
+      }
+    },
+    {
+      "run_name": "V3b_only_dummy0_wait10_T1p6",
+      "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+      "config": {
+        "name": "V3b_only_dummy0_wait10_T1p6",
+        "preproc": "ours_crop09",
+        "attn": "bidi",
+        "padding": "none",
+        "stop_token": "strip",
+        "prompt_space": "space",
+        "wait_steps": 10,
+        "dummy_gripper": 0.0,
+        "max_steps": 512,
+        "temp": 1.6,
+        "decode_mode": "ours",
+        "seed": 0
+      },
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "init_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_ok": 40,
+      "total_n": 50,
+      "overall_sr": 0.8,
+      "wall_sec": 378.1,
+      "per_task": {
+        "T0": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 432.8
+        },
+        "T1": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 239.4
+        },
+        "T2": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 194.6
+        },
+        "T3": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 275.8
+        },
+        "T4": {
+          "ok": 2,
+          "n": 5,
+          "sr": 0.4,
+          "mean_steps": 399.4
+        },
+        "T5": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 203.4
+        },
+        "T6": {
+          "ok": 5,
+          "n": 5,
+          "sr": 1.0,
+          "mean_steps": 315.8
+        },
+        "T7": {
+          "ok": 3,
+          "n": 5,
+          "sr": 0.6,
+          "mean_steps": 428.0
+        },
+        "T8": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 417.2
+        },
+        "T9": {
+          "ok": 4,
+          "n": 5,
+          "sr": 0.8,
+          "mean_steps": 326.2
+        }
+      }
+    }
+  ],
+  "phase0e_cross_pipeline_screens_inits_0_4": {
+    "simplevla_teacher": [
+      {
+        "run_name": "SV_native_jpeg_crop09_keepstop_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "SV_native_jpeg_crop09_keepstop_T0p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "total_ok": 43,
+        "total_n": 50,
+        "overall_sr": 0.86,
+        "wall_sec": 490.8,
+        "per_task": {
+          "T0": {
+            "ok": 3,
+            "n": 5,
+            "sr": 0.6,
+            "mean_steps": 375.4
+          },
+          "T1": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 238.8
+          },
+          "T2": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 193.2
+          },
+          "T3": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 283.6
+          },
+          "T4": {
+            "ok": 2,
+            "n": 5,
+            "sr": 0.4,
+            "mean_steps": 409.2
+          },
+          "T5": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 186.6
+          },
+          "T6": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 279.0
+          },
+          "T7": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 307.4
+          },
+          "T8": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 384.4
+          },
+          "T9": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 328.2
+          }
+        }
+      },
+      {
+        "run_name": "SV_native_jpeg_crop09_keepstop_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "SV_native_jpeg_crop09_keepstop_T1p6",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "total_ok": 47,
+        "total_n": 50,
+        "overall_sr": 0.94,
+        "wall_sec": 447.7,
+        "per_task": {
+          "T0": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 333.8
+          },
+          "T1": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 233.4
+          },
+          "T2": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 210.4
+          },
+          "T3": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 294.0
+          },
+          "T4": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 317.6
+          },
+          "T5": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 197.0
+          },
+          "T6": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 277.8
+          },
+          "T7": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 305.2
+          },
+          "T8": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 374.2
+          },
+          "T9": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 285.0
+          }
+        }
+      },
+      {
+        "run_name": "SV_ours_crop09_stripstop_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "SV_ours_crop09_stripstop_T0p0",
+          "preproc": "ours_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 520,
+          "temp": 0.0,
+          "decode_mode": "ours",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "total_ok": 42,
+        "total_n": 50,
+        "overall_sr": 0.84,
+        "wall_sec": 486.3,
+        "per_task": {
+          "T0": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 330.0
+          },
+          "T1": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 232.4
+          },
+          "T2": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 196.0
+          },
+          "T3": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 323.0
+          },
+          "T4": {
+            "ok": 2,
+            "n": 5,
+            "sr": 0.4,
+            "mean_steps": 441.4
+          },
+          "T5": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 204.6
+          },
+          "T6": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 296.2
+          },
+          "T7": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 351.2
+          },
+          "T8": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 396.2
+          },
+          "T9": {
+            "ok": 3,
+            "n": 5,
+            "sr": 0.6,
+            "mean_steps": 381.0
+          }
+        }
+      },
+      {
+        "run_name": "SV_rlinf_nocrop_wait15_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "SV_rlinf_nocrop_wait15_T0p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "total_ok": 38,
+        "total_n": 50,
+        "overall_sr": 0.76,
+        "wall_sec": 557.5,
+        "per_task": {
+          "T0": {
+            "ok": 2,
+            "n": 5,
+            "sr": 0.4,
+            "mean_steps": 438.2
+          },
+          "T1": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 233.6
+          },
+          "T2": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 263.4
+          },
+          "T3": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 298.8
+          },
+          "T4": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 267.8
+          },
+          "T6": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 278.4
+          },
+          "T7": {
+            "ok": 4,
+            "n": 5,
+            "sr": 0.8,
+            "mean_steps": 360.8
+          },
+          "T8": {
+            "ok": 3,
+            "n": 5,
+            "sr": 0.6,
+            "mean_steps": 431.6
+          },
+          "T9": {
+            "ok": 5,
+            "n": 5,
+            "sr": 1.0,
+            "mean_steps": 283.6
+          }
+        }
+      }
+    ],
+    "sft_student": [
+      {
+        "run_name": "STU_simplevla_native_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "STU_simplevla_native_T0p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "total_ok": 5,
+        "total_n": 50,
+        "overall_sr": 0.1,
+        "wall_sec": 694.0,
+        "per_task": {
+          "T0": {
+            "ok": 1,
+            "n": 5,
+            "sr": 0.2,
+            "mean_steps": 470.6
+          },
+          "T1": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T2": {
+            "ok": 3,
+            "n": 5,
+            "sr": 0.6,
+            "mean_steps": 326.4
+          },
+          "T3": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T4": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T6": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T7": {
+            "ok": 1,
+            "n": 5,
+            "sr": 0.2,
+            "mean_steps": 466.4
+          },
+          "T8": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T9": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          }
+        }
+      },
+      {
+        "run_name": "STU_rlinf_native_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "STU_rlinf_native_T0p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "total_ok": 9,
+        "total_n": 50,
+        "overall_sr": 0.18,
+        "wall_sec": 710.6,
+        "per_task": {
+          "T0": {
+            "ok": 1,
+            "n": 5,
+            "sr": 0.2,
+            "mean_steps": 485.2
+          },
+          "T1": {
+            "ok": 1,
+            "n": 5,
+            "sr": 0.2,
+            "mean_steps": 463.8
+          },
+          "T2": {
+            "ok": 3,
+            "n": 5,
+            "sr": 0.6,
+            "mean_steps": 371.6
+          },
+          "T3": {
+            "ok": 3,
+            "n": 5,
+            "sr": 0.6,
+            "mean_steps": 393.8
+          },
+          "T4": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T6": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T7": {
+            "ok": 1,
+            "n": 5,
+            "sr": 0.2,
+            "mean_steps": 479.0
+          },
+          "T8": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T9": {
+            "ok": 0,
+            "n": 5,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          }
+        }
+      }
+    ]
+  },
+  "formal_paired_evaluations": {
+    "inits_0_19_n200": [
+      {
+        "run_name": "R2_rlinf_old_wrapper_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "R2_rlinf_old_wrapper_T1p6",
+          "preproc": "ours_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 520,
+          "temp": 1.6,
+          "decode_mode": "ours",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "total_ok": 151,
+        "total_n": 200,
+        "overall_sr": 0.755,
+        "wall_sec": 2175.6,
+        "per_task": {
+          "T0": {
+            "ok": 14,
+            "n": 20,
+            "sr": 0.7,
+            "mean_steps": 364.6
+          },
+          "T1": {
+            "ok": 15,
+            "n": 20,
+            "sr": 0.75,
+            "mean_steps": 312.1
+          },
+          "T2": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 252.4
+          },
+          "T3": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 302.8
+          },
+          "T4": {
+            "ok": 7,
+            "n": 20,
+            "sr": 0.35,
+            "mean_steps": 419.4
+          },
+          "T5": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 213.1
+          },
+          "T6": {
+            "ok": 17,
+            "n": 20,
+            "sr": 0.85,
+            "mean_steps": 372.6
+          },
+          "T7": {
+            "ok": 13,
+            "n": 20,
+            "sr": 0.65,
+            "mean_steps": 405.4
+          },
+          "T8": {
+            "ok": 15,
+            "n": 20,
+            "sr": 0.75,
+            "mean_steps": 413.1
+          },
+          "T9": {
+            "ok": 14,
+            "n": 20,
+            "sr": 0.7,
+            "mean_steps": 354.4
+          }
+        }
+      },
+      {
+        "run_name": "R2_rlinf_aligned_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "R2_rlinf_aligned_T1p6",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "total_ok": 184,
+        "total_n": 200,
+        "overall_sr": 0.92,
+        "wall_sec": 2015.5,
+        "per_task": {
+          "T0": {
+            "ok": 16,
+            "n": 20,
+            "sr": 0.8,
+            "mean_steps": 331.2
+          },
+          "T1": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 250.3
+          },
+          "T2": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 187.3
+          },
+          "T3": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 284.1
+          },
+          "T4": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 270.8
+          },
+          "T5": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 202.8
+          },
+          "T6": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 336.1
+          },
+          "T7": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 361.1
+          },
+          "T8": {
+            "ok": 15,
+            "n": 20,
+            "sr": 0.75,
+            "mean_steps": 396.6
+          },
+          "T9": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 292.1
+          }
+        }
+      },
+      {
+        "run_name": "R2_rlinf_aligned_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "R2_rlinf_aligned_T0p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "total_ok": 183,
+        "total_n": 200,
+        "overall_sr": 0.915,
+        "wall_sec": 2040.5,
+        "per_task": {
+          "T0": {
+            "ok": 15,
+            "n": 20,
+            "sr": 0.75,
+            "mean_steps": 344.5
+          },
+          "T1": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 236.4
+          },
+          "T2": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 185.9
+          },
+          "T3": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 282.4
+          },
+          "T4": {
+            "ok": 15,
+            "n": 20,
+            "sr": 0.75,
+            "mean_steps": 311.6
+          },
+          "T5": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 209.1
+          },
+          "T6": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 344.5
+          },
+          "T7": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 340.6
+          },
+          "T8": {
+            "ok": 15,
+            "n": 20,
+            "sr": 0.75,
+            "mean_steps": 395.6
+          },
+          "T9": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 282.7
+          }
+        }
+      },
+      {
+        "run_name": "R2_simplevla_native_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "R2_simplevla_native_T0p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "total_ok": 180,
+        "total_n": 200,
+        "overall_sr": 0.9,
+        "wall_sec": 1986.4,
+        "per_task": {
+          "T0": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 296.0
+          },
+          "T1": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 250.3
+          },
+          "T2": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 203.1
+          },
+          "T3": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 291.0
+          },
+          "T4": {
+            "ok": 10,
+            "n": 20,
+            "sr": 0.5,
+            "mean_steps": 388.9
+          },
+          "T5": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 221.7
+          },
+          "T6": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 312.1
+          },
+          "T7": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 331.2
+          },
+          "T8": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 367.4
+          },
+          "T9": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 296.6
+          }
+        }
+      },
+      {
+        "run_name": "R2_simplevla_native_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "R2_simplevla_native_T1p6",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "total_ok": 179,
+        "total_n": 200,
+        "overall_sr": 0.895,
+        "wall_sec": 1924.3,
+        "per_task": {
+          "T0": {
+            "ok": 17,
+            "n": 20,
+            "sr": 0.85,
+            "mean_steps": 325.4
+          },
+          "T1": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 250.4
+          },
+          "T2": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 233.9
+          },
+          "T3": {
+            "ok": 17,
+            "n": 20,
+            "sr": 0.85,
+            "mean_steps": 303.8
+          },
+          "T4": {
+            "ok": 16,
+            "n": 20,
+            "sr": 0.8,
+            "mean_steps": 302.1
+          },
+          "T5": {
+            "ok": 20,
+            "n": 20,
+            "sr": 1.0,
+            "mean_steps": 211.4
+          },
+          "T6": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 304.2
+          },
+          "T7": {
+            "ok": 19,
+            "n": 20,
+            "sr": 0.95,
+            "mean_steps": 326.7
+          },
+          "T8": {
+            "ok": 16,
+            "n": 20,
+            "sr": 0.8,
+            "mean_steps": 394.7
+          },
+          "T9": {
+            "ok": 18,
+            "n": 20,
+            "sr": 0.9,
+            "mean_steps": 311.9
+          }
+        }
+      }
+    ],
+    "val_30_39_n100_teachers": [
+      {
+        "run_name": "VAL_rlinf_old_wrapper_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "VAL_rlinf_old_wrapper_T1p6",
+          "preproc": "ours_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 520,
+          "temp": 1.6,
+          "decode_mode": "ours",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 77,
+        "total_n": 100,
+        "overall_sr": 0.77,
+        "wall_sec": 1088.3,
+        "per_task": {
+          "T0": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 344.2
+          },
+          "T1": {
+            "ok": 6,
+            "n": 10,
+            "sr": 0.6,
+            "mean_steps": 353.0
+          },
+          "T2": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 268.1
+          },
+          "T3": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 329.7
+          },
+          "T4": {
+            "ok": 5,
+            "n": 10,
+            "sr": 0.5,
+            "mean_steps": 374.3
+          },
+          "T5": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 266.9
+          },
+          "T6": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 375.1
+          },
+          "T7": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 388.2
+          },
+          "T8": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 363.3
+          },
+          "T9": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 361.7
+          }
+        }
+      },
+      {
+        "run_name": "VAL_rlinf_aligned_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "VAL_rlinf_aligned_T0p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 89,
+        "total_n": 100,
+        "overall_sr": 0.89,
+        "wall_sec": 1036.9,
+        "per_task": {
+          "T0": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 387.1
+          },
+          "T1": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 268.9
+          },
+          "T2": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 187.0
+          },
+          "T3": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 296.9
+          },
+          "T4": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 325.1
+          },
+          "T5": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 207.3
+          },
+          "T6": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 339.4
+          },
+          "T7": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 364.4
+          },
+          "T8": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 411.5
+          },
+          "T9": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 286.3
+          }
+        }
+      },
+      {
+        "run_name": "VAL_rlinf_aligned_T1p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "VAL_rlinf_aligned_T1p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 1.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 88,
+        "total_n": 100,
+        "overall_sr": 0.88,
+        "wall_sec": 1046.2,
+        "per_task": {
+          "T0": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 328.0
+          },
+          "T1": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 267.1
+          },
+          "T2": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 230.0
+          },
+          "T3": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 307.5
+          },
+          "T4": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 318.1
+          },
+          "T5": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 256.6
+          },
+          "T6": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 319.5
+          },
+          "T7": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 352.7
+          },
+          "T8": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 385.5
+          },
+          "T9": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 348.5
+          }
+        }
+      },
+      {
+        "run_name": "VAL_rlinf_aligned_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/RLinf-OpenVLAOFT-GRPO-LIBERO-long",
+        "config": {
+          "name": "VAL_rlinf_aligned_T1p6",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 89,
+        "total_n": 100,
+        "overall_sr": 0.89,
+        "wall_sec": 1036.6,
+        "per_task": {
+          "T0": {
+            "ok": 6,
+            "n": 10,
+            "sr": 0.6,
+            "mean_steps": 376.9
+          },
+          "T1": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 319.8
+          },
+          "T2": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 195.2
+          },
+          "T3": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 340.0
+          },
+          "T4": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 242.1
+          },
+          "T5": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 232.9
+          },
+          "T6": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 328.5
+          },
+          "T7": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 345.3
+          },
+          "T8": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 371.3
+          },
+          "T9": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 286.4
+          }
+        }
+      },
+      {
+        "run_name": "VAL_simplevla_native_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "VAL_simplevla_native_T0p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 90,
+        "total_n": 100,
+        "overall_sr": 0.9,
+        "wall_sec": 1012.5,
+        "per_task": {
+          "T0": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 368.8
+          },
+          "T1": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 241.7
+          },
+          "T2": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 235.6
+          },
+          "T3": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 289.5
+          },
+          "T4": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 326.2
+          },
+          "T5": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 263.5
+          },
+          "T6": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 315.1
+          },
+          "T7": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 303.2
+          },
+          "T8": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 388.9
+          },
+          "T9": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 311.3
+          }
+        }
+      },
+      {
+        "run_name": "VAL_simplevla_native_T1p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "VAL_simplevla_native_T1p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 1.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 85,
+        "total_n": 100,
+        "overall_sr": 0.85,
+        "wall_sec": 1044.5,
+        "per_task": {
+          "T0": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 339.3
+          },
+          "T1": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 318.9
+          },
+          "T2": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 266.8
+          },
+          "T3": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 289.2
+          },
+          "T4": {
+            "ok": 5,
+            "n": 10,
+            "sr": 0.5,
+            "mean_steps": 397.4
+          },
+          "T5": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 227.6
+          },
+          "T6": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 357.3
+          },
+          "T7": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 299.2
+          },
+          "T8": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 366.3
+          },
+          "T9": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 281.6
+          }
+        }
+      },
+      {
+        "run_name": "VAL_simplevla_native_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/openvla-oft-libero10-traj1-rl",
+        "config": {
+          "name": "VAL_simplevla_native_T1p6",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 88,
+        "total_n": 100,
+        "overall_sr": 0.88,
+        "wall_sec": 1035.4,
+        "per_task": {
+          "T0": {
+            "ok": 8,
+            "n": 10,
+            "sr": 0.8,
+            "mean_steps": 348.7
+          },
+          "T1": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 319.4
+          },
+          "T2": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 203.4
+          },
+          "T3": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 290.9
+          },
+          "T4": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 306.4
+          },
+          "T5": {
+            "ok": 10,
+            "n": 10,
+            "sr": 1.0,
+            "mean_steps": 211.9
+          },
+          "T6": {
+            "ok": 7,
+            "n": 10,
+            "sr": 0.7,
+            "mean_steps": 353.8
+          },
+          "T7": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 331.2
+          },
+          "T8": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 382.0
+          },
+          "T9": {
+            "ok": 9,
+            "n": 10,
+            "sr": 0.9,
+            "mean_steps": 315.9
+          }
+        }
+      }
+    ],
+    "val_30_39_n100_student": [
+      {
+        "run_name": "VAL_student_simplevla_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "VAL_student_simplevla_T0p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 11,
+        "total_n": 100,
+        "overall_sr": 0.11,
+        "wall_sec": 1448.6,
+        "per_task": {
+          "T0": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T1": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 458.7
+          },
+          "T2": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 431.6
+          },
+          "T3": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 463.0
+          },
+          "T4": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T6": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 486.3
+          },
+          "T7": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 495.7
+          },
+          "T8": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 485.6
+          },
+          "T9": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          }
+        }
+      },
+      {
+        "run_name": "VAL_student_simplevla_T1p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "VAL_student_simplevla_T1p0",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 1.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 17,
+        "total_n": 100,
+        "overall_sr": 0.17,
+        "wall_sec": 1412.9,
+        "per_task": {
+          "T0": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 493.0
+          },
+          "T1": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 488.4
+          },
+          "T2": {
+            "ok": 4,
+            "n": 10,
+            "sr": 0.4,
+            "mean_steps": 399.1
+          },
+          "T3": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 470.8
+          },
+          "T4": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 492.6
+          },
+          "T5": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 454.8
+          },
+          "T6": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 507.8
+          },
+          "T7": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 502.4
+          },
+          "T8": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 489.1
+          },
+          "T9": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 497.6
+          }
+        }
+      },
+      {
+        "run_name": "VAL_student_simplevla_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "VAL_student_simplevla_T1p6",
+          "preproc": "simplevla_jpeg_crop09",
+          "attn": "bidi",
+          "padding": "none",
+          "stop_token": "keep",
+          "prompt_space": "nospace",
+          "wait_steps": 10,
+          "dummy_gripper": -1.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 13,
+        "total_n": 100,
+        "overall_sr": 0.13,
+        "wall_sec": 1422.3,
+        "per_task": {
+          "T0": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 493.4
+          },
+          "T1": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 458.6
+          },
+          "T2": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 429.8
+          },
+          "T3": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 447.1
+          },
+          "T4": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T6": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T7": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 494.0
+          },
+          "T8": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 499.8
+          },
+          "T9": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 468.0
+          }
+        }
+      },
+      {
+        "run_name": "VAL_student_rlinf_T0p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "VAL_student_rlinf_T0p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 0.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 13,
+        "total_n": 100,
+        "overall_sr": 0.13,
+        "wall_sec": 1468.6,
+        "per_task": {
+          "T0": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T1": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T2": {
+            "ok": 4,
+            "n": 10,
+            "sr": 0.4,
+            "mean_steps": 387.6
+          },
+          "T3": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 437.6
+          },
+          "T4": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 483.7
+          },
+          "T6": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 496.7
+          },
+          "T7": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 493.8
+          },
+          "T8": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 485.0
+          },
+          "T9": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 488.7
+          }
+        }
+      },
+      {
+        "run_name": "VAL_student_rlinf_T1p0",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "VAL_student_rlinf_T1p0",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 1.0,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 15,
+        "total_n": 100,
+        "overall_sr": 0.15,
+        "wall_sec": 1460.4,
+        "per_task": {
+          "T0": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 488.5
+          },
+          "T1": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 437.2
+          },
+          "T2": {
+            "ok": 4,
+            "n": 10,
+            "sr": 0.4,
+            "mean_steps": 388.8
+          },
+          "T3": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 452.1
+          },
+          "T4": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 2,
+            "n": 10,
+            "sr": 0.2,
+            "mean_steps": 467.5
+          },
+          "T6": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T7": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T8": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 504.7
+          },
+          "T9": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          }
+        }
+      },
+      {
+        "run_name": "VAL_student_rlinf_T1p6",
+        "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+        "config": {
+          "name": "VAL_student_rlinf_T1p6",
+          "preproc": "rlinf_nocrop_bicubic",
+          "attn": "bidi",
+          "padding": "rlinf_left128",
+          "stop_token": "strip",
+          "prompt_space": "space",
+          "wait_steps": 15,
+          "dummy_gripper": 0.0,
+          "max_steps": 512,
+          "temp": 1.6,
+          "decode_mode": "rlinf",
+          "seed": 0
+        },
+        "tasks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "init_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "total_ok": 11,
+        "total_n": 100,
+        "overall_sr": 0.11,
+        "wall_sec": 1484.4,
+        "per_task": {
+          "T0": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T1": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T2": {
+            "ok": 4,
+            "n": 10,
+            "sr": 0.4,
+            "mean_steps": 396.1
+          },
+          "T3": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 498.6
+          },
+          "T4": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T5": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 480.8
+          },
+          "T6": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 500.8
+          },
+          "T7": {
+            "ok": 0,
+            "n": 10,
+            "sr": 0.0,
+            "mean_steps": 512.0
+          },
+          "T8": {
+            "ok": 3,
+            "n": 10,
+            "sr": 0.3,
+            "mean_steps": 479.2
+          },
+          "T9": {
+            "ok": 1,
+            "n": 10,
+            "sr": 0.1,
+            "mean_steps": 490.6
+          }
+        }
+      }
+    ],
+    "combined_n300_non_test": {
+      "rlinf_old_wrapper_T1p6": {
+        "ok": 228,
+        "n": 300,
+        "sr": 0.76,
+        "n200_sr": 0.755,
+        "val100_sr": 0.77,
+        "per_task": {
+          "T0": {
+            "ok": 23,
+            "n": 30,
+            "sr": 0.7667
+          },
+          "T1": {
+            "ok": 21,
+            "n": 30,
+            "sr": 0.7
+          },
+          "T2": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T3": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T4": {
+            "ok": 12,
+            "n": 30,
+            "sr": 0.4
+          },
+          "T5": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T6": {
+            "ok": 25,
+            "n": 30,
+            "sr": 0.8333
+          },
+          "T7": {
+            "ok": 20,
+            "n": 30,
+            "sr": 0.6667
+          },
+          "T8": {
+            "ok": 25,
+            "n": 30,
+            "sr": 0.8333
+          },
+          "T9": {
+            "ok": 21,
+            "n": 30,
+            "sr": 0.7
+          }
+        }
+      },
+      "rlinf_aligned_T1p6": {
+        "ok": 273,
+        "n": 300,
+        "sr": 0.91,
+        "n200_sr": 0.92,
+        "val100_sr": 0.89,
+        "per_task": {
+          "T0": {
+            "ok": 22,
+            "n": 30,
+            "sr": 0.7333
+          },
+          "T1": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T2": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          },
+          "T3": {
+            "ok": 27,
+            "n": 30,
+            "sr": 0.9
+          },
+          "T4": {
+            "ok": 28,
+            "n": 30,
+            "sr": 0.9333
+          },
+          "T5": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          },
+          "T6": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T7": {
+            "ok": 28,
+            "n": 30,
+            "sr": 0.9333
+          },
+          "T8": {
+            "ok": 24,
+            "n": 30,
+            "sr": 0.8
+          },
+          "T9": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          }
+        }
+      },
+      "rlinf_aligned_T0p0": {
+        "ok": 272,
+        "n": 300,
+        "sr": 0.906667,
+        "n200_sr": 0.915,
+        "val100_sr": 0.89,
+        "per_task": {
+          "T0": {
+            "ok": 22,
+            "n": 30,
+            "sr": 0.7333
+          },
+          "T1": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T2": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          },
+          "T3": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T4": {
+            "ok": 23,
+            "n": 30,
+            "sr": 0.7667
+          },
+          "T5": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          },
+          "T6": {
+            "ok": 27,
+            "n": 30,
+            "sr": 0.9
+          },
+          "T7": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          },
+          "T8": {
+            "ok": 22,
+            "n": 30,
+            "sr": 0.7333
+          },
+          "T9": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          }
+        }
+      },
+      "simplevla_native_T0p0": {
+        "ok": 270,
+        "n": 300,
+        "sr": 0.9,
+        "n200_sr": 0.9,
+        "val100_sr": 0.9,
+        "per_task": {
+          "T0": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T1": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T2": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T3": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T4": {
+            "ok": 19,
+            "n": 30,
+            "sr": 0.6333
+          },
+          "T5": {
+            "ok": 28,
+            "n": 30,
+            "sr": 0.9333
+          },
+          "T6": {
+            "ok": 27,
+            "n": 30,
+            "sr": 0.9
+          },
+          "T7": {
+            "ok": 29,
+            "n": 30,
+            "sr": 0.9667
+          },
+          "T8": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T9": {
+            "ok": 28,
+            "n": 30,
+            "sr": 0.9333
+          }
+        }
+      },
+      "simplevla_native_T1p6": {
+        "ok": 267,
+        "n": 300,
+        "sr": 0.89,
+        "n200_sr": 0.895,
+        "val100_sr": 0.88,
+        "per_task": {
+          "T0": {
+            "ok": 25,
+            "n": 30,
+            "sr": 0.8333
+          },
+          "T1": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T2": {
+            "ok": 28,
+            "n": 30,
+            "sr": 0.9333
+          },
+          "T3": {
+            "ok": 27,
+            "n": 30,
+            "sr": 0.9
+          },
+          "T4": {
+            "ok": 25,
+            "n": 30,
+            "sr": 0.8333
+          },
+          "T5": {
+            "ok": 30,
+            "n": 30,
+            "sr": 1.0
+          },
+          "T6": {
+            "ok": 26,
+            "n": 30,
+            "sr": 0.8667
+          },
+          "T7": {
+            "ok": 28,
+            "n": 30,
+            "sr": 0.9333
+          },
+          "T8": {
+            "ok": 25,
+            "n": 30,
+            "sr": 0.8333
+          },
+          "T9": {
+            "ok": 27,
+            "n": 30,
+            "sr": 0.9
+          }
+        }
+      }
+    }
+  },
+  "paired_statistical_tests": [
+    {
+      "comparison": "Screen(n=50): V0 -> V1_only_greedy_T0p0",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.66,
+      "delta_pp": -9.999999999999998,
+      "ci95_pp": [
+        -20.0,
+        -2.0
+      ],
+      "discordant_01_b_wins": 0,
+      "discordant_10_a_wins": 5,
+      "both_succ": 33,
+      "both_fail": 12,
+      "mcnemar_exact_p": 0.0625
+    },
+    {
+      "comparison": "Screen(n=50): V0 -> V2_only_nocrop_bicubic_T1p6",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.86,
+      "delta_pp": 9.999999999999998,
+      "ci95_pp": [
+        -2.0,
+        22.0
+      ],
+      "discordant_01_b_wins": 8,
+      "discordant_10_a_wins": 3,
+      "both_succ": 35,
+      "both_fail": 4,
+      "mcnemar_exact_p": 0.2265625
+    },
+    {
+      "comparison": "Screen(n=50): V0 -> V3_only_env_wait15_dummy0_T1p6",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.9,
+      "delta_pp": 14.000000000000002,
+      "ci95_pp": [
+        2.0,
+        26.0
+      ],
+      "discordant_01_b_wins": 9,
+      "discordant_10_a_wins": 2,
+      "both_succ": 36,
+      "both_fail": 3,
+      "mcnemar_exact_p": 0.0654296875
+    },
+    {
+      "comparison": "Screen(n=50): V0 -> V4_rlinf_official_aligned_T1p6",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.96,
+      "delta_pp": 19.999999999999996,
+      "ci95_pp": [
+        8.0,
+        32.0
+      ],
+      "discordant_01_b_wins": 11,
+      "discordant_10_a_wins": 1,
+      "both_succ": 37,
+      "both_fail": 1,
+      "mcnemar_exact_p": 0.00634765625
+    },
+    {
+      "comparison": "Screen(n=50): V0 -> V5_rlinf_official_aligned_T0p0",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.96,
+      "delta_pp": 19.999999999999996,
+      "ci95_pp": [
+        8.0,
+        32.0
+      ],
+      "discordant_01_b_wins": 11,
+      "discordant_10_a_wins": 1,
+      "both_succ": 37,
+      "both_fail": 1,
+      "mcnemar_exact_p": 0.00634765625
+    },
+    {
+      "comparison": "Screen(n=50): V0 -> V3a_only_wait15_dummy_m1_T1p6",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.72,
+      "delta_pp": -4.0000000000000036,
+      "ci95_pp": [
+        -18.0,
+        10.0
+      ],
+      "discordant_01_b_wins": 5,
+      "discordant_10_a_wins": 7,
+      "both_succ": 31,
+      "both_fail": 7,
+      "mcnemar_exact_p": 0.7744140625
+    },
+    {
+      "comparison": "Screen(n=50): V0 -> V3b_only_dummy0_wait10_T1p6",
+      "n": 50,
+      "sr_a": 0.76,
+      "sr_b": 0.8,
+      "delta_pp": 4.0000000000000036,
+      "ci95_pp": [
+        -10.0,
+        18.0
+      ],
+      "discordant_01_b_wins": 7,
+      "discordant_10_a_wins": 5,
+      "both_succ": 33,
+      "both_fail": 5,
+      "mcnemar_exact_p": 0.7744140625
+    },
+    {
+      "comparison": "Screen(n=50): V1(Greedy old) -> V5(Greedy aligned)",
+      "n": 50,
+      "sr_a": 0.66,
+      "sr_b": 0.96,
+      "delta_pp": 29.999999999999993,
+      "ci95_pp": [
+        16.0,
+        44.0
+      ],
+      "discordant_01_b_wins": 16,
+      "discordant_10_a_wins": 1,
+      "both_succ": 32,
+      "both_fail": 1,
+      "mcnemar_exact_p": 0.000274658203125
+    },
+    {
+      "comparison": "n=200(0..19): RLinf old T1.6 -> aligned T1.6",
+      "n": 200,
+      "sr_a": 0.755,
+      "sr_b": 0.92,
+      "delta_pp": 16.500000000000004,
+      "ci95_pp": [
+        9.5,
+        23.5
+      ],
+      "discordant_01_b_wins": 45,
+      "discordant_10_a_wins": 12,
+      "both_succ": 139,
+      "both_fail": 4,
+      "mcnemar_exact_p": 1.3127443164284713e-05
+    },
+    {
+      "comparison": "n=200(0..19): RLinf old T1.6 -> aligned T0.0",
+      "n": 200,
+      "sr_a": 0.755,
+      "sr_b": 0.915,
+      "delta_pp": 16.000000000000004,
+      "ci95_pp": [
+        9.5,
+        22.5
+      ],
+      "discordant_01_b_wins": 41,
+      "discordant_10_a_wins": 9,
+      "both_succ": 142,
+      "both_fail": 8,
+      "mcnemar_exact_p": 5.614100093254137e-06
+    },
+    {
+      "comparison": "n=200(0..19): SimpleVLA T0.0 -> RLinf T0.0",
+      "n": 200,
+      "sr_a": 0.9,
+      "sr_b": 0.915,
+      "delta_pp": 1.5000000000000013,
+      "ci95_pp": [
+        -4.0,
+        7.0
+      ],
+      "discordant_01_b_wins": 17,
+      "discordant_10_a_wins": 14,
+      "both_succ": 166,
+      "both_fail": 3,
+      "mcnemar_exact_p": 0.720100131817162
+    },
+    {
+      "comparison": "n=200(0..19): SimpleVLA T1.6 -> RLinf T1.6",
+      "n": 200,
+      "sr_a": 0.895,
+      "sr_b": 0.92,
+      "delta_pp": 2.500000000000002,
+      "ci95_pp": [
+        -2.5,
+        8.0
+      ],
+      "discordant_01_b_wins": 17,
+      "discordant_10_a_wins": 12,
+      "both_succ": 167,
+      "both_fail": 4,
+      "mcnemar_exact_p": 0.45825831964612007
+    },
+    {
+      "comparison": "val(30..39): RLinf old T1.6 -> aligned T1.6",
+      "n": 100,
+      "sr_a": 0.77,
+      "sr_b": 0.89,
+      "delta_pp": 12.0,
+      "ci95_pp": [
+        2.0,
+        22.0
+      ],
+      "discordant_01_b_wins": 20,
+      "discordant_10_a_wins": 8,
+      "both_succ": 69,
+      "both_fail": 3,
+      "mcnemar_exact_p": 0.03569813817739487
+    },
+    {
+      "comparison": "val(30..39): SimpleVLA T0.0 -> RLinf T0.0",
+      "n": 100,
+      "sr_a": 0.9,
+      "sr_b": 0.89,
+      "delta_pp": -1.0000000000000009,
+      "ci95_pp": [
+        -9.0,
+        7.0
+      ],
+      "discordant_01_b_wins": 8,
+      "discordant_10_a_wins": 9,
+      "both_succ": 81,
+      "both_fail": 2,
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "comparison": "val(30..39): SimpleVLA T1.6 -> RLinf T1.6",
+      "n": 100,
+      "sr_a": 0.88,
+      "sr_b": 0.89,
+      "delta_pp": 1.0000000000000009,
+      "ci95_pp": [
+        -8.0,
+        10.0
+      ],
+      "discordant_01_b_wins": 10,
+      "discordant_10_a_wins": 9,
+      "both_succ": 79,
+      "both_fail": 2,
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "comparison": "COMB(n=300): RLinf old T1.6 -> aligned T1.6",
+      "n": 300,
+      "sr_a": 0.76,
+      "sr_b": 0.91,
+      "delta_pp": 15.000000000000002,
+      "ci95_pp": [
+        9.0,
+        20.67
+      ],
+      "discordant_01_b_wins": 65,
+      "discordant_10_a_wins": 20,
+      "both_succ": 208,
+      "both_fail": 7,
+      "mcnemar_exact_p": 1.029887431251981e-06
+    },
+    {
+      "comparison": "COMB(n=300): SimpleVLA T0.0 -> RLinf T0.0",
+      "n": 300,
+      "sr_a": 0.9,
+      "sr_b": 0.9066666666666666,
+      "delta_pp": 0.6666666666666599,
+      "ci95_pp": [
+        -4.0,
+        5.0
+      ],
+      "discordant_01_b_wins": 25,
+      "discordant_10_a_wins": 23,
+      "both_succ": 247,
+      "both_fail": 5,
+      "mcnemar_exact_p": 0.8854334972865132
+    },
+    {
+      "comparison": "COMB(n=300): SimpleVLA T1.6 -> RLinf T1.6",
+      "n": 300,
+      "sr_a": 0.89,
+      "sr_b": 0.91,
+      "delta_pp": 2.0000000000000018,
+      "ci95_pp": [
+        -2.67,
+        6.33
+      ],
+      "discordant_01_b_wins": 27,
+      "discordant_10_a_wins": 21,
+      "both_succ": 246,
+      "both_fail": 6,
+      "mcnemar_exact_p": 0.4708790136217118
+    },
+    {
+      "comparison": "COMB(n=300): SimpleVLA T0.0(best) -> RLinf T1.6(best)",
+      "n": 300,
+      "sr_a": 0.9,
+      "sr_b": 0.91,
+      "delta_pp": 1.0000000000000009,
+      "ci95_pp": [
+        -3.67,
+        5.67
+      ],
+      "discordant_01_b_wins": 26,
+      "discordant_10_a_wins": 23,
+      "both_succ": 247,
+      "both_fail": 4,
+      "mcnemar_exact_p": 0.7754496546815659
+    },
+    {
+      "comparison": "val(30..39): Student SimpleVLA T0.0 -> RLinf T0.0",
+      "n": 100,
+      "sr_a": 0.11,
+      "sr_b": 0.13,
+      "delta_pp": 2.0,
+      "ci95_pp": [
+        -7.0,
+        11.0
+      ],
+      "discordant_01_b_wins": 11,
+      "discordant_10_a_wins": 9,
+      "both_succ": 2,
+      "both_fail": 78,
+      "mcnemar_exact_p": 0.8238029479980469
+    },
+    {
+      "comparison": "val(30..39): Student SimpleVLA T1.0 -> RLinf T1.0",
+      "n": 100,
+      "sr_a": 0.17,
+      "sr_b": 0.15,
+      "delta_pp": -2.0,
+      "ci95_pp": [
+        -11.0,
+        7.0
+      ],
+      "discordant_01_b_wins": 10,
+      "discordant_10_a_wins": 12,
+      "both_succ": 5,
+      "both_fail": 73,
+      "mcnemar_exact_p": 0.8318119049072266
+    },
+    {
+      "comparison": "val(30..39): Student SimpleVLA T1.6 -> RLinf T1.6",
+      "n": 100,
+      "sr_a": 0.13,
+      "sr_b": 0.11,
+      "delta_pp": -2.0,
+      "ci95_pp": [
+        -11.0,
+        7.0
+      ],
+      "discordant_01_b_wins": 10,
+      "discordant_10_a_wins": 12,
+      "both_succ": 1,
+      "both_fail": 77,
+      "mcnemar_exact_p": 0.8318119049072266
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+[
+  {
+    "run_name": "STU_simplevla_native_T0p0",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "STU_simplevla_native_T0p0",
+      "preproc": "simplevla_jpeg_crop09",
+      "attn": "bidi",
+      "padding": "none",
+      "stop_token": "keep",
+      "prompt_space": "nospace",
+      "wait_steps": 10,
+      "dummy_gripper": -1.0,
+      "max_steps": 512,
+      "temp": 0.0,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_ok": 5,
+    "total_n": 50,
+    "overall_sr": 0.1,
+    "macro_sr": 0.1,
+    "wall_sec": 694.0,
+    "per_task": {
+      "T0": {
+        "ok": 1,
+        "n": 5,
+        "sr": 0.2,
+        "mean_steps": 470.6,
+        "mean_succ_steps": 305.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 305,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T1": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 3,
+        "n": 5,
+        "sr": 0.6,
+        "mean_steps": 326.4,
+        "mean_succ_steps": 202.66666666666666,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 205,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 196,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 207,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T3": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 1,
+        "n": 5,
+        "sr": 0.2,
+        "mean_steps": 466.4,
+        "mean_succ_steps": 284.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 284,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_name": "STU_rlinf_native_T0p0",
+    "model_dir": "/home/sunjz/srpo_oft/models/Openvla-oft-SFT-libero10-traj1",
+    "config": {
+      "name": "STU_rlinf_native_T0p0",
+      "preproc": "rlinf_nocrop_bicubic",
+      "attn": "bidi",
+      "padding": "rlinf_left128",
+      "stop_token": "strip",
+      "prompt_space": "space",
+      "wait_steps": 15,
+      "dummy_gripper": 0.0,
+      "max_steps": 512,
+      "temp": 0.0,
+      "decode_mode": "rlinf",
+      "seed": 0
+    },
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "init_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_ok": 9,
+    "total_n": 50,
+    "overall_sr": 0.18,
+    "macro_sr": 0.18,
+    "wall_sec": 710.6,
+    "per_task": {
+      "T0": {
+        "ok": 1,
+        "n": 5,
+        "sr": 0.2,
+        "mean_steps": 485.2,
+        "mean_succ_steps": 378.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 1,
+            "steps": 378,
+            "reason": "success"
+          }
+        }
+      },
+      "T1": {
+        "ok": 1,
+        "n": 5,
+        "sr": 0.2,
+        "mean_steps": 463.8,
+        "mean_succ_steps": 271.0,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 271,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T2": {
+        "ok": 3,
+        "n": 5,
+        "sr": 0.6,
+        "mean_steps": 371.6,
+        "mean_succ_steps": 278.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 173,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 1,
+            "steps": 433,
+            "reason": "success"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 228,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T3": {
+        "ok": 3,
+        "n": 5,
+        "sr": 0.6,
+        "mean_steps": 393.8,
+        "mean_succ_steps": 315.0,
+        "by_init": {
+          "0": {
+            "ok": 1,
+            "steps": 473,
+            "reason": "success"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 233,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 1,
+            "steps": 239,
+            "reason": "success"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T4": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T5": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T6": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T7": {
+        "ok": 1,
+        "n": 5,
+        "sr": 0.2,
+        "mean_steps": 479.0,
+        "mean_succ_steps": 347.0,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 1,
+            "steps": 347,
+            "reason": "success"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T8": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      },
+      "T9": {
+        "ok": 0,
+        "n": 5,
+        "sr": 0.0,
+        "mean_steps": 512.0,
+        "mean_succ_steps": null,
+        "by_init": {
+          "0": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "1": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "2": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "3": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          },
+          "4": {
+            "ok": 0,
+            "steps": 512,
+            "reason": "timeout"
+          }
+        }
+      }
+    }
+  }
+]

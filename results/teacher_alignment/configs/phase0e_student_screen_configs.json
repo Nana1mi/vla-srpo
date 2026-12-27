@@ -1,0 +1,30 @@
+[
+  {
+    "name": "STU_simplevla_native_T0p0",
+    "preproc": "simplevla_jpeg_crop09",
+    "attn": "bidi",
+    "padding": "none",
+    "stop_token": "keep",
+    "prompt_space": "nospace",
+    "wait_steps": 10,
+    "dummy_gripper": -1.0,
+    "max_steps": 512,
+    "temp": 0.0,
+    "decode_mode": "rlinf",
+    "seed": 0
+  },
+  {
+    "name": "STU_rlinf_native_T0p0",
+    "preproc": "rlinf_nocrop_bicubic",
+    "attn": "bidi",
+    "padding": "rlinf_left128",
+    "stop_token": "strip",
+    "prompt_space": "space",
+    "wait_steps": 15,
+    "dummy_gripper": 0.0,
+    "max_steps": 512,
+    "temp": 0.0,
+    "decode_mode": "rlinf",
+    "seed": 0
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "V3a_only_wait15_dummy_m1_T1p6",
+    "preproc": "ours_crop09",
+    "attn": "bidi",
+    "padding": "none",
+    "stop_token": "strip",
+    "prompt_space": "space",
+    "wait_steps": 15,
+    "dummy_gripper": -1.0,
+    "max_steps": 512,
+    "temp": 1.6,
+    "decode_mode": "ours",
+    "seed": 0
+  },
+  {
+    "name": "V3b_only_dummy0_wait10_T1p6",
+    "preproc": "ours_crop09",
+    "attn": "bidi",
+    "padding": "none",
+    "stop_token": "strip",
+    "prompt_space": "space",
+    "wait_steps": 10,
+    "dummy_gripper": 0.0,
+    "max_steps": 512,
+    "temp": 1.6,
+    "decode_mode": "ours",
+    "seed": 0
+  }
+]
