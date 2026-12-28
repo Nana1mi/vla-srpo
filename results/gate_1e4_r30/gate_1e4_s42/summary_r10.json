@@ -1,0 +1,42 @@
+{
+  "gate1e4_r10_vs_all1e4_r10": {
+    "a_pct": 50.0,
+    "b_pct": 29.0,
+    "diff_pp": 21.0,
+    "signflip_p": 0.0078,
+    "ci95": [
+      12.0,
+      30.0
+    ]
+  },
+  "gate1e4_r10_vs_gate5e5_r10": {
+    "a_pct": 50.0,
+    "b_pct": 29.0,
+    "diff_pp": 21.0,
+    "signflip_p": 0.002,
+    "ci95": [
+      14.5,
+      29.0
+    ]
+  },
+  "gate1e4_r10_vs_r0": {
+    "a_pct": 50.0,
+    "b_pct": 14.5,
+    "diff_pp": 35.5,
+    "signflip_p": 0.002,
+    "ci95": [
+      24.5,
+      46.0
+    ]
+  },
+  "gate1e4_r10_vs_all1e4_r20": {
+    "a_pct": 50.0,
+    "b_pct": 55.5,
+    "diff_pp": -5.5,
+    "signflip_p": 0.4062,
+    "ci95": [
+      -16.5,
+      4.5
+    ]
+  }
+}
