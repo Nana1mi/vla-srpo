@@ -1,0 +1,52 @@
+{
+  "s42_gate5e5_vs_all1e4": {
+    "a_pct": 29.0,
+    "b_pct": 29.0,
+    "diff_pp": -0.0,
+    "signflip_p": 1.0,
+    "ci95": [
+      -10.0,
+      10.0
+    ]
+  },
+  "s101_gate5e5_vs_all1e4": {
+    "a_pct": 30.5,
+    "b_pct": 27.5,
+    "diff_pp": 3.0,
+    "signflip_p": 0.7695,
+    "ci95": [
+      -11.0,
+      18.5
+    ]
+  },
+  "mean2_gate5e5_vs_all1e4": {
+    "a_pct": 29.75,
+    "b_pct": 28.25,
+    "diff_pp": 1.5,
+    "signflip_p": 0.8516,
+    "ci95": [
+      -9.5,
+      12.25
+    ]
+  },
+  "mean2_gate5e5_vs_r0": {
+    "a_pct": 29.75,
+    "b_pct": 14.5,
+    "diff_pp": 15.25,
+    "signflip_p": 0.0234,
+    "ci95": [
+      5.25,
+      26.0
+    ]
+  },
+  "mean2_all1e4_vs_r0": {
+    "a_pct": 28.25,
+    "b_pct": 14.5,
+    "diff_pp": 13.75,
+    "signflip_p": 0.0234,
+    "ci95": [
+      5.5,
+      22.25
+    ]
+  }
+}
