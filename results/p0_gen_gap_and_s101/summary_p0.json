@@ -1,0 +1,1041 @@
+{
+  "p0_1_gen_gap_r30": {
+    "all_r30": {
+      "name": "All 1e-4 s42 R30",
+      "train_t0_pct": 65.0,
+      "val_t0_pct": 59.0,
+      "gap_t0": {
+        "diff_pp": 6.0,
+        "signflip_p": 0.4805,
+        "ci95": [
+          -7.0,
+          19.0
+        ],
+        "per_task_diff_pp": [
+          -10.0,
+          40.0,
+          0.0,
+          10.0,
+          -30.0,
+          20.0,
+          30.0,
+          -10.0,
+          -10.0,
+          20.0
+        ]
+      },
+      "train_t16_pct": 64.0,
+      "val_t16_pct": 63.0,
+      "gap_t16": {
+        "diff_pp": 1.0,
+        "signflip_p": 1.0,
+        "ci95": [
+          -10.0,
+          12.0
+        ],
+        "per_task_diff_pp": [
+          20.0,
+          -20.0,
+          -10.0,
+          10.0,
+          30.0,
+          20.0,
+          -20.0,
+          -20.0,
+          -10.0,
+          10.0
+        ]
+      },
+      "train_mean_pct": 64.5,
+      "val_mean_pct": 61.0,
+      "gap_mean": {
+        "diff_pp": 3.5,
+        "signflip_p": 0.4102,
+        "ci95": [
+          -3.0,
+          10.0
+        ],
+        "per_task_diff_pp": [
+          5.0,
+          10.0,
+          -5.0,
+          10.0,
+          0.0,
+          20.0,
+          5.0,
+          -15.0,
+          -10.0,
+          15.0
+        ]
+      },
+      "per_task_train_t0": [
+        2,
+        8,
+        9,
+        9,
+        4,
+        8,
+        7,
+        8,
+        4,
+        6
+      ],
+      "per_task_val_t0": [
+        3,
+        4,
+        9,
+        8,
+        7,
+        6,
+        4,
+        9,
+        5,
+        4
+      ],
+      "per_task_train_t16": [
+        4,
+        4,
+        7,
+        9,
+        7,
+        9,
+        7,
+        6,
+        5,
+        6
+      ],
+      "per_task_val_t16": [
+        2,
+        6,
+        8,
+        8,
+        4,
+        7,
+        9,
+        8,
+        6,
+        5
+      ]
+    },
+    "gate_r30": {
+      "name": "Gate 1e-4 s42 R30",
+      "train_t0_pct": 68.0,
+      "val_t0_pct": 48.0,
+      "gap_t0": {
+        "diff_pp": 20.0,
+        "signflip_p": 0.0469,
+        "ci95": [
+          5.0,
+          36.0
+        ],
+        "per_task_diff_pp": [
+          30.0,
+          70.0,
+          20.0,
+          10.0,
+          0.0,
+          50.0,
+          0.0,
+          -20.0,
+          10.0,
+          30.0
+        ]
+      },
+      "train_t16_pct": 59.0,
+      "val_t16_pct": 55.0,
+      "gap_t16": {
+        "diff_pp": 4.0,
+        "signflip_p": 0.7344,
+        "ci95": [
+          -12.0,
+          20.0
+        ],
+        "per_task_diff_pp": [
+          30.0,
+          30.0,
+          -20.0,
+          10.0,
+          -20.0,
+          50.0,
+          -10.0,
+          0.0,
+          -40.0,
+          10.0
+        ]
+      },
+      "train_mean_pct": 63.5,
+      "val_mean_pct": 51.5,
+      "gap_mean": {
+        "diff_pp": 12.0,
+        "signflip_p": 0.1875,
+        "ci95": [
+          -2.0,
+          26.5
+        ],
+        "per_task_diff_pp": [
+          30.0,
+          50.0,
+          0.0,
+          10.0,
+          -10.0,
+          50.0,
+          -5.0,
+          -10.0,
+          -15.0,
+          20.0
+        ]
+      },
+      "per_task_train_t0": [
+        5,
+        9,
+        10,
+        9,
+        2,
+        10,
+        3,
+        7,
+        6,
+        7
+      ],
+      "per_task_val_t0": [
+        2,
+        2,
+        8,
+        8,
+        2,
+        5,
+        3,
+        9,
+        5,
+        4
+      ],
+      "per_task_train_t16": [
+        4,
+        8,
+        7,
+        9,
+        2,
+        9,
+        4,
+        6,
+        2,
+        8
+      ],
+      "per_task_val_t16": [
+        1,
+        5,
+        9,
+        8,
+        4,
+        4,
+        5,
+        6,
+        6,
+        7
+      ]
+    },
+    "gate_all_r30": {
+      "name": "Gate->All 1e-4 s42 R30",
+      "train_t0_pct": 63.0,
+      "val_t0_pct": 48.0,
+      "gap_t0": {
+        "diff_pp": 15.0,
+        "signflip_p": 0.082,
+        "ci95": [
+          1.0,
+          27.0
+        ],
+        "per_task_diff_pp": [
+          -10.0,
+          20.0,
+          20.0,
+          10.0,
+          -30.0,
+          40.0,
+          30.0,
+          40.0,
+          20.0,
+          10.0
+        ]
+      },
+      "train_t16_pct": 57.0,
+      "val_t16_pct": 58.0,
+      "gap_t16": {
+        "diff_pp": -1.0,
+        "signflip_p": 1.0,
+        "ci95": [
+          -18.0,
+          15.0
+        ],
+        "per_task_diff_pp": [
+          0.0,
+          40.0,
+          -10.0,
+          -10.0,
+          -40.0,
+          0.0,
+          10.0,
+          30.0,
+          20.0,
+          -50.0
+        ]
+      },
+      "train_mean_pct": 60.0,
+      "val_mean_pct": 53.0,
+      "gap_mean": {
+        "diff_pp": 7.0,
+        "signflip_p": 0.3906,
+        "ci95": [
+          -6.5,
+          19.5
+        ],
+        "per_task_diff_pp": [
+          -5.0,
+          30.0,
+          5.0,
+          0.0,
+          -35.0,
+          20.0,
+          20.0,
+          35.0,
+          20.0,
+          -20.0
+        ]
+      },
+      "per_task_train_t0": [
+        3,
+        7,
+        8,
+        9,
+        1,
+        7,
+        8,
+        8,
+        6,
+        6
+      ],
+      "per_task_val_t0": [
+        4,
+        5,
+        6,
+        8,
+        4,
+        3,
+        5,
+        4,
+        4,
+        5
+      ],
+      "per_task_train_t16": [
+        2,
+        7,
+        7,
+        8,
+        2,
+        6,
+        8,
+        8,
+        7,
+        2
+      ],
+      "per_task_val_t16": [
+        2,
+        3,
+        8,
+        9,
+        6,
+        6,
+        7,
+        5,
+        5,
+        7
+      ]
+    },
+    "did_gap_gate_minus_all": {
+      "t0": {
+        "diff_pp": 14.0,
+        "signflip_p": 0.1016,
+        "ci95": [
+          1.0,
+          26.0
+        ],
+        "per_task_diff_pp": [
+          40.0,
+          30.0,
+          20.0,
+          0.0,
+          30.0,
+          30.0,
+          -30.0,
+          -10.0,
+          20.0,
+          10.0
+        ]
+      },
+      "t16": {
+        "diff_pp": 3.0,
+        "signflip_p": 0.8281,
+        "ci95": [
+          -15.0,
+          19.02
+        ],
+        "per_task_diff_pp": [
+          10.0,
+          50.0,
+          -10.0,
+          0.0,
+          -50.0,
+          30.0,
+          10.0,
+          20.0,
+          -30.0,
+          0.0
+        ]
+      },
+      "mean": {
+        "diff_pp": 8.5,
+        "signflip_p": 0.2031,
+        "ci95": [
+          -1.0,
+          19.0
+        ],
+        "per_task_diff_pp": [
+          25.0,
+          40.0,
+          5.0,
+          0.0,
+          -10.0,
+          30.0,
+          -10.0,
+          5.0,
+          -5.0,
+          5.0
+        ]
+      }
+    },
+    "did_gap_gate_all_minus_all": {
+      "t0": {
+        "diff_pp": 9.0,
+        "signflip_p": 0.2812,
+        "ci95": [
+          -3.0,
+          22.0
+        ],
+        "per_task_diff_pp": [
+          0.0,
+          -20.0,
+          20.0,
+          0.0,
+          0.0,
+          20.0,
+          0.0,
+          50.0,
+          30.0,
+          -10.0
+        ]
+      },
+      "t16": {
+        "diff_pp": -2.0,
+        "signflip_p": 0.9375,
+        "ci95": [
+          -28.0,
+          24.0
+        ],
+        "per_task_diff_pp": [
+          -20.0,
+          60.0,
+          0.0,
+          -20.0,
+          -70.0,
+          -20.0,
+          30.0,
+          50.0,
+          30.0,
+          -60.0
+        ]
+      },
+      "mean": {
+        "diff_pp": 3.5,
+        "signflip_p": 0.7305,
+        "ci95": [
+          -12.5,
+          19.5
+        ],
+        "per_task_diff_pp": [
+          -10.0,
+          20.0,
+          10.0,
+          -10.0,
+          -35.0,
+          0.0,
+          15.0,
+          50.0,
+          30.0,
+          -35.0
+        ]
+      }
+    },
+    "train_gate_minus_all": {
+      "t0": {
+        "a_pct": 68.0,
+        "b_pct": 65.0,
+        "diff_pp": 3.0,
+        "signflip_p": 0.7695,
+        "ci95": [
+          -10.0,
+          14.0
+        ],
+        "per_task_diff_pp": [
+          30.0,
+          10.0,
+          10.0,
+          0.0,
+          -20.0,
+          20.0,
+          -40.0,
+          -10.0,
+          20.0,
+          10.0
+        ]
+      },
+      "t16": {
+        "a_pct": 59.0,
+        "b_pct": 64.0,
+        "diff_pp": -5.0,
+        "signflip_p": 0.625,
+        "ci95": [
+          -21.0,
+          10.0
+        ],
+        "per_task_diff_pp": [
+          0.0,
+          40.0,
+          0.0,
+          0.0,
+          -50.0,
+          0.0,
+          -30.0,
+          0.0,
+          -30.0,
+          20.0
+        ]
+      },
+      "mean": {
+        "a_pct": 63.5,
+        "b_pct": 64.5,
+        "diff_pp": -1.0,
+        "signflip_p": 0.9414,
+        "ci95": [
+          -13.5,
+          10.0
+        ],
+        "per_task_diff_pp": [
+          15.0,
+          25.0,
+          5.0,
+          0.0,
+          -35.0,
+          10.0,
+          -35.0,
+          -5.0,
+          -5.0,
+          15.0
+        ]
+      }
+    },
+    "note": "Train 0-9 and Val 30-39 are different initial layouts, so single-arm Train-Val difference reflects both overfitting and layout difficulty; the DiD (gap_Gate - gap_All) isolates the excess generalization gap of Gate relative to All on the exact same layouts. Also note Gate->Gate ran continuously R0->R30 without optimizer reset at R10, while All->All and Gate->All reset optimizer at R10."
+  },
+  "p0_2_gate1e4_s101_r10": {
+    "s42_gate1e4_vs_all1e4": {
+      "a_pct": 50.0,
+      "b_pct": 29.0,
+      "diff_pp": 21.0,
+      "signflip_p": 0.0078,
+      "ci95": [
+        12.0,
+        30.0
+      ],
+      "per_task_diff_pp": [
+        15.0,
+        35.0,
+        10.0,
+        30.0,
+        0.0,
+        0.0,
+        30.0,
+        45.0,
+        30.0,
+        15.0
+      ]
+    },
+    "s101_gate1e4_vs_all1e4": {
+      "a_pct": 39.0,
+      "b_pct": 27.5,
+      "diff_pp": 11.5,
+      "signflip_p": 0.1562,
+      "ci95": [
+        -1.0,
+        24.5
+      ],
+      "per_task_diff_pp": [
+        -10.0,
+        -5.0,
+        30.0,
+        15.0,
+        10.0,
+        -10.0,
+        -15.0,
+        35.0,
+        15.0,
+        50.0
+      ]
+    },
+    "s101_gate1e4_vs_all1e4_t0": {
+      "a_pct": 38.0,
+      "b_pct": 28.0,
+      "diff_pp": 10.0,
+      "signflip_p": 0.2148,
+      "ci95": [
+        -2.0,
+        22.0
+      ],
+      "per_task_diff_pp": [
+        -10.0,
+        -10.0,
+        30.0,
+        10.0,
+        10.0,
+        -20.0,
+        0.0,
+        40.0,
+        10.0,
+        40.0
+      ]
+    },
+    "s101_gate1e4_vs_all1e4_t16": {
+      "a_pct": 40.0,
+      "b_pct": 27.0,
+      "diff_pp": 13.0,
+      "signflip_p": 0.1719,
+      "ci95": [
+        -2.0,
+        28.0
+      ],
+      "per_task_diff_pp": [
+        -10.0,
+        0.0,
+        30.0,
+        20.0,
+        10.0,
+        0.0,
+        -30.0,
+        30.0,
+        20.0,
+        60.0
+      ]
+    },
+    "mean2_gate1e4_vs_all1e4": {
+      "a_pct": 44.5,
+      "b_pct": 28.25,
+      "diff_pp": 16.25,
+      "signflip_p": 0.0078,
+      "ci95": [
+        8.0,
+        24.5
+      ],
+      "per_task_diff_pp": [
+        2.5,
+        15.0,
+        20.0,
+        22.5,
+        5.0,
+        -5.0,
+        7.5,
+        40.0,
+        22.5,
+        32.5
+      ]
+    },
+    "mean2_gate1e4_vs_all1e4_t0": {
+      "a_pct": 43.0,
+      "b_pct": 27.5,
+      "diff_pp": 15.5,
+      "signflip_p": 0.0078,
+      "ci95": [
+        8.0,
+        23.5
+      ],
+      "per_task_diff_pp": [
+        10.0,
+        5.0,
+        25.0,
+        20.0,
+        5.0,
+        -5.0,
+        10.0,
+        40.0,
+        15.0,
+        30.0
+      ]
+    },
+    "mean2_gate1e4_vs_all1e4_t16": {
+      "a_pct": 46.0,
+      "b_pct": 29.0,
+      "diff_pp": 17.0,
+      "signflip_p": 0.0215,
+      "ci95": [
+        7.0,
+        26.5
+      ],
+      "per_task_diff_pp": [
+        -5.0,
+        25.0,
+        15.0,
+        25.0,
+        5.0,
+        -5.0,
+        5.0,
+        40.0,
+        30.0,
+        35.0
+      ]
+    },
+    "s101_gate1e4_vs_gate5e5": {
+      "a_pct": 39.0,
+      "b_pct": 30.5,
+      "diff_pp": 8.5,
+      "signflip_p": 0.0996,
+      "ci95": [
+        0.5,
+        16.0
+      ],
+      "per_task_diff_pp": [
+        -5.0,
+        -10.0,
+        20.0,
+        10.0,
+        5.0,
+        25.0,
+        10.0,
+        25.0,
+        15.0,
+        -10.0
+      ]
+    },
+    "mean2_gate1e4_vs_r0": {
+      "a_pct": 44.5,
+      "b_pct": 14.5,
+      "diff_pp": 30.0,
+      "signflip_p": 0.0039,
+      "ci95": [
+        18.5,
+        41.25
+      ],
+      "per_task_diff_pp": [
+        0.0,
+        10.0,
+        52.5,
+        50.0,
+        10.0,
+        27.5,
+        30.0,
+        52.5,
+        22.5,
+        45.0
+      ]
+    },
+    "mean2_all1e4_vs_r0": {
+      "a_pct": 28.25,
+      "b_pct": 14.5,
+      "diff_pp": 13.75,
+      "signflip_p": 0.0234,
+      "ci95": [
+        5.5,
+        22.25
+      ],
+      "per_task_diff_pp": [
+        -2.5,
+        -5.0,
+        32.5,
+        27.5,
+        5.0,
+        32.5,
+        22.5,
+        12.5,
+        0.0,
+        12.5
+      ]
+    },
+    "gate1e4_s101_per_task_t0": [
+      0,
+      2,
+      10,
+      7,
+      2,
+      2,
+      2,
+      4,
+      4,
+      5
+    ],
+    "gate1e4_s101_per_task_t16": [
+      0,
+      1,
+      9,
+      9,
+      2,
+      4,
+      2,
+      4,
+      3,
+      6
+    ],
+    "all1e4_s101_per_task_t0": [
+      1,
+      3,
+      7,
+      6,
+      1,
+      4,
+      2,
+      0,
+      3,
+      1
+    ],
+    "all1e4_s101_per_task_t16": [
+      1,
+      1,
+      6,
+      7,
+      1,
+      4,
+      5,
+      1,
+      1,
+      0
+    ],
+    "budget_r10": {
+      "gate_1e4_s101": {
+        "rounds": 10,
+        "cum_env_steps": 360282,
+        "cum_teacher_chunks": 45134,
+        "total_valid_toks": 2521974,
+        "selected_valid_toks": 1213142,
+        "selected_tok_pct": 48.1,
+        "sel_chunk_pct_range": [
+          36.5,
+          55.1
+        ],
+        "train_wall_h": 3.95,
+        "e2e_r10_wall_h": 3.95,
+        "teacher_gpu_h": 0.51,
+        "roll_sr_list": [
+          13,
+          16,
+          15,
+          17,
+          19,
+          18,
+          23,
+          25,
+          39,
+          27
+        ],
+        "roll_sr_mean_pct": 26.5,
+        "max_st0": 0.0
+      },
+      "gate_1e4_s42": {
+        "rounds": 10,
+        "cum_env_steps": 365523,
+        "cum_teacher_chunks": 45770,
+        "total_valid_toks": 2558661,
+        "selected_valid_toks": 1216887,
+        "selected_tok_pct": 47.56,
+        "sel_chunk_pct_range": [
+          38.0,
+          57.2
+        ],
+        "train_wall_h": 4.08,
+        "e2e_r10_wall_h": 4.08,
+        "teacher_gpu_h": 0.52,
+        "roll_sr_list": [
+          16,
+          17,
+          10,
+          14,
+          13,
+          9,
+          19,
+          30,
+          32,
+          34
+        ],
+        "roll_sr_mean_pct": 24.25,
+        "max_st0": 0.0
+      },
+      "all_1e4_s101": {
+        "rounds": 10,
+        "cum_env_steps": 379643,
+        "cum_teacher_chunks": 47515,
+        "total_valid_toks": 2657501,
+        "selected_valid_toks": 2657501,
+        "selected_tok_pct": 100.0,
+        "sel_chunk_pct_range": [
+          100.0,
+          100.0
+        ],
+        "train_wall_h": 5.39,
+        "e2e_r10_wall_h": 5.39,
+        "teacher_gpu_h": 0.54,
+        "roll_sr_list": [
+          13,
+          16,
+          7,
+          13,
+          11,
+          17,
+          12,
+          18,
+          10,
+          14
+        ],
+        "roll_sr_mean_pct": 16.38,
+        "max_st0": 0.0
+      },
+      "all_1e4_s42": {
+        "rounds": 10,
+        "cum_env_steps": 379375,
+        "cum_teacher_chunks": 47477,
+        "total_valid_toks": 2655625,
+        "selected_valid_toks": 2655625,
+        "selected_tok_pct": 100.0,
+        "sel_chunk_pct_range": [
+          100.0,
+          100.0
+        ],
+        "train_wall_h": 5.26,
+        "e2e_r10_wall_h": 5.26,
+        "teacher_gpu_h": 0.54,
+        "roll_sr_list": [
+          16,
+          10,
+          9,
+          13,
+          13,
+          8,
+          15,
+          10,
+          21,
+          17
+        ],
+        "roll_sr_mean_pct": 16.5,
+        "max_st0": 0.0
+      }
+    },
+    "val_ht_r10": {
+      "gate_1e4_s101": {
+        "round": 10,
+        "split": "val",
+        "val_stu_tea_rkl": 2.489123110442112,
+        "val_stu_tea_fkl": 9.326508831838145,
+        "val_argmax_match": 0.623586339255174,
+        "val_stu_ent": 0.28051714109412085,
+        "val_ht_grouped": {
+          "lt1": {
+            "n": 88,
+            "rkl": 1.1435,
+            "fkl": 1.1784,
+            "am": 0.7957,
+            "s_ent": 0.1778,
+            "t_ent": 0.1637
+          },
+          "1to2": {
+            "n": 3,
+            "rkl": 0.8966,
+            "fkl": 3.311,
+            "am": 0.7321,
+            "s_ent": 0.1691,
+            "t_ent": 1.5177
+          },
+          "ge2": {
+            "n": 149,
+            "rkl": 3.3159,
+            "fkl": 14.2599,
+            "am": 0.5198,
+            "s_ent": 0.3434,
+            "t_ent": 4.9047
+          }
+        }
+      },
+      "gate_1e4_s42": {
+        "round": 10,
+        "split": "val",
+        "val_stu_tea_rkl": 2.509528807053963,
+        "val_stu_tea_fkl": 9.43514895386373,
+        "val_argmax_match": 0.6220238385101159,
+        "val_stu_ent": 0.2773718003649265,
+        "val_ht_grouped": {
+          "lt1": {
+            "n": 88,
+            "rkl": 1.2076,
+            "fkl": 1.2547,
+            "am": 0.7849,
+            "s_ent": 0.1735,
+            "t_ent": 0.1637
+          },
+          "1to2": {
+            "n": 3,
+            "rkl": 0.8164,
+            "fkl": 3.2207,
+            "am": 0.7738,
+            "s_ent": 0.1762,
+            "t_ent": 1.5177
+          },
+          "ge2": {
+            "n": 149,
+            "rkl": 3.3126,
+            "fkl": 14.3917,
+            "am": 0.5228,
+            "s_ent": 0.3408,
+            "t_ent": 4.9047
+          }
+        }
+      },
+      "all_1e4_s101": {
+        "round": 10,
+        "split": "val",
+        "val_stu_tea_rkl": 0.8939352842358251,
+        "val_stu_tea_fkl": 1.0304652587510645,
+        "val_argmax_match": 0.5956845503455649,
+        "val_stu_ent": 2.5733530818872774,
+        "val_ht_grouped": {
+          "lt1": {
+            "n": 88,
+            "rkl": 1.4509,
+            "fkl": 1.1888,
+            "am": 0.7705,
+            "s_ent": 0.2551,
+            "t_ent": 0.1637
+          },
+          "1to2": {
+            "n": 3,
+            "rkl": 0.6541,
+            "fkl": 1.3913,
+            "am": 0.7738,
+            "s_ent": 0.4643,
+            "t_ent": 1.5177
+          },
+          "ge2": {
+            "n": 149,
+            "rkl": 0.5698,
+            "fkl": 0.9297,
+            "am": 0.4889,
+            "s_ent": 3.985,
+            "t_ent": 4.9047
+          }
+        }
+      },
+      "all_1e4_s42": null
+    }
+  }
+}

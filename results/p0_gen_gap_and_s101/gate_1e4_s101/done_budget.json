@@ -1,0 +1,8 @@
+{
+  "rounds": 10,
+  "cum_trajs": 800,
+  "cum_env_steps": 360282,
+  "cum_opt_steps": 40,
+  "cum_teacher_chunks": 45134,
+  "cum_e2e_wall_sec": 14226.893799998332
+}
