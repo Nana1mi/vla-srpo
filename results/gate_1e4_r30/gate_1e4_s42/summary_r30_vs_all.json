@@ -1,0 +1,61 @@
+{
+  "R10_gate_vs_all": {
+    "a_pct": 50.0,
+    "b_pct": 29.0,
+    "diff_pp": 21.0,
+    "signflip_p": 0.0078,
+    "ci95": [
+      12.0,
+      30.0
+    ]
+  },
+  "R20_gate_vs_all": {
+    "a_pct": 54.5,
+    "b_pct": 55.5,
+    "diff_pp": -1.0,
+    "signflip_p": 0.8906,
+    "ci95": [
+      -7.5,
+      6.0
+    ]
+  },
+  "R30_gate_vs_all": {
+    "a_pct": 51.5,
+    "b_pct": 61.0,
+    "diff_pp": -9.5,
+    "signflip_p": 0.0625,
+    "ci95": [
+      -16.5,
+      -2.5
+    ]
+  },
+  "roll_R01-R10": {
+    "gate_ok": 194,
+    "all_ok": 132,
+    "gate_pct": 24.25,
+    "all_pct": 16.5,
+    "gate_sel_pct": 47.77
+  },
+  "roll_R11-R20": {
+    "gate_ok": 419,
+    "all_ok": 350,
+    "gate_pct": 52.38,
+    "all_pct": 43.75,
+    "gate_sel_pct": 60.02
+  },
+  "roll_R21-R30": {
+    "gate_ok": 532,
+    "all_ok": 484,
+    "gate_pct": 66.5,
+    "all_pct": 60.5,
+    "gate_sel_pct": 68.15
+  },
+  "budget": {
+    "gate_train_h": 11.64,
+    "all_train_h": 14.4,
+    "gate_env_steps": 963253,
+    "all_env_steps": 1006469,
+    "gate_toks": 3863202,
+    "all_toks": 7045283
+  }
+}
