@@ -1,0 +1,93 @@
+{
+  "curves_pct": {
+    "all_all": [
+      14.499999999999996,
+      28.999999999999996,
+      55.49999999999999,
+      61.0
+    ],
+    "gate_gate": [
+      14.499999999999996,
+      50.0,
+      54.50000000000001,
+      51.49999999999999
+    ],
+    "gate_all": [
+      14.499999999999996,
+      50.0,
+      45.49999999999999,
+      53.0
+    ]
+  },
+  "normalized_auc_pct": {
+    "all_all": 40.75,
+    "gate_gate": 45.83,
+    "gate_all": 43.08
+  },
+  "R20_ga_vs_aa": {
+    "a_pct": 45.5,
+    "b_pct": 55.5,
+    "diff_pp": -10.0,
+    "signflip_p": 0.0156,
+    "ci95": [
+      -16.0,
+      -4.5
+    ]
+  },
+  "R20_ga_vs_gg": {
+    "a_pct": 45.5,
+    "b_pct": 54.5,
+    "diff_pp": -9.0,
+    "signflip_p": 0.0781,
+    "ci95": [
+      -16.5,
+      -1.5
+    ]
+  },
+  "R20_aa_vs_gg": {
+    "a_pct": 55.5,
+    "b_pct": 54.5,
+    "diff_pp": 1.0,
+    "signflip_p": 0.8906,
+    "ci95": [
+      -6.0,
+      7.5
+    ]
+  },
+  "R30_ga_vs_aa": {
+    "a_pct": 53.0,
+    "b_pct": 61.0,
+    "diff_pp": -8.0,
+    "signflip_p": 0.1602,
+    "ci95": [
+      -17.0,
+      0.5
+    ]
+  },
+  "R30_ga_vs_gg": {
+    "a_pct": 53.0,
+    "b_pct": 51.5,
+    "diff_pp": 1.5,
+    "signflip_p": 0.8516,
+    "ci95": [
+      -8.0,
+      10.5
+    ]
+  },
+  "R30_aa_vs_gg": {
+    "a_pct": 61.0,
+    "b_pct": 51.5,
+    "diff_pp": 9.5,
+    "signflip_p": 0.0625,
+    "ci95": [
+      2.5,
+      16.5
+    ]
+  },
+  "budget_ga": {
+    "train_h": 12.99,
+    "env_steps": 980596,
+    "updated_toks": 5522398
+  },
+  "note": "*Gate->Gate ran continuously R0->R30 without optimizer reset at R10; All->All and Gate->All both reset optimizer at R10."
+}
