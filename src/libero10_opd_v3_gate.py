@@ -868,6 +868,8 @@ def build_training_batch(
     opd_clip: float,
     teacher_batch_size: int = 16,
     teacher_ent_gate: float = 0.0,
+    random_gate: bool = False,
+    gate_rng: Optional[np.random.Generator] = None,
 ) -> tuple[list[dict], dict]:
     # 1. Group-level GRPO advantages (always computed on full group before any routing)
     by_group: dict[int, list[int]] = {}
@@ -952,10 +954,44 @@ def build_training_batch(
         teacher_gpu_sec = time.monotonic() - t0
         teacher.to_cpu()
 
-    # 4. Assemble active chunk samples (+ exact teacher-entropy gating and grouped stats)
+    # 4. Assemble active chunk samples (+ exact teacher-entropy gating or budget-matched random gating)
+    if random_gate:
+        assert teacher_ent_gate > 0.0 and mode == "full_opd", "random_gate requires --mode full_opd and --teacher-ent-gate > 0"
+        assert gate_rng is not None, "random_gate requires an independent gate_rng"
+
+    eligible_pairs: list[tuple[int, int]] = []
+    candidate_pairs: list[tuple[int, int]] = []
+    for ti, tr in enumerate(trajs):
+        qm = query_masks[ti]
+        for m in range(len(tr.imgs)):
+            if not qm[m]:
+                continue
+            t_ent_c = tea_ent_chunk_map.get((ti, m), None)
+            if t_ent_c is None:
+                continue
+            if tr.valid_mask[m].any():
+                candidate_pairs.append((ti, m))
+                if teacher_ent_gate > 0.0 and t_ent_c < teacher_ent_gate:
+                    eligible_pairs.append((ti, m))
+
+    gate_k_target = len(eligible_pairs) if (teacher_ent_gate > 0.0 and mode == "full_opd") else len(candidate_pairs)
+    random_selected_set: Optional[set[tuple[int, int]]] = None
+    if random_gate and mode == "full_opd":
+        if gate_k_target <= 0:
+            random_selected_set = set()
+        elif gate_k_target >= len(candidate_pairs):
+            random_selected_set = set(candidate_pairs)
+        else:
+            pick_idx = gate_rng.choice(len(candidate_pairs), size=gate_k_target, replace=False)
+            random_selected_set = {candidate_pairs[int(k)] for k in pick_idx}
+
     samples = []
     n_grpo_chunks = n_opd_chunks = 0
     selected_valid_toks = 0
+    sel_ht_counts = {"lt1": 0, "1to2": 0, "ge2": 0}
+    sel_t_ents: list[float] = []
+    sel_s_ents: list[float] = []
+    sel_per_task_raw: dict[int, dict[str, int]] = {}
     ht_buckets: dict[str, dict[str, list[float]]] = {
         k: {"s_ent": [], "t_ent": [], "rkl_est": [], "toks": []}
         for k in ("lt1", "1to2", "ge2")
@@ -963,17 +999,25 @@ def build_training_batch(
     for ti, tr in enumerate(trajs):
         qm = query_masks[ti]
         g_adv = float(grpo_adv[ti])
+        td = sel_per_task_raw.setdefault(int(tr.task_id), {"sel": 0, "tot": 0, "sel_toks": 0, "tot_toks": 0})
         for m in range(len(tr.imgs)):
+            n_tok_m = int(tr.valid_mask[m].sum())
+            td["tot"] += 1
+            td["tot_toks"] += n_tok_m
             t_ent_c = tea_ent_chunk_map.get((ti, m), None)
+            bkey = None
             if t_ent_c is not None:
                 bkey = "lt1" if t_ent_c < 1.0 else ("1to2" if t_ent_c < 2.0 else "ge2")
                 ht_buckets[bkey]["s_ent"].append(float(tr.student_ent[m].mean()))
                 ht_buckets[bkey]["t_ent"].append(float(t_ent_c))
                 ht_buckets[bkey]["rkl_est"].append(float(chunk_rkl_est_map.get((ti, m), 0.0)))
-                ht_buckets[bkey]["toks"].append(float(tr.valid_mask[m].sum()))
+                ht_buckets[bkey]["toks"].append(float(n_tok_m))
             gate_ok = True
             if teacher_ent_gate > 0.0 and mode == "full_opd":
-                gate_ok = (t_ent_c is not None) and (t_ent_c < teacher_ent_gate)
+                if random_gate:
+                    gate_ok = ((ti, m) in random_selected_set)
+                else:
+                    gate_ok = (t_ent_c is not None) and (t_ent_c < teacher_ent_gate)
             if mode == "full_opd":
                 use_g, use_o = False, bool(qm[m]) and gate_ok
             elif mode == "grpo":
@@ -991,14 +1035,20 @@ def build_training_batch(
                 n_grpo_chunks += 1
             if use_o:
                 n_opd_chunks += 1
-            selected_valid_toks += int(tr.valid_mask[m].sum())
+            selected_valid_toks += n_tok_m
+            td["sel"] += 1
+            td["sel_toks"] += n_tok_m
+            if bkey is not None:
+                sel_ht_counts[bkey] += 1
+                sel_t_ents.append(float(t_ent_c))
+            sel_s_ents.append(float(tr.student_ent[m].mean()))
             samples.append({
                 "img": tr.imgs[m],
                 "instruction": tr.instruction,
                 "token_ids": tr.token_ids[m],
                 "old_log_probs": tr.old_log_probs[m],
                 "valid_mask": tr.valid_mask[m],
-                "n_valid_toks": float(tr.valid_mask[m].sum()),
+                "n_valid_toks": float(n_tok_m),
                 "adv_grpo": np.full((NUM_CHUNKS, ACTION_DIM), g_adv, dtype=np.float32) if use_g else None,
                 "adv_opd": opd_adv_list[ti][m] if (use_o and opd_loss == "sampled_rkl") else None,
                 "tea_lp_all": tea_lp_all_map.get((ti, m), None),
@@ -1048,8 +1098,23 @@ def build_training_batch(
         "n_opd_chunks": n_opd_chunks,
         "student_ent_mean": float(np.mean([tr.student_ent.mean() for tr in trajs])) if trajs else 0.0,
         "teacher_ent_gate": float(teacher_ent_gate),
+        "random_gate": bool(random_gate),
+        "gate_k_target": int(gate_k_target),
+        "gate_k_selected": int(len(samples)),
         "selected_valid_toks": int(selected_valid_toks),
         "selected_chunk_pct": round(100.0 * len(samples) / max(total_chunks, 1), 2),
+        "selected_tok_pct": round(100.0 * selected_valid_toks / max(total_valid_toks, 1), 2),
+        "selected_ht_group_counts": sel_ht_counts,
+        "selected_t_ent_mean": round(float(np.mean(sel_t_ents)), 4) if sel_t_ents else None,
+        "selected_s_ent_mean": round(float(np.mean(sel_s_ents)), 4) if sel_s_ents else None,
+        "selected_per_task": {
+            str(tid_k): {
+                **td_v,
+                "sel_chunk_pct": round(100.0 * td_v["sel"] / max(td_v["tot"], 1), 2),
+                "sel_tok_pct": round(100.0 * td_v["sel_toks"] / max(td_v["tot_toks"], 1), 2),
+            }
+            for tid_k, td_v in sorted(sel_per_task_raw.items())
+        },
         "by_ht_group": {
             bk: {
                 "n": len(bv["t_ent"]),
@@ -1449,6 +1514,8 @@ def main():
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--no-offload", action="store_true")
     ap.add_argument("--teacher-ent-gate", type=float, default=0.0, help="Keep only chunks with true teacher H_T < thresh (0=all)")
+    ap.add_argument("--random-gate", action="store_true", help="Matched-budget random control: keep K uniformly random valid chunks where K=|{H_T < thresh}|")
+    ap.add_argument("--random-gate-seed-offset", type=int, default=20261230, help="Independent RNG offset for --random-gate")
     ap.add_argument("--max-consec-zero-roll", type=int, default=3, help="Stop if N consecutive rounds get 0 successes (0=off)")
     ap.add_argument("--max-grad-norm", type=float, default=100.0, help="Stop if raw grad norm exceeds thresh (0=off)")
     ap.add_argument("--skip-r0-eval", action="store_true")
@@ -1482,6 +1549,9 @@ def main():
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     rng = np.random.default_rng(args.seed)
+    gate_rng = np.random.default_rng(args.seed + args.random_gate_seed_offset)
+    if args.random_gate and (args.teacher_ent_gate <= 0.0 or args.mode != "full_opd"):
+        raise ValueError("--random-gate requires --mode full_opd and --teacher-ent-gate > 0")
 
     student = AlignedOFTWrapper(
         args.student_dir,
@@ -1659,6 +1729,8 @@ def main():
             opd_temp=args.opd_temp, opd_clip=args.opd_clip,
             teacher_batch_size=args.teacher_batch_size,
             teacher_ent_gate=args.teacher_ent_gate,
+            random_gate=args.random_gate,
+            gate_rng=gate_rng,
         )
         tok_denom_round = bstats["selected_valid_toks"] if (args.teacher_ent_gate > 0.0 and len(samples) > 0) else bstats["total_valid_toks"]
         if len(samples) == 0:
@@ -1705,7 +1777,7 @@ def main():
             f"st={ustats['opt_steps']} kl={ustats['approx_kl']:.5f} st0={st0_s} "
             f"gn={ustats['grad_norm']:.3f} gn_g={ustats['grpo_grad_norm']:.3f} gn_o={ustats['opd_grad_norm']:.3f} "
             f"cos={cos_s} opd_rkl={bstats['opd_reverse_kl_est']:.3f} s_ent={bstats['student_ent_mean']:.3f} "
-            f"t_ent={bstats['teacher_ent_mean']:.3f} sel={bstats['selected_chunk_pct']:.1f}% "f"LT1(s={bstats['by_ht_group']['lt1']['s_ent']},r={bstats['by_ht_group']['lt1']['rkl_est']}) "f"GE2(s={bstats['by_ht_group']['ge2']['s_ent']},r={bstats['by_ht_group']['ge2']['rkl_est']}) "f"vram={peak_vram_gb:.1f}G wall={round_wall:.1f}s",
+            f"t_ent={bstats['teacher_ent_mean']:.3f} sel={bstats['selected_chunk_pct']:.1f}%({'R' if args.random_gate else 'E'}:{bstats['gate_k_selected']}/{bstats['gate_k_target']},sel_t_ent={bstats['selected_t_ent_mean']}) "f"LT1(s={bstats['by_ht_group']['lt1']['s_ent']},r={bstats['by_ht_group']['lt1']['rkl_est']}) "f"GE2(s={bstats['by_ht_group']['ge2']['s_ent']},r={bstats['by_ht_group']['ge2']['rkl_est']}) "f"vram={peak_vram_gb:.1f}G wall={round_wall:.1f}s",
             flush=True,
         )
 
