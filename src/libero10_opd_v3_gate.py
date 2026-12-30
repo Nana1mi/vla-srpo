@@ -840,14 +840,16 @@ def build_balanced_schedule(
     )
     per_task_g = groups_per_round // n_tasks
     rng = np.random.default_rng(seed + 999)
-    per_task_streams: dict[int, list[int]] = {}
+    # Epoch-by-epoch permutation across tasks so schedule prefixes are invariant to total rounds
+    # (e.g., build_balanced_schedule(..., 50)[:30] == build_balanced_schedule(..., 30)).
+    per_task_streams: dict[int, list[int]] = {tid: [] for tid in tasks}
     need = rounds * per_task_g
-    for tid in tasks:
-        stream = []
-        while len(stream) < need:
+    while len(per_task_streams[tasks[0]]) < need:
+        for tid in tasks:
             perm = rng.permutation(len(train_inits))
-            stream.extend([train_inits[int(k)] for k in perm])
-        per_task_streams[tid] = stream[:need]
+            per_task_streams[tid].extend([train_inits[int(k)] for k in perm])
+    for tid in tasks:
+        per_task_streams[tid] = per_task_streams[tid][:need]
 
     schedule = []
     for r in range(rounds):
@@ -1488,6 +1490,9 @@ def main():
     ap.add_argument("--init-cum-opt-steps", type=int, default=0)
     ap.add_argument("--init-cum-teacher-chunks", type=int, default=0)
     ap.add_argument("--init-cum-total-chunks", type=int, default=0)
+    ap.add_argument("--init-cum-teacher-gpu-sec", type=float, default=0.0)
+    ap.add_argument("--init-cum-e2e-wall-sec", type=float, default=0.0)
+    ap.add_argument("--load-optimizer", default=None, help="Path to saved optimizer.pt to resume AdamW state without reset")
     ap.add_argument("--diag-val-kl", action="store_true")
     ap.add_argument("--diag-val-inits", default="30,31,32", help="Multi-init val states for fixed-state RKL curve")
     ap.add_argument("--lora-rank", type=int, default=32)
@@ -1539,12 +1544,16 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     cfg_dump = {
         **vars(args),
-        "optimizer_reset": bool(args.start_round > 1),
+        "optimizer_reset": bool(args.start_round > 1 and not args.load_optimizer),
         "pipeline_preset": PIPELINE_PRESETS[args.pipeline],
     }
     (out_dir / "config.json").write_text(json.dumps(cfg_dump, indent=2))
     if args.start_round > 1:
-        print(f"[RESUME] start_round={args.start_round} total_rounds={args.rounds} lora_init={args.lora_init} optimizer_reset=True", flush=True)
+        print(
+            f"[RESUME] start_round={args.start_round} total_rounds={args.rounds} lora_init={args.lora_init} "
+            f"load_optimizer={args.load_optimizer} optimizer_reset={cfg_dump['optimizer_reset']}",
+            flush=True,
+        )
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -1612,6 +1621,27 @@ def main():
         lr=args.lr,
         weight_decay=args.weight_decay,
     )
+    if args.load_optimizer:
+        opt_sd = torch.load(args.load_optimizer, map_location="cpu", weights_only=False)
+        optimizer.load_state_dict(opt_sd)
+        n_state = 0
+        steps_seen = set()
+        for group in optimizer.param_groups:
+            group["lr"] = args.lr
+            group["weight_decay"] = args.weight_decay
+            for p in group["params"]:
+                st = optimizer.state.get(p, None)
+                if not st:
+                    continue
+                n_state += 1
+                for k, v in list(st.items()):
+                    if isinstance(v, torch.Tensor):
+                        if k == "step":
+                            steps_seen.add(float(v.item()))
+                            st[k] = v.to(device="cpu", dtype=torch.float32)
+                        else:
+                            st[k] = v.to(device=p.device, dtype=p.dtype)
+        print(f"[RESUME_OPT] loaded {args.load_optimizer}: restored {n_state} param states, steps={sorted(steps_seen)[:5]}, lr={args.lr}, wd={args.weight_decay}", flush=True)
     eval_temps = [float(x.strip()) for x in args.eval_temps.split(",") if x.strip()]
     milestone_rounds = set(parse_int_list(args.save_milestone_rounds)) if args.save_milestone_rounds else set()
     schedule = build_balanced_schedule(tasks, train_inits, args.rounds, args.groups_per_round, args.seed)
@@ -1631,7 +1661,8 @@ def main():
     cum_opt_steps = int(args.init_cum_opt_steps)
     cum_teacher_chunks = int(args.init_cum_teacher_chunks)
     cum_total_chunks = int(args.init_cum_total_chunks)
-    cum_teacher_gpu_sec = cum_e2e_wall_sec = 0.0
+    cum_teacher_gpu_sec = float(args.init_cum_teacher_gpu_sec)
+    cum_e2e_wall_sec = float(args.init_cum_e2e_wall_sec)
     consec_zero_roll = 0
 
     def run_and_log_eval(r: int, split: str, init_list: list[int]):
