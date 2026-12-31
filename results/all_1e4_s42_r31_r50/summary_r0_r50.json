@@ -1,0 +1,297 @@
+{
+  "curve_val_30_39": {
+    "R00": {
+      "t0_pct": 15.0,
+      "t16_pct": 14.0,
+      "mean_pct": 14.5,
+      "per_task_t0": [
+        1,
+        3,
+        4,
+        3,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "per_task_t16": [
+        2,
+        1,
+        4,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    "R10": {
+      "t0_pct": 27.0,
+      "t16_pct": 31.0,
+      "mean_pct": 29.0,
+      "per_task_t0": [
+        0,
+        1,
+        7,
+        5,
+        1,
+        3,
+        3,
+        1,
+        2,
+        4
+      ],
+      "per_task_t16": [
+        3,
+        1,
+        9,
+        5,
+        1,
+        4,
+        1,
+        3,
+        0,
+        4
+      ]
+    },
+    "R20": {
+      "t0_pct": 54.0,
+      "t16_pct": 57.0,
+      "mean_pct": 55.5,
+      "per_task_t0": [
+        3,
+        5,
+        7,
+        9,
+        5,
+        2,
+        3,
+        9,
+        6,
+        5
+      ],
+      "per_task_t16": [
+        3,
+        3,
+        7,
+        8,
+        5,
+        5,
+        8,
+        10,
+        4,
+        4
+      ]
+    },
+    "R30": {
+      "t0_pct": 59.0,
+      "t16_pct": 63.0,
+      "mean_pct": 61.0,
+      "per_task_t0": [
+        3,
+        4,
+        9,
+        8,
+        7,
+        6,
+        4,
+        9,
+        5,
+        4
+      ],
+      "per_task_t16": [
+        2,
+        6,
+        8,
+        8,
+        4,
+        7,
+        9,
+        8,
+        6,
+        5
+      ]
+    },
+    "R40": {
+      "t0_pct": 64.0,
+      "t16_pct": 65.0,
+      "mean_pct": 64.5,
+      "per_task_t0": [
+        4,
+        8,
+        9,
+        8,
+        7,
+        4,
+        3,
+        8,
+        7,
+        6
+      ],
+      "per_task_t16": [
+        4,
+        4,
+        10,
+        9,
+        8,
+        6,
+        2,
+        9,
+        7,
+        6
+      ]
+    },
+    "R50": {
+      "t0_pct": 65.0,
+      "t16_pct": 62.0,
+      "mean_pct": 63.5,
+      "per_task_t0": [
+        3,
+        5,
+        8,
+        9,
+        6,
+        3,
+        8,
+        9,
+        7,
+        7
+      ],
+      "per_task_t16": [
+        3,
+        4,
+        10,
+        9,
+        5,
+        6,
+        6,
+        8,
+        6,
+        5
+      ]
+    }
+  },
+  "rollout_sr_10r_blocks_pct": {
+    "R01-10": 16.5,
+    "R11-20": 43.75,
+    "R21-30": 60.5,
+    "R31-40": 62.62,
+    "R41-50": 67.0
+  },
+  "budgets": {
+    "R01_R10": {
+      "rounds": 10,
+      "trajs": 800,
+      "env_steps": 379375,
+      "opt_steps": 40,
+      "teacher_chunks": 47477,
+      "valid_toks": 2655625,
+      "rollout_h": 2.53,
+      "teacher_gpu_h": 0.54,
+      "train_gpu_h": 2.18,
+      "train_wall_h": 5.26,
+      "roll_sr_mean_pct": 16.5,
+      "max_st0": 0.0
+    },
+    "R11_R30": {
+      "rounds": 20,
+      "trajs": 1600,
+      "env_steps": 627094,
+      "opt_steps": 80,
+      "teacher_chunks": 78782,
+      "valid_toks": 4389658,
+      "rollout_h": 4.59,
+      "teacher_gpu_h": 0.91,
+      "train_gpu_h": 3.65,
+      "train_wall_h": 9.14,
+      "roll_sr_mean_pct": 52.12,
+      "max_st0": 0.0
+    },
+    "R31_R50": {
+      "rounds": 20,
+      "trajs": 1600,
+      "env_steps": 573835,
+      "opt_steps": 80,
+      "teacher_chunks": 72207,
+      "valid_toks": 4016845,
+      "rollout_h": 4.31,
+      "teacher_gpu_h": 0.83,
+      "train_gpu_h": 3.27,
+      "train_wall_h": 8.41,
+      "roll_sr_mean_pct": 64.81,
+      "max_st0": 0.0
+    },
+    "R01_R50_true_sum": {
+      "rounds": 50,
+      "trajs": 4000,
+      "env_steps": 1580304,
+      "opt_steps": 200,
+      "teacher_chunks": 198466,
+      "valid_toks": 11062128,
+      "rollout_h": 11.43,
+      "teacher_gpu_h": 2.28,
+      "train_gpu_h": 9.1,
+      "train_wall_h": 22.81,
+      "roll_sr_mean_pct": 50.08,
+      "max_st0": 0.0
+    }
+  },
+  "comparisons_task_clustered": {
+    "R40_vs_R30": {
+      "a_pct": 64.5,
+      "b_pct": 61.0,
+      "diff_pp": 3.5,
+      "signflip_p": 0.6328,
+      "ci95": [
+        -8.0,
+        12.5
+      ]
+    },
+    "R50_vs_R30": {
+      "a_pct": 63.5,
+      "b_pct": 61.0,
+      "diff_pp": 2.5,
+      "signflip_p": 0.5391,
+      "ci95": [
+        -3.5,
+        7.5
+      ]
+    },
+    "R50_vs_R40": {
+      "a_pct": 63.5,
+      "b_pct": 64.5,
+      "diff_pp": -1.0,
+      "signflip_p": 0.9453,
+      "ci95": [
+        -9.5,
+        10.5
+      ]
+    },
+    "R50_vs_R0": {
+      "a_pct": 63.5,
+      "b_pct": 14.5,
+      "diff_pp": 49.0,
+      "signflip_p": 0.002,
+      "ci95": [
+        37.5,
+        60.5
+      ]
+    },
+    "R50_vs_GateR10": {
+      "a_pct": 63.5,
+      "b_pct": 50.0,
+      "diff_pp": 13.5,
+      "signflip_p": 0.0156,
+      "ci95": [
+        6.0,
+        22.5
+      ]
+    }
+  },
+  "diag_val_kl_caveat": "R40 and R50 logged val_stu_tea_rkl/fkl/am/ent on a NEW 240-state DiagValKL bank generated from ckpt_r30 at resume start (not the R0-induced bank used by R0-R30). Compare R40 vs R50 cleanly on the same R30-induced bank; compare R0-R30 vs R40-R50 qualitatively.",
+  "optimizer_continuity": "R11->R30 reset optimizer at R10; R31->R50 loaded exact AdamW state from ckpt_r30/optimizer.pt (852 param states, step=80.0, optimizer_reset=False)."
+}
