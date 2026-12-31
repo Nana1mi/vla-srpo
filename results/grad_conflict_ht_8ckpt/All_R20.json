@@ -1,0 +1,210 @@
+{
+  "counts": {
+    "n_fit_L": 56,
+    "n_fit_H": 64,
+    "n_hold_L": 58,
+    "n_hold_H": 62,
+    "toks_fit_L": 3052,
+    "toks_fit_H": 3549,
+    "w_L": 0.4624,
+    "w_H": 0.5376
+  },
+  "fit_loss": {
+    "L": 0.92684,
+    "H": 0.375923
+  },
+  "heldout_base_loss": {
+    "L": 0.830907,
+    "H": 0.308773,
+    "All": 0.559726
+  },
+  "raw_grad": {
+    "norm_L": 3.62397,
+    "norm_H": 4.589204,
+    "norm_Tot": 3.031297,
+    "ratio_H_over_L": 1.2663,
+    "weighted_norm_L": 1.675558,
+    "weighted_norm_H": 2.467366,
+    "ratio_weighted_H_over_L": 1.4726,
+    "cos_L_H": 0.035605,
+    "cos_L_Tot": 0.582237,
+    "cos_H_Tot": 0.834364
+  },
+  "subbatch_conflict": {
+    "n_pairs": 4,
+    "conflict_frac_neg": 0.25,
+    "cos_mean": 0.011173,
+    "cos_std": 0.045431,
+    "cos_min": -0.05935,
+    "cos_max": 0.05425,
+    "cos_values": [
+      0.05425,
+      0.04781,
+      -0.05935,
+      0.00198
+    ]
+  },
+  "by_module_type": {
+    "down_proj": {
+      "n_tensors": 64,
+      "norm_L": 1.962205,
+      "norm_H": 3.187784,
+      "cos": 0.068009
+    },
+    "gate_proj": {
+      "n_tensors": 64,
+      "norm_L": 1.736331,
+      "norm_H": 1.694435,
+      "cos": 0.016928
+    },
+    "k_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.290936,
+      "norm_H": 0.410031,
+      "cos": 0.020662
+    },
+    "lm_head": {
+      "n_tensors": 2,
+      "norm_L": 0.198879,
+      "norm_H": 0.078685,
+      "cos": 0.056545
+    },
+    "o_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.840035,
+      "norm_H": 0.918614,
+      "cos": 0.013343
+    },
+    "other": {
+      "n_tensors": 422,
+      "norm_L": 0.997426,
+      "norm_H": 1.061002,
+      "cos": -0.016923
+    },
+    "projector": {
+      "n_tensors": 6,
+      "norm_L": 1.043379,
+      "norm_H": 1.041034,
+      "cos": 0.038694
+    },
+    "q_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.397562,
+      "norm_H": 0.520342,
+      "cos": 0.029373
+    },
+    "up_proj": {
+      "n_tensors": 64,
+      "norm_L": 1.546567,
+      "norm_H": 1.57338,
+      "cos": 0.015826
+    },
+    "v_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.908683,
+      "norm_H": 1.448357,
+      "cos": 0.026312
+    }
+  },
+  "by_depth_bucket": {
+    "llm_early_0_10": {
+      "n_tensors": 154,
+      "norm_L": 1.919513,
+      "norm_H": 3.169931,
+      "cos": 0.07097
+    },
+    "llm_late_22_31": {
+      "n_tensors": 140,
+      "norm_L": 1.501013,
+      "norm_H": 2.107882,
+      "cos": 0.015025
+    },
+    "llm_mid_11_21": {
+      "n_tensors": 154,
+      "norm_L": 2.256036,
+      "norm_H": 2.095452,
+      "cos": 0.018572
+    },
+    "lm_head": {
+      "n_tensors": 2,
+      "norm_L": 0.198879,
+      "norm_H": 0.078685,
+      "cos": 0.056545
+    },
+    "non_llm": {
+      "n_tensors": 428,
+      "norm_L": 1.443422,
+      "norm_H": 1.48642,
+      "cos": 0.011242
+    }
+  },
+  "adamw_preconditioned": {
+    "has_optimizer_state": true,
+    "norm_uL": 2886.31543,
+    "norm_uH": 2876.275635,
+    "norm_uTot": 2889.005127,
+    "ratio_uH_over_uL": 0.9965,
+    "cos_uL_uH": 0.862399,
+    "cos_uL_uTot": 0.944288,
+    "cos_uH_uTot": 0.974281
+  },
+  "virtual_1step_heldout": {
+    "sgd_clip_L_only": {
+      "lr": 0.0001,
+      "dL": 4.7e-05,
+      "dH": -0.00031,
+      "dAll": -0.000138,
+      "dL_pct": 0.0056,
+      "dH_pct": -0.1004
+    },
+    "sgd_clip_H_only": {
+      "lr": 0.0001,
+      "dL": 0.00104,
+      "dH": 0.000481,
+      "dAll": 0.00075,
+      "dL_pct": 0.1252,
+      "dH_pct": 0.1559
+    },
+    "sgd_clip_All": {
+      "lr": 0.0001,
+      "dL": -0.001183,
+      "dH": -0.000753,
+      "dAll": -0.00096,
+      "dL_pct": -0.1424,
+      "dH_pct": -0.2438
+    },
+    "adamw_L_only": {
+      "lr": 0.0001,
+      "wd": 0.01,
+      "dL": -0.000681,
+      "dH": -0.009981,
+      "dAll": -0.005511,
+      "dL_pct": -0.082,
+      "dH_pct": -3.2325
+    },
+    "adamw_H_only": {
+      "lr": 0.0001,
+      "wd": 0.01,
+      "dL": 0.03352,
+      "dH": -0.062541,
+      "dAll": -0.016372,
+      "dL_pct": 4.0341,
+      "dH_pct": -20.2548
+    },
+    "adamw_All": {
+      "lr": 0.0001,
+      "wd": 0.01,
+      "dL": 0.020588,
+      "dH": -0.055243,
+      "dAll": -0.018797,
+      "dL_pct": 2.4777,
+      "dH_pct": -17.8912
+    }
+  },
+  "max_param_restore_err": 0.0,
+  "tag": "All_R20",
+  "lora_dir": "v2/runs/gate_b12_10r/all_1e4_s42_r11_r30/ckpt_r20",
+  "optimizer_pt": "v2/runs/gate_b12_10r/all_1e4_s42_r11_r30/ckpt_r20/optimizer.pt",
+  "ent_thresh": 2.0,
+  "wall_sec": 112.6
+}

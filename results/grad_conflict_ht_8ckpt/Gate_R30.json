@@ -1,0 +1,210 @@
+{
+  "counts": {
+    "n_fit_L": 56,
+    "n_fit_H": 64,
+    "n_hold_L": 58,
+    "n_hold_H": 62,
+    "toks_fit_L": 3052,
+    "toks_fit_H": 3549,
+    "w_L": 0.4624,
+    "w_H": 0.5376
+  },
+  "fit_loss": {
+    "L": 0.694208,
+    "H": 3.341624
+  },
+  "heldout_base_loss": {
+    "L": 0.563176,
+    "H": 3.356081,
+    "All": 2.013732
+  },
+  "raw_grad": {
+    "norm_L": 3.15463,
+    "norm_H": 1.660571,
+    "norm_Tot": 1.701625,
+    "ratio_H_over_L": 0.5264,
+    "weighted_norm_L": 1.458557,
+    "weighted_norm_H": 0.892799,
+    "ratio_weighted_H_over_L": 0.6121,
+    "cos_L_H": -0.011088,
+    "cos_L_Tot": 0.851912,
+    "cos_H_Tot": 0.515702
+  },
+  "subbatch_conflict": {
+    "n_pairs": 4,
+    "conflict_frac_neg": 0.25,
+    "cos_mean": 0.003648,
+    "cos_std": 0.00816,
+    "cos_min": -0.003588,
+    "cos_max": 0.017504,
+    "cos_values": [
+      0.0175,
+      0.00054,
+      0.00014,
+      -0.00359
+    ]
+  },
+  "by_module_type": {
+    "down_proj": {
+      "n_tensors": 64,
+      "norm_L": 1.64287,
+      "norm_H": 0.909772,
+      "cos": -0.031542
+    },
+    "gate_proj": {
+      "n_tensors": 64,
+      "norm_L": 1.475732,
+      "norm_H": 0.819382,
+      "cos": 0.000987
+    },
+    "k_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.273207,
+      "norm_H": 0.137465,
+      "cos": -0.020727
+    },
+    "lm_head": {
+      "n_tensors": 2,
+      "norm_L": 0.150884,
+      "norm_H": 0.093792,
+      "cos": 0.058571
+    },
+    "o_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.796212,
+      "norm_H": 0.403857,
+      "cos": -0.003792
+    },
+    "other": {
+      "n_tensors": 422,
+      "norm_L": 1.022235,
+      "norm_H": 0.360486,
+      "cos": -0.022831
+    },
+    "projector": {
+      "n_tensors": 6,
+      "norm_L": 0.87681,
+      "norm_H": 0.378464,
+      "cos": -0.006284
+    },
+    "q_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.354745,
+      "norm_H": 0.181526,
+      "cos": -0.015164
+    },
+    "up_proj": {
+      "n_tensors": 64,
+      "norm_L": 1.326781,
+      "norm_H": 0.743997,
+      "cos": 0.004973
+    },
+    "v_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.812522,
+      "norm_H": 0.460885,
+      "cos": -0.011754
+    }
+  },
+  "by_depth_bucket": {
+    "llm_early_0_10": {
+      "n_tensors": 154,
+      "norm_L": 1.600669,
+      "norm_H": 0.881379,
+      "cos": -0.045251
+    },
+    "llm_late_22_31": {
+      "n_tensors": 140,
+      "norm_L": 1.40756,
+      "norm_H": 0.833388,
+      "cos": 0.018806
+    },
+    "llm_mid_11_21": {
+      "n_tensors": 154,
+      "norm_L": 1.893534,
+      "norm_H": 1.00386,
+      "cos": -0.003491
+    },
+    "lm_head": {
+      "n_tensors": 2,
+      "norm_L": 0.150884,
+      "norm_H": 0.093792,
+      "cos": 0.058571
+    },
+    "non_llm": {
+      "n_tensors": 428,
+      "norm_L": 1.346747,
+      "norm_H": 0.522667,
+      "cos": -0.014915
+    }
+  },
+  "adamw_preconditioned": {
+    "has_optimizer_state": true,
+    "norm_uL": 3216.406494,
+    "norm_uH": 3234.519531,
+    "norm_uTot": 3227.682373,
+    "ratio_uH_over_uL": 1.0056,
+    "cos_uL_uH": 0.853975,
+    "cos_uL_uTot": 0.980112,
+    "cos_uH_uTot": 0.928141
+  },
+  "virtual_1step_heldout": {
+    "sgd_clip_L_only": {
+      "lr": 0.0001,
+      "dL": -0.00051,
+      "dH": -2e-05,
+      "dAll": -0.000255,
+      "dL_pct": -0.0905,
+      "dH_pct": -0.0006
+    },
+    "sgd_clip_H_only": {
+      "lr": 0.0001,
+      "dL": -0.00117,
+      "dH": 0.000266,
+      "dAll": -0.000424,
+      "dL_pct": -0.2077,
+      "dH_pct": 0.0079
+    },
+    "sgd_clip_All": {
+      "lr": 0.0001,
+      "dL": -7.7e-05,
+      "dH": -0.000444,
+      "dAll": -0.000267,
+      "dL_pct": -0.0137,
+      "dH_pct": -0.0132
+    },
+    "adamw_L_only": {
+      "lr": 0.0001,
+      "wd": 0.01,
+      "dL": 0.004076,
+      "dH": -0.001171,
+      "dAll": 0.001351,
+      "dL_pct": 0.7237,
+      "dH_pct": -0.0349
+    },
+    "adamw_H_only": {
+      "lr": 0.0001,
+      "wd": 0.01,
+      "dL": 0.013802,
+      "dH": -0.019663,
+      "dAll": -0.003579,
+      "dL_pct": 2.4508,
+      "dH_pct": -0.5859
+    },
+    "adamw_All": {
+      "lr": 0.0001,
+      "wd": 0.01,
+      "dL": 0.008688,
+      "dH": -0.012025,
+      "dAll": -0.00207,
+      "dL_pct": 1.5427,
+      "dH_pct": -0.3583
+    }
+  },
+  "max_param_restore_err": 0.0,
+  "tag": "Gate_R30",
+  "lora_dir": "v2/runs/gate_1e4_r30/gate_1e4_s42/ckpt_r30",
+  "optimizer_pt": "v2/runs/gate_1e4_r30/gate_1e4_s42/ckpt_r30/optimizer.pt",
+  "ent_thresh": 2.0,
+  "wall_sec": 133.3
+}

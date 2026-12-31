@@ -1,0 +1,176 @@
+{
+  "counts": {
+    "n_fit_L": 56,
+    "n_fit_H": 64,
+    "n_hold_L": 58,
+    "n_hold_H": 62,
+    "toks_fit_L": 3052,
+    "toks_fit_H": 3549,
+    "w_L": 0.4624,
+    "w_H": 0.5376
+  },
+  "fit_loss": {
+    "L": 3.794538,
+    "H": 3.235183
+  },
+  "heldout_base_loss": {
+    "L": 3.970351,
+    "H": 3.276426,
+    "All": 3.609946
+  },
+  "raw_grad": {
+    "norm_L": 9.702986,
+    "norm_H": 2.680561,
+    "norm_Tot": 4.653871,
+    "ratio_H_over_L": 0.2763,
+    "weighted_norm_L": 4.486216,
+    "weighted_norm_H": 1.441192,
+    "ratio_weighted_H_over_L": 0.3212,
+    "cos_L_H": -0.042117,
+    "cos_L_Tot": 0.951331,
+    "cos_H_Tot": 0.269532
+  },
+  "subbatch_conflict": {
+    "n_pairs": 4,
+    "conflict_frac_neg": 0.25,
+    "cos_mean": 0.001212,
+    "cos_std": 0.007529,
+    "cos_min": -0.011668,
+    "cos_max": 0.006852,
+    "cos_values": [
+      0.00685,
+      0.00364,
+      -0.01167,
+      0.00603
+    ]
+  },
+  "by_module_type": {
+    "down_proj": {
+      "n_tensors": 64,
+      "norm_L": 6.903359,
+      "norm_H": 1.979195,
+      "cos": -0.05979
+    },
+    "gate_proj": {
+      "n_tensors": 64,
+      "norm_L": 2.336593,
+      "norm_H": 0.656694,
+      "cos": -0.006003
+    },
+    "k_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.742797,
+      "norm_H": 0.203613,
+      "cos": -0.026163
+    },
+    "lm_head": {
+      "n_tensors": 2,
+      "norm_L": 0.44515,
+      "norm_H": 0.11147,
+      "cos": -0.256366
+    },
+    "o_proj": {
+      "n_tensors": 64,
+      "norm_L": 2.508224,
+      "norm_H": 0.710361,
+      "cos": -0.024452
+    },
+    "other": {
+      "n_tensors": 422,
+      "norm_L": 3.072573,
+      "norm_H": 0.658484,
+      "cos": -0.00372
+    },
+    "projector": {
+      "n_tensors": 6,
+      "norm_L": 2.524101,
+      "norm_H": 0.633996,
+      "cos": 0.002991
+    },
+    "q_proj": {
+      "n_tensors": 64,
+      "norm_L": 0.835253,
+      "norm_H": 0.228275,
+      "cos": -0.038949
+    },
+    "up_proj": {
+      "n_tensors": 64,
+      "norm_L": 2.340416,
+      "norm_H": 0.660375,
+      "cos": -0.007694
+    },
+    "v_proj": {
+      "n_tensors": 64,
+      "norm_L": 3.483405,
+      "norm_H": 0.982453,
+      "cos": -0.054647
+    }
+  },
+  "by_depth_bucket": {
+    "llm_early_0_10": {
+      "n_tensors": 154,
+      "norm_L": 7.196839,
+      "norm_H": 2.049273,
+      "cos": -0.066183
+    },
+    "llm_late_22_31": {
+      "n_tensors": 140,
+      "norm_L": 2.498459,
+      "norm_H": 0.701329,
+      "cos": -0.021807
+    },
+    "llm_mid_11_21": {
+      "n_tensors": 154,
+      "norm_L": 4.494935,
+      "norm_H": 1.286319,
+      "cos": -0.011361
+    },
+    "lm_head": {
+      "n_tensors": 2,
+      "norm_L": 0.44515,
+      "norm_H": 0.11147,
+      "cos": -0.256366
+    },
+    "non_llm": {
+      "n_tensors": 428,
+      "norm_L": 3.976401,
+      "norm_H": 0.914085,
+      "cos": -0.000754
+    }
+  },
+  "adamw_preconditioned": {
+    "has_optimizer_state": false
+  },
+  "virtual_1step_heldout": {
+    "sgd_clip_L_only": {
+      "lr": 0.0001,
+      "dL": -0.012366,
+      "dH": 0.00101,
+      "dAll": -0.005419,
+      "dL_pct": -0.3115,
+      "dH_pct": 0.0308
+    },
+    "sgd_clip_H_only": {
+      "lr": 0.0001,
+      "dL": -0.003111,
+      "dH": -0.001125,
+      "dAll": -0.00208,
+      "dL_pct": -0.0784,
+      "dH_pct": -0.0343
+    },
+    "sgd_clip_All": {
+      "lr": 0.0001,
+      "dL": 0.001292,
+      "dH": 0.000368,
+      "dAll": 0.000812,
+      "dL_pct": 0.0325,
+      "dH_pct": 0.0112
+    }
+  },
+  "max_param_restore_err": 0.0,
+  "tag": "R0",
+  "lora_dir": null,
+  "optimizer_pt": null,
+  "ent_thresh": 2.0,
+  "wall_sec": 98.2
+}
