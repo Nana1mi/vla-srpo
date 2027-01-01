@@ -1,0 +1,11 @@
+{
+  "raw0800": {
+    "round": 7,
+    "cum_raw_trajs": 888,
+    "cum_active_trajs": 560,
+    "cum_raw_env_steps": 362082,
+    "e2e_raw_trajs": 1688,
+    "e2e_raw_env_steps": 727605,
+    "cum_rl_wall_sec": 18872.0
+  }
+}
