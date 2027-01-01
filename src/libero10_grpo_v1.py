@@ -394,6 +394,20 @@ def main():
     ap.add_argument("--init-opd-wall-sec", type=float, default=0.0)
     ap.add_argument("--init-opd-teacher-chunks", type=int, default=0)
     ap.add_argument("--init-opd-student-toks", type=int, default=0)
+    ap.add_argument("--load-optimizer", default="")
+    ap.add_argument("--start-round", type=int, default=1)
+    ap.add_argument("--stream-skip", type=int, default=0)
+    ap.add_argument("--init-rl-raw-groups", type=int, default=0)
+    ap.add_argument("--init-rl-raw-trajs", type=int, default=0)
+    ap.add_argument("--init-rl-active-groups", type=int, default=0)
+    ap.add_argument("--init-rl-active-trajs", type=int, default=0)
+    ap.add_argument("--init-rl-fail-groups", type=int, default=0)
+    ap.add_argument("--init-rl-succ-groups", type=int, default=0)
+    ap.add_argument("--init-rl-raw-env", type=int, default=0)
+    ap.add_argument("--init-rl-active-env", type=int, default=0)
+    ap.add_argument("--init-rl-disc-env", type=int, default=0)
+    ap.add_argument("--init-rl-opt-steps", type=int, default=0)
+    ap.add_argument("--init-rl-wall-sec", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
@@ -427,6 +441,10 @@ def main():
     np.random.seed(args.seed)
     rng = np.random.default_rng(args.seed)
     stream = BalancedPairStream(tasks, train_inits, args.seed)
+    for _ in range(args.stream_skip):
+        stream.next_pair()
+    if args.stream_skip > 0:
+        print(f"[RESUME] skipped {args.stream_skip} stream pairs; cursor={stream.cursor}", flush=True)
 
     student = eng.AlignedOFTWrapper(
         args.student_dir, pipeline="simplevla_native", is_student=True,
@@ -438,6 +456,12 @@ def main():
         [p for p in student.model.parameters() if p.requires_grad],
         lr=args.lr, weight_decay=args.wd,
     )
+    if args.load_optimizer:
+        opt_sd = torch.load(args.load_optimizer, map_location="cpu")
+        optimizer.load_state_dict(opt_sd)
+        steps_set = sorted({float(v["step"].item()) if torch.is_tensor(v["step"]) else float(v["step"])
+                            for v in optimizer.state.values() if "step" in v})
+        print(f"[RESUME] loaded optimizer {args.load_optimizer}: n_states={len(optimizer.state)}, steps={steps_set}", flush=True)
 
     eval_temps = [float(x.strip()) for x in args.eval_temps.split(",") if x.strip()]
     eval_max_steps = int(eng.PIPELINE_PRESETS["simplevla_native"]["max_steps"])
@@ -455,10 +479,17 @@ def main():
             "e2e_raw_trajs", "e2e_raw_env_steps", "rl_opt_steps", "rl_wall_sec", "e2e_wall_sec", "eval_wall_sec",
         ])
 
-    cum_raw_groups = cum_raw_trajs = cum_raw_env = 0
-    cum_active_groups = cum_active_trajs = cum_active_env = cum_discarded_env = 0
-    cum_fail_groups = cum_succ_groups = cum_opt_steps = 0
-    cum_rl_wall = 0.0
+    cum_raw_groups = args.init_rl_raw_groups
+    cum_raw_trajs = args.init_rl_raw_trajs
+    cum_raw_env = args.init_rl_raw_env
+    cum_active_groups = args.init_rl_active_groups
+    cum_active_trajs = args.init_rl_active_trajs
+    cum_active_env = args.init_rl_active_env
+    cum_discarded_env = args.init_rl_disc_env
+    cum_fail_groups = args.init_rl_fail_groups
+    cum_succ_groups = args.init_rl_succ_groups
+    cum_opt_steps = args.init_rl_opt_steps
+    cum_rl_wall = args.init_rl_wall_sec
     consec_zero_roll = 0
 
     def _run_eval(r: int):
@@ -506,7 +537,7 @@ def main():
     if not args.skip_r0_eval:
         _run_eval(0)
 
-    for r in range(1, args.rounds + 1):
+    for r in range(args.start_round, args.rounds + 1):
         t_r0 = time.monotonic()
         student.model.eval()
         t_roll0 = time.monotonic()
