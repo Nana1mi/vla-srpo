@@ -382,6 +382,9 @@ def main():
     ap.add_argument("--ddof", type=int, default=1)
     ap.add_argument("--recompute-old-lp", action="store_true")
     ap.add_argument("--skip-r0-eval", action="store_true")
+    ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--eval-smoke", action="store_true")
+    ap.add_argument("--eval-tag", type=int, default=0)
     ap.add_argument("--min-disk-gb", type=float, default=8.0)
     ap.add_argument("--min-student-ent", type=float, default=0.05)
     ap.add_argument("--max-grad-norm", type=float, default=100.0)
@@ -462,10 +465,9 @@ def main():
         student.model.eval()
         for et in eval_temps:
             ev = eng.eval_student(
-                student, tasks, eval_inits, temp=et,
-                eval_seed=0 if et == 0.0 else 1000 + r,
-                eval_batch_size=args.eval_batch_size,
-                max_steps=eval_max_steps,
+                student, tasks, eval_inits, temp=et, opd_temp=args.opd_temp,
+                eval_batch_size=args.eval_batch_size, seed=0,
+                fixed_sub_batch=0, max_steps=eval_max_steps,
             )
             with eval_csv.open("a", newline="") as f:
                 csv.writer(f).writerow([
@@ -481,12 +483,25 @@ def main():
                         ef.write(json.dumps({
                             "task_id": int(tid_e), "train_seed": int(args.seed), "round": int(r),
                             "split": "val", "init_id": int(iid_e),
-                            "eval_seed": 0 if et == 0.0 else 1000 + r,
+                            "eval_seed": 0,
                             "temperature": float(et), "mode": "grpo_v1",
                             "success": int(ok_e), "steps": int(tinfo["per_init_steps"][iid_e]),
                         }) + "\n")
             pt_s = " ".join(f"T{t}:{ev['per_task'][t]['ok']}/{ev['per_task'][t]['n']}" for t in tasks)
             print(f"  ==> [GRPO R{r:02d} VAL T={et}] SR={ev['ok']}/{ev['n']} ({100*ev['sr']:.1f}%) [{pt_s}] ({ev['wall_sec']:.1f}s)", flush=True)
+
+    if args.eval_smoke:
+        ev = eng.eval_student(
+            student, [tasks[0]], [eval_inits[0]], temp=0.0, opd_temp=args.opd_temp,
+            eval_batch_size=1, seed=0, fixed_sub_batch=0, max_steps=16,
+        )
+        print("EVAL_SMOKE_OK:", json.dumps({"ok": ev["ok"], "n": ev["n"], "wall_sec": round(ev["wall_sec"], 1)}), flush=True)
+        return
+
+    if args.eval_only:
+        _run_eval(args.eval_tag)
+        print("EVAL_ONLY_DONE", flush=True)
+        return
 
     if not args.skip_r0_eval:
         _run_eval(0)
@@ -628,7 +643,6 @@ def main():
             if key not in raw_ms_done and cum_raw_trajs >= ms:
                 ck = out_dir / f"ckpt_{key}"
                 student.model.save_pretrained(ck)
-                torch.save(optimizer.state_dict(), ck / "optimizer.pt")
                 raw_ms_done[key] = {
                     "round": r, "cum_raw_trajs": cum_raw_trajs, "cum_active_trajs": cum_active_trajs,
                     "cum_raw_env_steps": cum_raw_env, "e2e_raw_trajs": args.init_opd_trajs + cum_raw_trajs,
@@ -656,12 +670,12 @@ def main():
             print(f"[DISK_GUARD] R{r:02d}: {free_disk_gb:.2f}G < {args.min_disk_gb}G", flush=True)
             sys.exit(43)
 
-        if (r % args.eval_every == 0) or (r == args.rounds):
-            _run_eval(r)
         if r in milestone_rounds:
             ck = out_dir / f"ckpt_r{r:02d}"
             student.model.save_pretrained(ck)
             torch.save(optimizer.state_dict(), ck / "optimizer.pt")
+        if (r % args.eval_every == 0) or (r == args.rounds):
+            _run_eval(r)
 
     (out_dir / "done_budget.json").write_text(json.dumps({
         "rounds": args.rounds, "cum_raw_groups": cum_raw_groups, "cum_raw_trajs": cum_raw_trajs,
