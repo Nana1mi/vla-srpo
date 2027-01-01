@@ -1,0 +1,22 @@
+{
+  "rounds": 10,
+  "cum_raw_groups": 141,
+  "cum_raw_trajs": 1128,
+  "cum_active_groups": 100,
+  "cum_active_trajs": 800,
+  "cum_recycled_trajs": 208,
+  "cum_fail_groups": 26,
+  "cum_succ_groups": 15,
+  "cum_raw_env_steps": 456045,
+  "cum_active_env_steps": 313218,
+  "cum_discarded_env_steps": 36331,
+  "cum_opt_steps": 40,
+  "cum_teacher_chunks": 13312,
+  "cum_all_chunks": 57247,
+  "teacher_query_pct_of_all_chunks": 23.25,
+  "cum_rl_wall_sec": 23580.0,
+  "e2e_raw_trajs": 1928,
+  "e2e_raw_env_steps": 821568,
+  "e2e_teacher_chunks": 59082,
+  "e2e_wall_sec": 38272.2
+}
