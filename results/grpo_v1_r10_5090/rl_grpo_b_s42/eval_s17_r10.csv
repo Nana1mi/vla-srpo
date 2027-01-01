@@ -1,0 +1,3 @@
+round,temp,ok,n,sr,source,rl_raw_trajs,rl_active_trajs,rl_raw_env_steps,rl_discarded_env_steps,e2e_raw_trajs,e2e_raw_env_steps,rl_opt_steps,rl_wall_sec,eval_wall_sec
+10,0.0,34,100,0.3400,s17_4090-4_eval_only,1448,800,638791,314878,2248,1018166,40,30967.0,1046.8
+10,1.6,31,100,0.3100,s17_4090-4_eval_only,1448,800,638791,314878,2248,1018166,40,30967.0,1091.2
