@@ -1,0 +1,17 @@
+{
+  "rounds": 10,
+  "cum_raw_groups": 144,
+  "cum_raw_trajs": 1152,
+  "cum_active_groups": 100,
+  "cum_active_trajs": 800,
+  "cum_fail_groups": 29,
+  "cum_succ_groups": 15,
+  "cum_raw_env_steps": 463206,
+  "cum_active_env_steps": 308708,
+  "cum_discarded_env_steps": 154498,
+  "cum_opt_steps": 40,
+  "cum_rl_wall_sec": 22288.1,
+  "e2e_raw_trajs": 1952,
+  "e2e_raw_env_steps": 828729,
+  "e2e_wall_sec": 36980.3
+}
