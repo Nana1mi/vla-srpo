@@ -358,6 +358,7 @@ def main():
     ap.add_argument("--rounds", type=int, default=30)
     ap.add_argument("--target-mixed-groups", type=int, default=10)
     ap.add_argument("--max-raw-groups-per-round", type=int, default=40)
+    ap.add_argument("--max-cum-raw-trajs", type=int, default=0)
     ap.add_argument("--group-size", type=int, default=8)
     ap.add_argument("--env-batch-size", type=int, default=4)
     ap.add_argument("--rollout-sub-batch", type=int, default=4)
@@ -415,7 +416,7 @@ def main():
         _run_selftest()
         return
 
-    assert args.lora_init and args.out_dir
+    assert args.out_dir
     sys.path.insert(0, args.engine_dir)
     import libero10_opd_v3_gate as eng
 
@@ -446,11 +447,16 @@ def main():
     if args.stream_skip > 0:
         print(f"[RESUME] skipped {args.stream_skip} stream pairs; cursor={stream.cursor}", flush=True)
 
+    lora_init_val = args.lora_init if (args.lora_init and args.lora_init.strip()) else None
     student = eng.AlignedOFTWrapper(
         args.student_dir, pipeline="simplevla_native", is_student=True,
         lora_rank=args.lora_rank, lora_alpha=args.lora_alpha,
-        lora_init_path=args.lora_init, lora_fp32=True, grad_ckpt=True, allow_offload=False,
+        lora_init_path=lora_init_val, lora_fp32=True, grad_ckpt=True, allow_offload=False,
     )
+    if lora_init_val is None:
+        max_b = max((float(p.detach().abs().max().item()) for n, p in student.model.named_parameters() if "lora_B" in n), default=0.0)
+        print(f"[FRESH_SFT_INIT] lora_init=None, max|lora_B|={max_b:.6f}", flush=True)
+        assert max_b == 0.0, f"Expected fresh LoRA B==0 for exact SFT R0 parity, got {max_b}"
     student.to_gpu()
     optimizer = torch.optim.AdamW(
         [p for p in student.model.parameters() if p.requires_grad],
@@ -552,7 +558,11 @@ def main():
         per_task_succ = {str(t): 0 for t in tasks}
         group_log = []
 
+        cap_hit = False
         while r_mix < args.target_mixed_groups:
+            if args.max_cum_raw_trajs > 0 and (cum_raw_trajs + r_raw_trajs) >= args.max_cum_raw_trajs:
+                cap_hit = True
+                break
             if r_raw_groups >= args.max_raw_groups_per_round:
                 ck = out_dir / f"ckpt_cap_r{r:02d}"
                 student.model.save_pretrained(ck)
@@ -561,8 +571,13 @@ def main():
                     "round": r, "raw_groups": r_raw_groups, "mixed_groups": r_mix,
                     "fail_groups": r_fail, "succ_groups": r_succ,
                     "per_task_raw": per_task_raw, "per_task_mix": per_task_mix,
+                    "per_task_fail": per_task_fail, "per_task_succ": per_task_succ,
+                    "cum_raw_trajs": cum_raw_trajs + r_raw_trajs,
+                    "cum_active_groups": cum_active_groups + r_mix,
+                    "cum_active_trajs": cum_active_trajs + r_active_trajs,
                 }, indent=2))
                 print(f"[BACKFILL_CAP] R{r:02d} hit cap {args.max_raw_groups_per_round} with only {r_mix}/{args.target_mixed_groups} mixed groups", flush=True)
+                _run_eval(r)
                 sys.exit(44)
 
             tid, iid = stream.next_pair()
@@ -593,6 +608,69 @@ def main():
                 r_active_trajs += len(g_trajs)
                 r_active_env += int(sum(tr.env_steps for tr in g_trajs))
                 active_samples.extend(g_samples)
+
+            # Record raw-traj milestones at the exact group crossing threshold
+            cur_raw_tr = cum_raw_trajs + r_raw_trajs
+            for ms in raw_milestones:
+                key = f"raw{ms:04d}"
+                if key not in raw_ms_done and cur_raw_tr >= ms:
+                    ck = out_dir / f"ckpt_{key}"
+                    student.model.save_pretrained(ck)
+                    raw_ms_done[key] = {
+                        "round": r, "in_round_raw_groups": r_raw_groups,
+                        "in_round_mixed_groups": r_mix,
+                        "cum_raw_trajs": cur_raw_tr,
+                        "cum_active_trajs": cum_active_trajs + r_active_trajs,
+                        "cum_raw_env_steps": cum_raw_env + r_raw_env,
+                        "e2e_raw_trajs": args.init_opd_trajs + cur_raw_tr,
+                        "e2e_raw_env_steps": args.init_opd_env_steps + cum_raw_env + r_raw_env,
+                        "cum_rl_wall_sec": round(cum_rl_wall + (time.monotonic() - t_r0), 1),
+                    }
+                    (out_dir / "raw_milestones.json").write_text(json.dumps(raw_ms_done, indent=2))
+                    print(f"  [RAW_MILESTONE] saved {ck} (cum_raw_trajs={cur_raw_tr}, r={r}, r_mix={r_mix})", flush=True)
+
+        if cap_hit:
+            cum_raw_groups += r_raw_groups
+            cum_raw_trajs += r_raw_trajs
+            cum_raw_env += r_raw_env
+            cum_fail_groups += r_fail
+            cum_succ_groups += r_succ
+            cum_discarded_env += (r_raw_env - r_active_env)
+            cum_rl_wall += (time.monotonic() - t_r0)
+            # Note: if partial round collected mixed groups, record them transparently before exiting (no partial update)
+            ck = out_dir / f"ckpt_cap_raw{args.max_cum_raw_trajs}"
+            student.model.save_pretrained(ck)
+            torch.save(optimizer.state_dict(), ck / "optimizer.pt")
+            cap_info = {
+                "reason": "max_cum_raw_trajs",
+                "cap": args.max_cum_raw_trajs,
+                "stopped_in_round": r,
+                "completed_rounds": r - 1,
+                "partial_round_raw_groups": r_raw_groups,
+                "partial_round_mixed_groups_unused": r_mix,
+                "partial_round_fail_groups": r_fail,
+                "partial_round_succ_groups": r_succ,
+                "partial_per_task_raw": per_task_raw,
+                "partial_per_task_mix": per_task_mix,
+                "partial_per_task_fail": per_task_fail,
+                "partial_per_task_succ": per_task_succ,
+                "cum_raw_groups": cum_raw_groups,
+                "cum_raw_trajs": cum_raw_trajs,
+                "cum_active_groups_trained": cum_active_groups,
+                "cum_active_trajs_trained": cum_active_trajs,
+                "cum_fail_groups": cum_fail_groups,
+                "cum_succ_groups": cum_succ_groups,
+                "cum_raw_env_steps": cum_raw_env,
+                "cum_active_env_steps_trained": cum_active_env,
+                "cum_discarded_env_steps": cum_discarded_env,
+                "cum_opt_steps": cum_opt_steps,
+                "cum_rl_wall_sec": round(cum_rl_wall, 1),
+            }
+            (out_dir / "stopped_raw_traj_cap.json").write_text(json.dumps(cap_info, indent=2) + "\n")
+            print(f"[RAW_TRAJ_CAP] R{r:02d} reached cum_raw_trajs={cum_raw_trajs} >= {args.max_cum_raw_trajs}; saved {ck} and evaluating!", flush=True)
+            _run_eval(r)
+            (out_dir / "done_budget.json").write_text(json.dumps(cap_info, indent=2) + "\n")
+            sys.exit(0)
 
         rollout_sec = time.monotonic() - t_roll0
         r_disc_env = r_raw_env - r_active_env
